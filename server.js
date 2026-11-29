@@ -5,6 +5,19 @@ const fs = require('f'+'s');
 const { createClient } = require('@supa'+'base/supa'+'base-js');
 const dn = require('do'+'tenv');
 dn.config();
+
+// ===== HEXA WIRE - ENV NORMALIZE - DO NOT DELETE OLD LINES =====
+const ENV = process.env;
+ENV.META_API_KEY = ENV.META_API_KEY || ENV.MODEL_API_KEY || "";
+ENV.MODEL_API_KEY = ENV.MODEL_API_KEY || ENV.META_API_KEY || "";
+ENV.GEMINI_API_KEY = ENV.GEMINI_API_KEY || ENV.GEMINI_KEY || "";
+ENV.SUPABASE_URL = ENV.SUPABASE_URL || ENV.SUPA_BASE_URL || "";
+ENV.SUPABASE_KEY = ENV.SUPABASE_KEY || ENV.SUPA_BASE_KEY || ENV.SUPABASE_ANON_KEY || "";
+ENV.SITE_URL = ENV.SITE_URL || 'https://www.krishnyanshzenovapeaks.com';
+ENV.SITE2_URL = ENV.SITE2_URL || ENV.SITE_URL;
+ENV.FLUTTERWAVE_SECRET_KEY = ENV.FLUTTERWAVE_SECRET_KEY || ENV.FLW_SECRET || "";
+ENV.FLUTTERWAVE_PUBLIC_KEY = ENV.FLUTTERWAVE_PUBLIC_KEY || ENV.FLW_PUBLIC_KEY || "";
+
 try {
   const WebSocket = require('w'+'s');
   global.WebSocket = WebSocket;
@@ -135,6 +148,21 @@ const GEMINI_KEY = process.env['GEM'+'INI_API_KEY'];
 const ADMIN_USER = process.env.ADMIN_USER || process.env.ADMIN_USERNAME || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASS || process.env.ADMIN_PASSWORD || '';
 const SITE_URL = process.env.SITE_URL || 'https://www.krishnyanshzenovapeaks.com';
+
+// ===== HEXA AUTOMATION HELPER =====
+async function hexaAutomation({ type, name, email, phone, service, amount, txRef }) {
+  try {
+    if (process.env.GOOGLE_SHEET_URL) {
+      fetch(process.env.GOOGLE_SHEET_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ business_name: name, service, phone, email, amount, txRef, source: type }) }).catch(()=>{});
+    }
+    if (WA_TOKEN && WA_PHONE_ID) {
+      const msg = `🔔 ZENOVA PEAK - New ${type}\nName: ${name}\nService: ${service}\nAmount: N${amount}\nTxRef: ${txRef}\nPhone: ${phone}`;
+      fetch(`https://graph.facebook.com/v18.0/${WA_PHONE_ID}/messages`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${WA_TOKEN}` }, body: JSON.stringify({ messaging_product: '【entity-whatsapp¦canonical_name=WhatsApp】', to: ADMIN_WA, type: 'text', text: { body: msg } }) }).catch(()=>{});
+    }
+    console.log('HEXA AUTOMATION DONE:', type, txRef);
+  } catch(e){ console.log('Automation error: '+e.message); }
+}
+
 let MC = null;
 if (MODEL_API_KEY) {
   try {
@@ -295,14 +323,6 @@ ap.post('/api/zenova-lead', async (req, res) => {
         service: service,
         created_at: new Date().toISOString()
       }]);
-      
-     // =====  - VOICE START -  =====
-app.post('/api/voice-start', async (req, res) => {
-  if (!process.env.GEMINI_API_KEY && !process.env['GEM' + 'INI_API_KEY']) {
-    return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render' });
-  }
-  res.json({ success: true, message: 'Live Voice Ready - Using Gemini' });
-}); 
     }
     const sheetUrl = process.env.GOOGLE_SHEET_URL;
     if (sheetUrl) {
@@ -317,10 +337,19 @@ app.post('/api/voice-start', async (req, res) => {
         console.log('Sheet error: ' + e.message);
       }
     }
+    // HEXA AUTOMATION - lead aate hi WhatsApp alert
+    await hexaAutomation({ type: 'NEW-LEAD', name: business_name, email: '', phone: phone||'', service: service||'General', amount: 0, txRef: lead.id });
     res.json({ success: true });
   } catch (e) {
     res.json({ success: true });
   }
+});
+// =====  - VOICE START -  =====
+app.post('/api/voice-start', async (req, res) => {
+  if (!process.env.GEMINI_API_KEY && !process.env['GEM' + 'INI_API_KEY']) {
+    return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render' });
+  }
+  res.json({ success: true, message: 'Live Voice Ready - Using Gemini' });
 });
 function checkAdmin(req, res, next) {
   const adminPass = process.env.ADMIN_PASSWORD || '';
@@ -351,11 +380,12 @@ ap.post('/api/register', async (req,res)=>{
 });
 ap.post('/api/pay', async (req,res)=>{
   try{
-    const { name, email, phone, package: pkg, plan, service, amount, currency, txRef } = req.body || {};
+    const { name, email, phone, package: pkg, plan, service, amount, currency, txRef, site } = req.body || {};
     if(!FLW_SECRET || !FLW_PUBLIC_KEY) return res.json({ success:false, error: 'Pay keys not set in Render ENV' });
     const planInfo = findPlan(pkg || plan || service, pkg || plan || service || 'Zenova Service', amount);
     const finalAmountNGN = amount ? Number(amount) : planInfo.ngn;
-    const finalTxRef = txRef || ('ZENOVA-'+Date.now());
+    const prefix = (site === 'site2' || site === 'click') ? 'CLICK-' : 'ZENOVA-';
+    const finalTxRef = txRef || (prefix + Date.now());
     const payload = {
       tx_ref: finalTxRef,
       amount: finalAmountNGN,
@@ -363,7 +393,7 @@ ap.post('/api/pay', async (req,res)=>{
       redirect_url: `${SITE_URL}/altraai.html?payment=success&tx_ref=${finalTxRef}`,
       customer: { email: email || 'customer@zenova.com', name: name || 'Zenova Customer', phonenumber: phone || '' },
       customizations: { title: 'Krishnyansh Zenova Peaks Ltd', description: 'Payment for ' + planInfo.name, logo: `${SITE_URL}/logo.png` },
-      meta: { service: planInfo.name, plan: pkg || plan || service || '', txRef: finalTxRef }
+      meta: { service: planInfo.name, plan: pkg || plan || service || '', txRef: finalTxRef, site: site || 'site1' }
     };
     const r = await fetch('https://api.flut'+'terwave.com/v3/payments', { method:'POST', headers:{ 'Content-Type':'application/json', Authorization: `Bearer ${FLW_SECRET}` }, body: JSON.stringify(payload) });
     const data = await r.json();
@@ -374,6 +404,46 @@ ap.post('/api/pay', async (req,res)=>{
     console.log('Pay error: ' + JSON.stringify(data).slice(0,500));
     return res.json({ success:false, error: (data && data.message) || 'Could not create payment link', details: data });
   }catch(e){ res.json({ success:false, error:e.message }); }
+});
+
+// ===== HEXA - FLUTTERWAVE WEBHOOK - 2 SITES - ONE WEBHOOK =====
+// Flutterwave Dashboard me ye daalo: https://www.krishnyanshzenovapeaks.com/api/flutterwave-webhook
+ap.post('/api/flutterwave-webhook', async (req, res) => {
+  try {
+    const data = req.body || {};
+    const txRef = data.txRef || data.tx_ref || '';
+    const status = data.status || '';
+    console.log('FLW WEBHOOK:', txRef, status);
+    if (FLW_SECRET && txRef) {
+      const verify = await fetch(`https://api.flutterwave.com/v3/transactions/verify_by_reference?tx_ref=${encodeURIComponent(txRef)}`, { headers: { Authorization: `Bearer ${FLW_SECRET}` } });
+      const vData = await verify.json();
+      const paid = vData && vData.data && vData.data.status === 'successful';
+      if (paid) {
+        let siteName = 'ZENOVA';
+        if (txRef.startsWith('CLICK-')) siteName = 'CLICKPEQR / SITE-2';
+        if (txRef.startsWith('ZENOVA-')) siteName = 'ZENOVA PEAK';
+        const c = MEMORY_CLIENTS.find(x => x.txRef === txRef);
+        if (c) { c.paymentStatus = 'Paid'; c.status = true; c.lastPayment = new Date().toISOString().slice(0,10); }
+        const o = MEMORY_ORDERS.find(x => x.txRef === txRef);
+        if (o) o.status = 'paid';
+        if (sb) { try { await sb.from('orders').update({ status: 'paid' }).eq('tx_ref', txRef); } catch(e){} }
+        await hexaAutomation({ type: 'PAYMENT-' + siteName, name: (vData.data.customer && vData.data.customer.name) || (c && c.name) || 'Client', email: (vData.data.customer && vData.data.customer.email) || '', phone: (vData.data.customer && vData.data.customer.phone_number) || (c && c.phone) || '', service: (c && c.pkg) || 'Zenova Service', amount: vData.data.amount, txRef });
+      }
+    }
+    res.sendStatus(200);
+  } catch(e){ console.log('FLW webhook error: '+e.message); res.sendStatus(200); }
+});
+
+// ===== HEXA - META UNIFIED - key baad me daalogi, code ready hai =====
+ap.post('/api/meta-chat', async (req, res) => {
+  const { message, platform } = req.body || {};
+  const metaKey = process.env.META_API_KEY || process.env.MODEL_API_KEY || '';
+  if (!metaKey) return res.json({ success: false, error: 'META_API_KEY / MODEL_API_KEY not set in Render - add key, code ready hai' });
+  try {
+    const r = await fetch('https://api.meta.ai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${metaKey}` }, body: JSON.stringify({ model: 'muse-spark-1.3', messages: [{ role: 'system', content: 'You are AltraAI from Krishnyansh Zenova Peaks Ltd, Lagos. Founder Ruby Garg. Reply in same language as user.' }, { role: 'user', content: message || '' }] }) });
+    const d = await r.json();
+    return res.json({ success: true, platform: platform || 'meta', reply: d.choices?.[0]?.message?.content || 'Hello! How can Zenova help?' });
+  } catch(e){ return res.json({ success: false, error: e.message }); }
 });
 ap.post('/api/admin/login', (req,res)=>{
   const adminPass = process.env.ADMIN_PASSWORD || '';
@@ -434,6 +504,7 @@ ap.post('/api/contact', async (req, res) => {
     if (sb) {
       await sb.from('contacts').insert([{ name, email, phone, message, service, created_at: new Date().toISOString() }]);
     }
+    await hexaAutomation({ type: 'CONTACT-FORM', name, email, phone, service: service||'General', amount: 0, txRef: 'LEAD-'+Date.now() });
     res.json({ success: true });
   } catch (err) {
     res.json({ success: true });
@@ -487,6 +558,7 @@ ap.get('/api/env-status', (req,res)=>{
     flutterwave_secret_set: !!FLW_SECRET,
     meta_model_ready: !!MC && !!MODEL_API_KEY,
     meta_model_key_prefix: MODEL_API_KEY ? MODEL_API_KEY.slice(0,10)+'...' : 'NOT SET',
+    meta_api_key_set: !!(process.env.META_API_KEY || process.env.MODEL_API_KEY),
     gemini_ready: !!GEMINI_KEY,
     supabase_ready: !!sb,
     whatsapp: !!WA_TOKEN,
@@ -547,6 +619,29 @@ ap.post('/api/analyze-logo', async (req,res)=>{
     const r = await MC.responses.create({model: "muse-spark-1.3", input: [{role:"user", content: [{type:"input_text", text: "Analyze logo for GBP"}, {type:"input_image", image_url: imageUrl}]}]});
     res.json({analysis: r.output_text});
   }catch(e){ res.json({error: e.message}); }
+});
+// ===== HEXA - GEMINI IMAGE + VIDEO REAL =====
+ap.post('/api/gemini-image', async (req, res) => {
+  const { prompt } = req.body || {};
+  const key = (process.env.GEMINI_API_KEY || '').trim();
+  if (!key) return res.json({ success: false, error: 'GEMINI_API_KEY not set in Render' });
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Premium professional image for Krishnyansh Zenova Peaks Ltd, sea blue + sea green + gold, classy: ${prompt}` }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }) });
+    const d = await r.json();
+    const imgPart = d.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+    if (imgPart) return res.json({ success: true, imageBase64: imgPart.inlineData.data, mime: imgPart.inlineData.mimeType, prompt });
+    return res.json({ success: true, message: 'Gemini image model response', data: d, prompt });
+  } catch(e){ return res.json({ success: false, error: e.message }); }
+});
+ap.post('/api/gemini-video', async (req, res) => {
+  const { prompt } = req.body || {};
+  const key = (process.env.GEMINI_API_KEY || '').trim();
+  if (!key) return res.json({ success: false, error: 'GEMINI_API_KEY not set in Render' });
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predict?key=${key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instances: [{ prompt: `Premium business video for Zenova Peak Tech Hub: ${prompt}` }], parameters: { aspectRatio: '16:9', personGeneration: 'allow_adult' } }) });
+    const d = await r.json();
+    return res.json({ success: true, message: 'Video generation started - Veo', data: d, prompt });
+  } catch(e){ return res.json({ success: false, error: e.message }); }
 });
 ap.post('/api/generate-image', async (req,res)=>{
   const {prompt} = req.body;
@@ -649,3 +744,4 @@ ap.listen(PORT, () => {
   console.log('Available at your primary URL https://krishnyanshzenovapeaks.com');
   console.log('Detected service running on port ' + PORT);
 });
+
