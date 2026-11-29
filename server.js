@@ -345,7 +345,7 @@ ap.post('/api/zenova-lead', async (req, res) => {
   }
 });
 // =====  - VOICE START -  =====
-app.post('/api/voice-start', async (req, res) => {
+ap.post('/api/voice-start', async (req, res) => {
   if (!process.env.GEMINI_API_KEY && !process.env['GEM' + 'INI_API_KEY']) {
     return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render' });
   }
