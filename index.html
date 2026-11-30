@@ -157,7 +157,7 @@ input:focus,select:focus,textarea:focus{border-color:#00E5B8}
   <svg viewBox="0 0 24 24" width="30" height="30" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
 </a>
 
-<div id="payModal" class="modal"><div class="w-full max-w-md bg-[#04222B] border border-teal-300/50 rounded-2xl p-6"><h3 class="teal font-bold" id="payTitle">Pay</h3><p class="text-xs text-gray-300 mt-1" id="payDesc"></p><div class="flex gap-2 mt-4"><button onclick="setPayCur('NGN')" id="payNgn" class="text-xs bg-[#00B894] text-black px-4 py-2 rounded-full font-bold">Pay in Naira ₦</button><button onclick="setPayCur('USD')" id="payUsd" class="text-xs border border-teal-300 px-4 py-2 rounded-full">Pay in USD $</button></div><div class="mt-4 space-y-2"><input id="payName" placeholder="Your Full Name *"><input id="payEmail" type="email" placeholder="Email *"><input id="payPhone" placeholder="Phone +234... *"></div><div class="flex gap-2 mt-4"><button id="payNowBtn" onclick="doPay()" class="btn flex-1">Pay Securely →</button><button onclick="closePay()" class="btn3">Close</button></div><p class="text-[11px] text-gray-400 mt-3 text-center" id="payStatus">Secure payment via Flutterwave. You will be redirected to pay.</p></div></div>
+<div id="payModal" class="modal"><div class="w-full max-w-md bg-[#04222B] border border-teal-300/50 rounded-2xl p-6"><h3 class="teal font-bold" id="payTitle">Pay</h3><p class="text-xs text-gray-300 mt-1" id="payDesc"></p><div class="flex gap-2 mt-4"><button onclick="setPayCur('NGN')" id="payNgn" class="text-xs bg-[#00B894] text-black px-4 py-2 rounded-full font-bold">Pay in Naira ₦</button><button onclick="setPayCur('USD')" id="payUsd" class="text-xs border border-teal-300 px-4 py-2 rounded-full">Pay in USD $</button></div><div class="mt-4 space-y-2"><input id="payName" placeholder="Your Full Name *"><input id="payEmail" type="email" placeholder="Email *"><input id="payPhone" placeholder="Phone +234... *"></div><div class="flex gap-2 mt-4"><button id="payNowBtn" onclick="doPay()" class="btn flex-1"><button id="payBtn" onclick="zenovaPay()" style="background:#0A8A4B;color:#fff;padding:14px 20px;border:none;border-radius:10px;font-weight:700;width:100%;cursor:pointer;">Pay Securely</button> </div><p class="text-[11px] text-gray-400 mt-3 text-center" id="payStatus">Secure payment via Flutterwave. You will be redirected to pay.</p></div></div>
 
 <div id="altraBtn" onclick="toggleAltra()"><img src="bot-icon.png" alt="AltraAI"></div>
 <div id="altraWin"><div style="background:#00B894;color:#000;padding:12px 14px;font-weight:900;display:flex;justify-content:space-between;align-items:center"><div><span>AltraAI • 24/7 Assistant</span><div style="font-size:10px;font-weight:600;opacity:.8">Online • Replies instantly • RC-9810296</div></div><span onclick="toggleAltra()" style="cursor:pointer;font-size:22px">×</span></div><div id="altraMsgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:6px;padding:8px;flex-wrap:wrap"><button class="qchip" onclick="askAltra('Prices')">Prices</button><button class="qchip" onclick="askAltra('Altra AI')">Altra AI</button><button class="qchip" onclick="askAltra('CAC')">CAC</button><button class="qchip" onclick="askAltra('Tech Hub')">Tech Hub</button></div><div style="display:flex;padding:8px;gap:6px"><input id="altraInp" placeholder="Type here..." style="flex:1;padding:10px;border-radius:20px"><button onclick="sendAltra()" style="background:#00B894;border:none;padding:10px 14px;border-radius:20px;font-weight:900;color:#000;cursor:pointer">Send</button></div></div>
@@ -408,6 +408,52 @@ function stopVoiceAgent(){
 if ('speechSynthesis' in window){
   window.speechSynthesis.onvoiceschanged = ()=>{ window.speechSynthesis.getVoices(); };
 }
+ </script> 
+ <script>
+// ===== HEXA - PAY BUTTON WIRED TO BACKEND =====
+let selectedService = { name: 'Google Ads Management - Starter', ngn: 75000, usd: 50 };
+
+function openPay(serviceName, amountNGN, amountUSD) {
+  selectedService = { name: serviceName, ngn: amountNGN, usd: amountUSD };
+  document.getElementById('payModal').style.display = 'block';
+}
+
+async function zenovaPay() {
+  const btn = document.getElementById('payBtn');
+  if(btn) btn.innerText = 'Creating Secure Link...';
+  
+  // Get name / email / phone from your form - if empty, use default
+  const name = document.querySelector('input[name="name"]')?.value || document.getElementById('custName')?.value || 'Zenova Customer';
+  const email = document.querySelector('input[name="email"]')?.value || document.getElementById('custEmail')?.value || 'Krishnyanshzenovapeaksltd@gmail.com';
+  const phone = document.querySelector('input[name="phone"]')?.value || document.getElementById('custPhone')?.value || '2349067862223';
+  const isUSD = document.querySelector('#currencyToggle')?.checked || false;
+
+  try {
+    const res = await fetch('/api/pay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name, email, phone,
+        service: selectedService.name,
+        amount: isUSD ? selectedService.usd : selectedService.ngn,
+        currency: isUSD ? 'USD' : 'NGN',
+        site: 'site1'
+      })
+    });
+    const data = await res.json();
+    console.log('PAY RESPONSE:', data);
+    if (data.success && data.link) {
+      window.location.href = data.link;
+    } else {
+      document.getElementById('payStatus').innerText = 'Link issue: ' + (data.error || 'Try again') + ' | WhatsApp +2349067862223';
+      if(btn) btn.innerText = 'Pay Securely';
+    }
+  } catch(e) {
+    document.getElementById('payStatus').innerText = 'Network issue, please try again. WhatsApp +2349067862223';
+    if(btn) btn.innerText = 'Pay Securely';
+  }
+}
+</script> 
 </script>
 </body>
 </html>
