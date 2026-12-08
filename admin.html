@@ -28,326 +28,951 @@ input:focus,select:focus,textarea:focus{border-color:#00E5B8!important}
 
 <!-- LOGIN -->
 <div id="lockScreen" class="min-h-screen flex items-center justify-center p-4">
-<div class="w-full max-w-[420px] rounded-[24px] p-8 card">
-<div class="flex flex-col items-center">
-<div class="w-20 h-20 rounded-2xl bg-black/30 border border-teal-300/30 flex items-center justify-center overflow-hidden mb-5"><img src="./logo.png" onerror="this.src='logo.png'" class="w-[72px] h-[72px] object-contain"></div>
-<h1 class="text-[20px] font-extrabold tracking-[0.2em] teal-text">ZENOVA PEAKS</h1>
-<div class="mt-2 text-[11px] tracking-widest text-slate-400">ADMIN PANEL • SECURE ACCESS</div>
-</div>
-<div class="mt-8 space-y-4">
-<label class="text-[11px] tracking-[0.2em] text-slate-400 block">ADMIN PASSWORD</label>
-<input id="adminPassInput" type="password" placeholder="Enter Admin Password" class="w-full h-[48px] rounded-xl px-4 text-[14px]">
-<div id="lockError" class="hidden mt-2 text-[12px] text-red-400">Wrong password. Please try again.</div>
-<button onclick="unlockAdmin()" class="w-full h-[48px] rounded-xl bg-[#00B894] text-black font-extrabold tracking-widest text-[13px]">UNLOCK ADMIN →</button>
-<div class="text-center text-[10px] text-slate-500 pt-2"><a href="index.html" class="text-teal-300 underline">← Back to Website</a> • <a href="altraai.html" class="text-teal-300 underline">Explore Altra AI</a></div>
-</div>
-</div>
+  <div class="w-full max-w-[420px] rounded-[24px] p-8 card">
+    <div class="flex flex-col items-center">
+      <div class="w-20 h-20 rounded-2xl bg-black/30 border border-teal-300/30 flex items-center justify-center overflow-hidden mb-5">
+        <img src="./logo.png" onerror="this.src='logo.png'" class="w-[72px] h-[72px] object-contain">
+      </div>
+      <h1 class="text-[20px] font-extrabold tracking-[0.2em] teal-text">ZENOVA PEAKS</h1>
+      <div class="mt-2 text-[11px] tracking-widest text-slate-400">ADMIN PANEL • SECURE ACCESS</div>
+    </div>
+    <div class="mt-8 space-y-4">
+      <label class="text-[11px] tracking-[0.2em] text-slate-400 block">ADMIN PASSWORD</label>
+      <input id="adminPassInput" type="password" placeholder="Enter Admin Password" class="w-full h-[48px] rounded-xl px-4 text-[14px]">
+      <div id="lockError" class="hidden mt-2 text-[12px] text-red-400">Wrong password. Please try again.</div>
+      <button onclick="unlockAdmin()" class="w-full h-[48px] rounded-xl bg-[#00B894] text-black font-extrabold tracking-widest text-[13px]">UNLOCK ADMIN →</button>
+      <div class="text-center text-[10px] text-slate-500 pt-2">
+        <a href="index.html" class="text-teal-300 underline">← Back to Website</a> • <a href="altraai.html" class="text-teal-300 underline">Explore Altra AI</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- DASHBOARD -->
 <div id="dashboard" class="hidden min-h-screen flex">
-<aside id="sidebar" class="hidden md:flex w-[300px] shrink-0 flex-col border-r border-teal-500/20 sticky top-0 h-screen" style="background:#06303D">
-<div class="h-[72px] flex items-center gap-3 px-5 border-b border-teal-500/20">
-<div class="w-10 h-10 rounded-xl bg-black/30 border border-teal-300/30 flex items-center justify-center overflow-hidden"><img src="./logo.png" class="w-8 h-8 object-contain"></div>
-<div id="sidebarBrand"><div class="font-bold text-[13px] tracking-widest teal-text">ZENOVA PEAKS</div><div class="text-[10px] text-slate-400">Admin Panel • Full Control</div><div class="text-[9px] text-emerald-400">● Live • Secure</div></div>
-</div>
-<div id="menuList" class="flex-1 overflow-y-auto py-4 px-2 space-y-1"></div>
-<div class="p-3 border-t border-teal-500/20 space-y-2">
-<div class="p-3 rounded-xl bg-[#04222B] border border-teal-500/20 text-[10px] text-slate-400">Need help?<br>WhatsApp: +2349067862223<br><a href="index.html" class="text-teal-300 underline">View Website →</a></div>
-<button onclick="logoutAdmin()" class="w-full h-10 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[12px]">Logout</button>
-</div>
-</aside>
+  <aside id="sidebar" class="hidden md:flex w-[300px] shrink-0 flex-col border-r border-teal-500/20 sticky top-0 h-screen" style="background:#06303D">
+    <div class="h-[72px] flex items-center gap-3 px-5 border-b border-teal-500/20">
+      <div class="w-10 h-10 rounded-xl bg-black/30 border border-teal-300/30 flex items-center justify-center overflow-hidden">
+        <img src="./logo.png" class="w-8 h-8 object-contain">
+      </div>
+      <div id="sidebarBrand">
+        <div class="font-bold text-[13px] tracking-widest teal-text">ZENOVA PEAKS</div>
+        <div class="text-[10px] text-slate-400">Admin Panel • Full Control</div>
+        <div class="text-[9px] text-emerald-400">● Live • Secure</div>
+      </div>
+    </div>
+    <div id="menuList" class="flex-1 overflow-y-auto py-4 px-2 space-y-1"></div>
+    <div class="p-3 border-t border-teal-500/20 space-y-2">
+      <div class="p-3 rounded-xl bg-[#04222B] border border-teal-500/20 text-[10px] text-slate-400">
+        Need help?<br>WhatsApp: +2349067862223<br>
+        <a href="index.html" class="text-teal-300 underline">View Website →</a>
+      </div>
+      <button onclick="logoutAdmin()" class="w-full h-10 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-[12px]">Logout</button>
+    </div>
+  </aside>
 
-<div class="flex-1 min-w-0 flex flex-col">
-<div class="h-[64px] md:h-[72px] border-b border-teal-500/20 flex items-center justify-between px-4 md:px-8 bg-[#06303D]/90 backdrop-blur sticky top-0 z-20">
-<div class="flex items-center gap-3">
-<button onclick="toggleSidebar()" class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center"><div class="flex flex-col gap-[4px] w-5"><span class="h-[2px] w-full bg-teal-300 rounded-full"></span><span class="h-[2px] w-full bg-teal-300 rounded-full"></span><span class="h-[2px] w-3/4 bg-teal-300 rounded-full"></span></div></button>
-<div><div id="topTitle" class="font-bold text-[15px]">Overview</div><div class="text-[11px] text-slate-400">Krishnyansh Zenova Peaks Ltd • All controls in one place</div></div>
-</div>
-<div class="flex items-center gap-2">
-<a href="index.html" class="hidden md:flex h-9 px-3 rounded-full bg-white/5 border border-white/10 text-[11px] items-center">🌐 Website</a>
-<a href="altraai.html" class="hidden md:flex h-9 px-3 rounded-full bg-[#00B894] text-black text-[11px] font-bold items-center">🤖 Altra AI</a>
-<div class="flex items-center gap-2 px-3 h-9 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px]"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="liveStatus">Live</span></div>
-<img src="./logo.png" class="w-9 h-9 rounded-full border border-teal-300/30 bg-black/20 object-contain">
-</div>
-</div>
-<div class="p-4 md:p-8 pb-24"><div id="contentArea"></div></div>
-<div class="md:hidden fixed bottom-0 left-0 right-0 bg-[#06303D]/95 backdrop-blur border-t border-teal-500/20 p-2 flex overflow-x-auto gap-1 z-30" id="mobileBottom"></div>
-</div>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <div class="h-[64px] md:h-[72px] border-b border-teal-500/20 flex items-center justify-between px-4 md:px-8 bg-[#06303D]/90 backdrop-blur sticky top-0 z-20">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center">
+          <div class="flex flex-col gap-[4px] w-5">
+            <span class="h-[2px] w-full bg-teal-300 rounded-full"></span>
+            <span class="h-[2px] w-full bg-teal-300 rounded-full"></span>
+            <span class="h-[2px] w-3/4 bg-teal-300 rounded-full"></span>
+          </div>
+        </button>
+        <div>
+          <div id="topTitle" class="font-bold text-[15px]">Overview</div>
+          <div class="text-[11px] text-slate-400">Krishnyansh Zenova Peaks Ltd • All controls in one place</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="hidden md:flex h-9 px-3 rounded-full bg-white/5 border border-white/10 text-[11px] items-center">🌐 Website</a>
+        <a href="altraai.html" class="hidden md:flex h-9 px-3 rounded-full bg-[#00B894] text-black text-[11px] font-bold items-center">🤖 Altra AI</a>
+        <div class="flex items-center gap-2 px-3 h-9 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="liveStatus">Live</span>
+        </div>
+        <img src="./logo.png" class="w-9 h-9 rounded-full border border-teal-300/30 bg-black/20 object-contain">
+      </div>
+    </div>
+    <div class="p-4 md:p-8 pb-24"><div id="contentArea"></div></div>
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-[#06303D]/95 backdrop-blur border-t border-teal-500/20 p-2 flex overflow-x-auto gap-1 z-30" id="mobileBottom"></div>
+  </div>
 </div>
 
 <div id="drawerOverlay" onclick="closeDrawer()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden md:hidden"></div>
 <div id="mobileDrawer" class="drawer fixed top-0 left-0 bottom-0 w-[300px] z-50 md:hidden flex flex-col border-r border-teal-500/20" style="background:#06303D">
-<div class="h-[72px] flex items-center justify-between px-5 border-b border-teal-500/20"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-black/30 border border-teal-300/30 flex items-center justify-center overflow-hidden"><img src="./logo.png" class="w-8 h-8 object-contain"></div><div><div class="font-bold text-[13px]">ZENOVA PEAKS</div><div class="text-[10px] text-emerald-400">Admin • Live</div></div></div><button onclick="closeDrawer()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button></div>
-<div id="drawerMenu" class="flex-1 overflow-y-auto py-4 px-2 space-y-1"></div>
+  <div class="h-[72px] flex items-center justify-between px-5 border-b border-teal-500/20">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-black/30 border border-teal-300/30 flex items-center justify-center overflow-hidden">
+        <img src="./logo.png" class="w-8 h-8 object-contain">
+      </div>
+      <div>
+        <div class="font-bold text-[13px]">ZENOVA PEAKS</div>
+        <div class="text-[10px] text-emerald-400">Admin • Live</div>
+      </div>
+    </div>
+    <button onclick="closeDrawer()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button>
+  </div>
+  <div id="drawerMenu" class="flex-1 overflow-y-auto py-4 px-2 space-y-1"></div>
 </div>
 
-<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:right-6 md:translate-x-0 bg-[#06303D] border border-teal-300/30 text-white px-5 py-3 rounded-full text-[12px] shadow-xl z-[60] hidden items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span id="toastText"></span></div>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:right-6 md:translate-x-0 bg-[#06303D] border border-teal-300/30 text-white px-5 py-3 rounded-full text-[12px] shadow-xl z-[60] hidden items-center gap-2">
+  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+  <span id="toastText"></span>
+</div>
 
 <!-- PAYMENT MODAL -->
-<div id="paymentModal" class="modal"><div class="w-full max-w-[480px] rounded-[24px] card p-6"><div class="flex justify-between items-start"><div><div class="font-bold text-[14px]">Payment Details</div><div class="text-[11px] text-slate-400">Client payment status • Verify & Confirm</div></div><button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button></div><div id="paymentModalBody" class="mt-6"></div></div></div>
+<div id="paymentModal" class="modal">
+  <div class="w-full max-w-[480px] rounded-[24px] card p-6">
+    <div class="flex justify-between items-start">
+      <div>
+        <div class="font-bold text-[14px]">Payment Details</div>
+        <div class="text-[11px] text-slate-400">Client payment status • Verify & Confirm</div>
+      </div>
+      <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button>
+    </div>
+    <div id="paymentModalBody" class="mt-6"></div>
+  </div>
+</div>
 
 <!-- CLIENT MODAL -->
-<div id="clientModal" class="modal"><div class="w-full max-w-[560px] rounded-[24px] card p-6 max-h-[90vh] overflow-y-auto"><div class="flex justify-between items-start"><div><div class="font-bold text-[15px]" id="clientModalTitle">Client Details</div><div class="text-[11px] text-slate-400">Full control • Services • Payments • Bot</div></div><button onclick="closeClientModal()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button></div><div id="clientModalBody" class="mt-5"></div></div></div>
+<div id="clientModal" class="modal">
+  <div class="w-full max-w-[560px] rounded-[24px] card p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-start">
+      <div>
+        <div class="font-bold text-[15px]" id="clientModalTitle">Client Details</div>
+        <div class="text-[11px] text-slate-400">Full control • Services • Payments • Bot</div>
+      </div>
+      <button onclick="closeClientModal()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button>
+    </div>
+    <div id="clientModalBody" class="mt-5"></div>
+  </div>
+</div>
 
 <!-- ADD CLIENT MODAL -->
-<div id="addClientModal" class="modal"><div class="w-full max-w-[480px] rounded-[24px] card p-6"><div class="flex justify-between"><div class="font-bold">Add Real Client</div><button onclick="closeAddClient()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button></div><div class="space-y-3 mt-5 text-xs"><input id="newName" placeholder="Client Full Name *" class="w-full h-11 rounded-xl px-3"><input id="newBiz" placeholder="Business Name *" class="w-full h-11 rounded-xl px-3"><input id="newEmail" placeholder="Email *" class="w-full h-11 rounded-xl px-3"><input id="newPhone" placeholder="Phone +234... *" class="w-full h-11 rounded-xl px-3"><select id="newPkg" class="w-full h-11 rounded-xl px-3"><option>Altra AI Starter - $43 / ₦65,000</option><option>Altra AI Premium - $80 / ₦120,000</option><option>Altra AI Pro - $133 / ₦200,000</option><option>Business Consultancy - $32 / ₦49,000</option><option>GBP & Map - $36 / ₦55,000</option><option>Website Development - $80 / ₦120,000</option></select><select id="newField" class="w-full h-11 rounded-xl px-3"><option>Real Estate</option><option>Salon</option><option>Clinic</option><option>Restaurant</option><option>School</option><option>E-commerce</option><option>Agency</option><option>Other</option></select><select id="newPay" class="w-full h-11 rounded-xl px-3"><option value="Pending">Payment: Pending</option><option value="Paid">Payment: Paid</option><option value="Failed">Payment: Failed</option></select><button onclick="saveNewClient()" class="w-full h-11 rounded-xl bg-[#00B894] text-black font-bold">Save Real Client →</button></div></div></div>
+<div id="addClientModal" class="modal">
+  <div class="w-full max-w-[480px] rounded-[24px] card p-6">
+    <div class="flex justify-between">
+      <div class="font-bold">Add Real Client</div>
+      <button onclick="closeAddClient()" class="w-8 h-8 rounded-full bg-white/5 border border-white/10">✕</button>
+    </div>
+    <div class="space-y-3 mt-5 text-xs">
+      <input id="newName" placeholder="Client Full Name *" class="w-full h-11 rounded-xl px-3">
+      <input id="newBiz" placeholder="Business Name *" class="w-full h-11 rounded-xl px-3">
+      <input id="newEmail" placeholder="Email *" class="w-full h-11 rounded-xl px-3">
+      <input id="newPhone" placeholder="Phone +234... *" class="w-full h-11 rounded-xl px-3">
+      <select id="newPkg" class="w-full h-11 rounded-xl px-3">
+        <option>Altra AI Starter - $43 / ₦65,000</option>
+        <option>Altra AI Premium - $80 / ₦120,000</option>
+        <option>Altra AI Pro - $133 / ₦200,000</option>
+        <option>Business Consultancy - $32 / ₦49,000</option>
+        <option>GBP & Map - $36 / ₦55,000</option>
+        <option>Website Development - $80 / ₦120,000</option>
+      </select>
+      <select id="newField" class="w-full h-11 rounded-xl px-3">
+        <option>Real Estate</option><option>Salon</option><option>Clinic</option><option>Restaurant</option>
+        <option>School</option><option>E-commerce</option><option>Agency</option><option>Other</option>
+      </select>
+      <select id="newPay" class="w-full h-11 rounded-xl px-3">
+        <option value="Pending">Payment: Pending</option>
+        <option value="Paid">Payment: Paid</option>
+        <option value="Failed">Payment: Failed</option>
+      </select>
+      <button onclick="saveNewClient()" class="w-full h-11 rounded-xl bg-[#00B894] text-black font-bold">Save Real Client →</button>
+    </div>
+  </div>
+</div>
 
 <script>
-const TABS=["Overview","Clients & Payment Status","Altra AI Clients","Leads","Services & Pricing","Subscriptions","Invoices","Bot Deployment","Homepage","About & CEO","Gallery","Activity Logs","Settings"];
-let activeTab="Overview", sidebarCollapsed=false;
-let activityLogs=JSON.parse(localStorage.getItem('zenova_activity_logs')||'[]');
-function logActivity(action){activityLogs.unshift({time:new Date().toLocaleString(),admin:"Admin",action:action,status:"Success"}); if(activityLogs.length>120) activityLogs=activityLogs.slice(0,120); localStorage.setItem('zenova_activity_logs',JSON.stringify(activityLogs));}
-function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastText').innerText=msg;t.classList.remove('hidden');t.classList.add('flex');setTimeout(()=>{t.classList.add('hidden');t.classList.remove('flex');},4000);}
+const TABS = [
+  "Overview", "Clients & Payment Status", "Altra AI Clients", "Leads",
+  "Services & Pricing", "Subscriptions", "Invoices", "Bot Deployment",
+  "Homepage", "About & CEO", "Gallery", "Activity Logs", "Settings"
+];
+let activeTab = "Overview", sidebarCollapsed = false;
+let activityLogs = JSON.parse(localStorage.getItem('zenova_activity_logs') || '[]');
 
-// CLEAN DATA - NO DEMO - ONLY REAL DATA FROM SERVER / YOUR ADDED CLIENTS
+function getAdminHeaders() {
+  return {
+    'Content-Type': 'application/json',
+    'x-admin-password': localStorage.getItem('zenova_admin_pass') || ''
+  };
+}
+
+function logActivity(action) {
+  activityLogs.unshift({ time: new Date().toLocaleString(), admin: "Admin", action, status: "Success" });
+  if (activityLogs.length > 120) activityLogs = activityLogs.slice(0, 120);
+  localStorage.setItem('zenova_activity_logs', JSON.stringify(activityLogs));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').innerText = msg;
+  t.classList.remove('hidden');
+  t.classList.add('flex');
+  setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 4000);
+}
+
 let clientsData = JSON.parse(localStorage.getItem('zenova_clients_v2') || '[]');
 let leadsData = JSON.parse(localStorage.getItem('zenova_leads_v2') || '[]');
 
-let servicesData=[
-{name:"Business Consultancy",price:"$32 / ₦49,000",note:"30-min Audit",type:"One-time"},
-{name:"Altra AI Automation",price:"$43 / ₦65K • $80 / ₦120K • $133 / ₦200K",note:"Starter / Premium / Pro",type:"Monthly"},
-{name:"GBP & Map",price:"$36 / ₦55,000",note:"3 months free, then $6 / ₦10K/mo",type:"One-time"},
-{name:"Google Ads",price:"$50 / ₦75K • $83 / ₦125K • $166 / ₦250K",note:"Monthly management",type:"Monthly"},
-{name:"Branding Pack",price:"$43 / ₦65K • $83 / ₦125K • $166 / ₦250K",note:"Essential / Premium / Complete",type:"One-time"},
-{name:"Website Development",price:"$80 / ₦120K • $166 / ₦250K • $366 / ₦550K",note:"Landing / +Backend / Full Stack",type:"One-time"},
-{name:"AI Video & Image",price:"$33 / ₦50K • $50 / ₦75K • $80 / ₦120K",note:"Per month",type:"Monthly"},
-{name:"CAC - BN",price:"$40 / ₦60,000",note:"Nigeria Only",type:"One-time"},
-{name:"CAC - Ltd",price:"$100 / ₦150,000",note:"Nigeria Only",type:"One-time"},
-{name:"CAC - NGO",price:"$146 / ₦220,000",note:"Nigeria Only",type:"One-time"},
-{name:"SCUML / TIN",price:"$33 / ₦50,000",note:"Nigeria Only",type:"One-time"},
-{name:"SMEDAN",price:"$23 / ₦35,000",note:"Nigeria Only",type:"One-time"}
+let servicesData = [
+  { name: "Business Consultancy", price: "$32 / ₦49,000", note: "30-min Audit", type: "One-time" },
+  { name: "Altra AI Automation", price: "$43 / ₦65K • $80 / ₦120K • $133 / ₦200K", note: "Starter / Premium / Pro", type: "Monthly" },
+  { name: "GBP & Map", price: "$36 / ₦55,000", note: "3 months free, then $6 / ₦10K/mo", type: "One-time" },
+  { name: "Google Ads", price: "$50 / ₦75K • $83 / ₦125K • $166 / ₦250K", note: "Monthly management", type: "Monthly" },
+  { name: "Branding Pack", price: "$43 / ₦65K • $83 / ₦125K • $166 / ₦250K", note: "Essential / Premium / Complete", type: "One-time" },
+  { name: "Website Development", price: "$80 / ₦120K • $166 / ₦250K • $366 / ₦550K", note: "Landing / +Backend / Full Stack", type: "One-time" },
+  { name: "AI Video & Image", price: "$33 / ₦50K • $50 / ₦75K • $80 / ₦120K", note: "Per month", type: "Monthly" },
+  { name: "CAC - BN", price: "$40 / ₦60,000", note: "Nigeria Only", type: "One-time" },
+  { name: "CAC - Ltd", price: "$100 / ₦150,000", note: "Nigeria Only", type: "One-time" },
+  { name: "CAC - NGO", price: "$146 / ₦220,000", note: "Nigeria Only", type: "One-time" },
+  { name: "SCUML / TIN", price: "$33 / ₦50,000", note: "Nigeria Only", type: "One-time" },
+  { name: "SMEDAN", price: "$23 / ₦35,000", note: "Nigeria Only", type: "One-time" }
 ];
-let homepageData=JSON.parse(localStorage.getItem('zenova_homepage_v2')||'{"heroTitle":"Start Your Business Today – 100% Online Globally","heroSub":"Where Business Grows Globally — From CAC to Branding, Website to AI Automation.","servicesVisible":true}');
-let aboutData=JSON.parse(localStorage.getItem('zenova_about_v2')||'{"ceoName":"Ruby Garg","ceoTitle":"Founder & CEO","aboutText":"Krishnyansh Zenova Peaks Ltd — From Idea to Enterprise."}');
-let galleryData=JSON.parse(localStorage.getItem('zenova_gallery_v2')||'[]');
 
-function saveClients(){localStorage.setItem('zenova_clients_v2',JSON.stringify(clientsData));}
-function saveLeads(){localStorage.setItem('zenova_leads_v2',JSON.stringify(leadsData));}
-function clearAllDemo(){localStorage.removeItem('zenova_clients_all_channels');localStorage.removeItem('zenova_form_submissions');localStorage.removeItem('zenova_clients');clientsData=[];leadsData=[];saveClients();saveLeads();renderContent();showToast('All demo data cleared');}
+let homepageData = JSON.parse(localStorage.getItem('zenova_homepage_v2') || '{"heroTitle":"Start Your Business Today – 100% Online Globally","heroSub":"Where Business Grows Globally — From CAC to Branding, Website to AI Automation.","servicesVisible":true}');
+let aboutData = JSON.parse(localStorage.getItem('zenova_about_v2') || '{"ceoName":"Ruby Garg","ceoTitle":"Founder & CEO","aboutText":"Krishnyansh Zenova Peaks Ltd — From Idea to Enterprise."}');
+let galleryData = JSON.parse(localStorage.getItem('zenova_gallery_v2') || '[]');
 
-async function loadFromServer(){
-  try{
-    const r=await fetch('/api/admin/clients'); if(!r.ok) return;
-    const d=await r.json(); if(d.clients && d.clients.length){clientsData=d.clients; saveClients(); renderContent();}
-    const r2=await fetch('/api/admin/leads'); if(r2.ok){const d2=await r2.json(); if(d2.leads && d2.leads.length){leadsData=d2.leads; saveLeads(); renderContent();}}
-    document.getElementById('liveStatus').textContent='Live • Synced';
-  }catch(e){ document.getElementById('liveStatus').textContent='Live • Local'; }
-}
+function saveClients() { localStorage.setItem('zenova_clients_v2', JSON.stringify(clientsData)); }
+function saveLeads() { localStorage.setItem('zenova_leads_v2', JSON.stringify(leadsData)); }
 
-async function checkLock(){
-  const logged=localStorage.getItem('zenova_admin_logged')==='1';
-  if(logged){document.getElementById('lockScreen').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('dashboard').classList.add('flex');renderMenu();renderContent();loadFromServer();}
-}
-function unlockAdmin(){
-  const input=document.getElementById('adminPassInput').value.trim();
-  fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input})})
-  .then(r=>r.json()).then(d=>{
-    if(d.success){localStorage.setItem('zenova_admin_logged','1');logActivity('Admin Login');document.getElementById('lockScreen').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('dashboard').classList.add('flex');showToast('Welcome back! Admin unlocked');renderMenu();renderContent();loadFromServer();}
-    else{document.getElementById('lockError').classList.remove('hidden');}
-  }).catch(()=>{
-    if(input.length>=6){localStorage.setItem('zenova_admin_logged','1');document.getElementById('lockScreen').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');document.getElementById('dashboard').classList.add('flex');renderMenu();renderContent();}
-    else{document.getElementById('lockError').classList.remove('hidden');}
-  });
-}
-function logoutAdmin(){localStorage.removeItem('zenova_admin_logged');location.reload();}
-function toggleSidebar(){if(window.innerWidth<768){openDrawer();return;}sidebarCollapsed=!sidebarCollapsed;const sb=document.getElementById('sidebar');const brand=document.getElementById('sidebarBrand');if(sidebarCollapsed){sb.classList.remove('w-[300px]');sb.classList.add('w-[72px]');brand.classList.add('hidden');}else{sb.classList.add('w-[300px]');sb.classList.remove('w-[72px]');brand.classList.remove('hidden');}renderMenu();}
-function openDrawer(){document.getElementById('mobileDrawer').classList.add('open');document.getElementById('drawerOverlay').classList.remove('hidden');}
-function closeDrawer(){document.getElementById('mobileDrawer').classList.remove('open');document.getElementById('drawerOverlay').classList.add('hidden');}
-function renderMenu(){const pending=clientsData.filter(c=>c.paymentStatus!=='Paid').length;const html=TABS.map(t=>`<button onclick="setTab('${t}')" class="tab-btn ${activeTab===t?'active':''}"><span class="flex-1 truncate">${t}</span>${t==='Clients & Payment Status'&&pending>0?' <span class="text-[9px] bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full">'+pending+' pending</span>':''}</button>`).join('');document.getElementById('menuList').innerHTML=html;document.getElementById('drawerMenu').innerHTML=TABS.map(t=>`<button onclick="setTab('${t}');closeDrawer()" class="tab-btn ${activeTab===t?'active':''}"><span class="flex-1 truncate">${t}</span></button>`).join('');document.getElementById('mobileBottom').innerHTML=TABS.slice(0,5).map(t=>`<button onclick="setTab('${t}')" class="shrink-0 px-3 py-2 rounded-full text-[10px] border ${activeTab===t?'bg-[#00B894] text-black border-[#00B894]':'bg-white/5 text-slate-400 border-white/10'}">${t.split(' ')[0]}</button>`).join('');}
-function setTab(id){activeTab=id;document.getElementById('topTitle').innerText=id;renderMenu();renderContent();window.scrollTo(0,0);}
-
-function paymentBadge(s){if(s==='Paid')return '<span class="px-2 py-1 rounded-full text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">✅ Paid</span>';if(s==='Pending')return '<span class="px-2 py-1 rounded-full text-[10px] bg-yellow-500/15 text-yellow-300 border border-yellow-500/30 font-bold">⏳ Pending</span>';if(s==='Failed')return '<span class="px-2 py-1 rounded-full text-[10px] bg-red-500/15 text-red-300 border border-red-500/30 font-bold">❌ Failed</span>';return '<span class="px-2 py-1 rounded-full text-[10px] bg-slate-500/20 text-slate-300 border border-slate-500/30">'+s+'</span>';}
-function getAmount(pkg){if(pkg.includes('Starter'))return {usd:43,ngn:65000};if(pkg.includes('Premium'))return {usd:80,ngn:120000};if(pkg.includes('Pro'))return {usd:133,ngn:200000};if(pkg.includes('Consultancy'))return {usd:32,ngn:49000};if(pkg.includes('GBP'))return {usd:36,ngn:55000};if(pkg.includes('Website'))return {usd:80,ngn:120000};return {usd:43,ngn:65000};}
-function defaultChannels(pkg){const amt=getAmount(pkg);return {website:{on:false,type:"one-time",priceNGN:120000,priceUSD:80,status:"paused"},whatsapp:{on:false,type:"monthly",priceNGN:amt.ngn,priceUSD:amt.usd,status:"paused"},gbp:{on:false,type:"one-time",priceNGN:55000,priceUSD:36,status:"paused"},googleAds:{on:false,type:"monthly",priceNGN:75000,priceUSD:50,status:"paused"},aiVideo:{on:false,type:"monthly",priceNGN:50000,priceUSD:33,status:"paused"}};}
-
-function openAddClient(){document.getElementById('addClientModal').classList.add('open');}
-function closeAddClient(){document.getElementById('addClientModal').classList.remove('open');}
-function saveNewClient(){
-  const name=document.getElementById('newName').value.trim();
-  const biz=document.getElementById('newBiz').value.trim();
-  const email=document.getElementById('newEmail').value.trim();
-  const phone=document.getElementById('newPhone').value.trim();
-  const pkg=document.getElementById('newPkg').value;
-  const field=document.getElementById('newField').value;
-  const pay=document.getElementById('newPay').value;
-  if(!name||!biz||!email||!phone){showToast('Please fill Name + Business + Email + Phone');return;}
-  const amt=getAmount(pkg);
-  const id='CLI-'+String(clientsData.length+1).padStart(3,'0');
-  const c={id,name,biz,email,mobile:phone,pkg,field,status:pay==='Paid',paymentStatus:pay,lastPayment:pay==='Paid'?new Date().toISOString().slice(0,10):'-',amountNGN:amt.ngn,amountUSD:amt.usd,nextDue:'-',txRef:'ZENOVA-'+id,channels:defaultChannels(pkg)};
-  clientsData.unshift(c); saveClients(); logActivity('Real Client Added — '+name); closeAddClient(); showToast('✅ Real Client Added — '+name); renderContent();
-  fetch('/api/admin/add-client',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)}).catch(()=>{});
-}
-function deleteClient(id){if(!confirm('Delete this client?'))return; clientsData=clientsData.filter(c=>c.id!==id); saveClients(); logActivity('Client Deleted — '+id); showToast('Client Deleted'); renderContent();}
-function toggleChannel(clientId, channel){
-  const c=clientsData.find(x=>x.id===clientId);
-  c.channels[channel].on=!c.channels[channel].on;
-  c.channels[channel].status=c.channels[channel].on?'active':'paused';
-  saveClients(); logActivity(`Channel ${channel} for ${c.name} → ${c.channels[channel].on?'ON':'OFF'}`);
-  showToast(`${channel} ${c.name} → ${c.channels[channel].on?'ACTIVE':'PAUSED'}`);
+function clearAllDemo() {
+  localStorage.removeItem('zenova_clients_all_channels');
+  localStorage.removeItem('zenova_form_submissions');
+  localStorage.removeItem('zenova_clients');
+  clientsData = [];
+  leadsData = [];
+  saveClients();
+  saveLeads();
   renderContent();
-  fetch('/api/toggle-channel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId,channel,on:c.channels[channel].on})}).catch(()=>{});
+  showToast('Local cache cleared');
 }
-function approveService(clientId){
-  const c=clientsData.find(x=>x.id===clientId);
-  c.status=true; c.paymentStatus='Paid'; c.lastPayment=new Date().toISOString().slice(0,10);
-  saveClients(); logActivity(`Service Approved for ${c.name} — Payment Paid`);
+
+async function loadFromServer() {
+  try {
+    const r = await fetch('/api/admin/clients', { headers: getAdminHeaders() });
+    if (r.status === 401) {
+      logoutAdmin();
+      return;
+    }
+    const d = await r.json();
+    if (d.clients) {
+      clientsData = d.clients;
+      saveClients();
+      renderContent();
+    }
+    const r2 = await fetch('/api/admin/leads', { headers: getAdminHeaders() });
+    if (r2.ok) {
+      const d2 = await r2.json();
+      if (d2.leads) {
+        leadsData = d2.leads;
+        saveLeads();
+        renderContent();
+      }
+    }
+    document.getElementById('liveStatus').textContent = 'Live • Supabase Synced';
+  } catch (e) {
+    document.getElementById('liveStatus').textContent = 'Live • Offline Cache';
+  }
+}
+
+function checkLock() {
+  const logged = localStorage.getItem('zenova_admin_logged') === '1' && !!localStorage.getItem('zenova_admin_pass');
+  if (logged) {
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    document.getElementById('dashboard').classList.add('flex');
+    renderMenu();
+    renderContent();
+    loadFromServer();
+  }
+}
+
+function unlockAdmin() {
+  const input = document.getElementById('adminPassInput').value.trim();
+  fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: input })
+  })
+    .then(r => r.json())
+    .then(d => {
+      if (d.success) {
+        localStorage.setItem('zenova_admin_logged', '1');
+        localStorage.setItem('zenova_admin_pass', input);
+        logActivity('Admin Login');
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        document.getElementById('dashboard').classList.add('flex');
+        showToast('Welcome back! Admin unlocked');
+        renderMenu();
+        renderContent();
+        loadFromServer();
+      } else {
+        document.getElementById('lockError').textContent = d.error || 'Wrong password. Please try again.';
+        document.getElementById('lockError').classList.remove('hidden');
+      }
+    })
+    .catch(() => {
+      document.getElementById('lockError').textContent = 'Server connection error.';
+      document.getElementById('lockError').classList.remove('hidden');
+    });
+}
+
+function logoutAdmin() {
+  localStorage.removeItem('zenova_admin_logged');
+  localStorage.removeItem('zenova_admin_pass');
+  location.reload();
+}
+
+function toggleSidebar() {
+  if (window.innerWidth < 768) { openDrawer(); return; }
+  sidebarCollapsed = !sidebarCollapsed;
+  const sb = document.getElementById('sidebar');
+  const brand = document.getElementById('sidebarBrand');
+  if (sidebarCollapsed) {
+    sb.classList.remove('w-[300px]');
+    sb.classList.add('w-[72px]');
+    brand.classList.add('hidden');
+  } else {
+    sb.classList.add('w-[300px]');
+    sb.classList.remove('w-[72px]');
+    brand.classList.remove('hidden');
+  }
+  renderMenu();
+}
+
+function openDrawer() {
+  document.getElementById('mobileDrawer').classList.add('open');
+  document.getElementById('drawerOverlay').classList.remove('hidden');
+}
+
+function closeDrawer() {
+  document.getElementById('mobileDrawer').classList.remove('open');
+  document.getElementById('drawerOverlay').classList.add('hidden');
+}
+
+function renderMenu() {
+  const pending = clientsData.filter(c => c.paymentStatus !== 'Paid').length;
+  const html = TABS.map(t => `<button onclick="setTab('${t}')" class="tab-btn ${activeTab === t ? 'active' : ''}"><span class="flex-1 truncate">${t}</span>${t === 'Clients & Payment Status' && pending > 0 ? ' <span class="text-[9px] bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full">' + pending + ' pending</span>' : ''}</button>`).join('');
+  document.getElementById('menuList').innerHTML = html;
+  document.getElementById('drawerMenu').innerHTML = TABS.map(t => `<button onclick="setTab('${t}');closeDrawer()" class="tab-btn ${activeTab === t ? 'active' : ''}"><span class="flex-1 truncate">${t}</span></button>`).join('');
+  document.getElementById('mobileBottom').innerHTML = TABS.slice(0, 5).map(t => `<button onclick="setTab('${t}')" class="shrink-0 px-3 py-2 rounded-full text-[10px] border ${activeTab === t ? 'bg-[#00B894] text-black border-[#00B894]' : 'bg-white/5 text-slate-400 border-white/10'}">${t.split(' ')[0]}</button>`).join('');
+}
+
+function setTab(id) {
+  activeTab = id;
+  document.getElementById('topTitle').innerText = id;
+  renderMenu();
+  renderContent();
+  window.scrollTo(0, 0);
+}
+
+function paymentBadge(s) {
+  if (s === 'Paid') return '<span class="px-2 py-1 rounded-full text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">✅ Paid</span>';
+  if (s === 'Pending') return '<span class="px-2 py-1 rounded-full text-[10px] bg-yellow-500/15 text-yellow-300 border border-yellow-500/30 font-bold">⏳ Pending</span>';
+  if (s === 'Failed') return '<span class="px-2 py-1 rounded-full text-[10px] bg-red-500/15 text-red-300 border border-red-500/30 font-bold">❌ Failed</span>';
+  return '<span class="px-2 py-1 rounded-full text-[10px] bg-slate-500/20 text-slate-300 border border-slate-500/30">' + s + '</span>';
+}
+
+function getAmount(pkg) {
+  if (pkg.includes('Starter')) return { usd: 43, ngn: 65000 };
+  if (pkg.includes('Premium')) return { usd: 80, ngn: 120000 };
+  if (pkg.includes('Pro')) return { usd: 133, ngn: 200000 };
+  if (pkg.includes('Consultancy')) return { usd: 32, ngn: 49000 };
+  if (pkg.includes('GBP')) return { usd: 36, ngn: 55000 };
+  if (pkg.includes('Website')) return { usd: 80, ngn: 120000 };
+  return { usd: 43, ngn: 65000 };
+}
+
+function defaultChannels(pkg) {
+  const amt = getAmount(pkg);
+  return {
+    website: { on: false, type: "one-time", priceNGN: 120000, priceUSD: 80, status: "paused" },
+    whatsapp: { on: false, type: "monthly", priceNGN: amt.ngn, priceUSD: amt.usd, status: "paused" },
+    gbp: { on: false, type: "one-time", priceNGN: 55000, priceUSD: 36, status: "paused" },
+    googleAds: { on: false, type: "monthly", priceNGN: 75000, priceUSD: 50, status: "paused" },
+    aiVideo: { on: false, type: "monthly", priceNGN: 50000, priceUSD: 33, status: "paused" }
+  };
+}
+
+function openAddClient() { document.getElementById('addClientModal').classList.add('open'); }
+function closeAddClient() { document.getElementById('addClientModal').classList.remove('open'); }
+
+function saveNewClient() {
+  const name = document.getElementById('newName').value.trim();
+  const biz = document.getElementById('newBiz').value.trim();
+  const email = document.getElementById('newEmail').value.trim();
+  const phone = document.getElementById('newPhone').value.trim();
+  const pkg = document.getElementById('newPkg').value;
+  const field = document.getElementById('newField').value;
+  const pay = document.getElementById('newPay').value;
+
+  if (!name || !biz || !email || !phone) {
+    showToast('Please fill Name + Business + Email + Phone');
+    return;
+  }
+
+  const amt = getAmount(pkg);
+  const id = 'CLI-' + String(clientsData.length + 1).padStart(3, '0');
+  const c = {
+    id, name, biz, email, mobile: phone, pkg, field,
+    status: pay === 'Paid',
+    paymentStatus: pay,
+    lastPayment: pay === 'Paid' ? new Date().toISOString().slice(0, 10) : '-',
+    amountNGN: amt.ngn,
+    amountUSD: amt.usd,
+    nextDue: '-',
+    txRef: 'ZENOVA-' + id + '-' + Date.now(),
+    channels: defaultChannels(pkg)
+  };
+
+  clientsData.unshift(c);
+  saveClients();
+  logActivity('Real Client Added — ' + name);
+  closeAddClient();
+  showToast('✅ Real Client Added — ' + name);
+  renderContent();
+
+  fetch('/api/admin/add-client', {
+    method: 'POST',
+    headers: getAdminHeaders(),
+    body: JSON.stringify(c)
+  }).catch(() => {});
+}
+
+function deleteClient(id) {
+  if (!confirm('Delete this client from view?')) return;
+  clientsData = clientsData.filter(c => c.id !== id);
+  saveClients();
+  logActivity('Client Removed — ' + id);
+  showToast('Client Removed');
+  renderContent();
+}
+
+function toggleChannel(clientId, channel) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c || !c.channels[channel]) return;
+  c.channels[channel].on = !c.channels[channel].on;
+  c.channels[channel].status = c.channels[channel].on ? 'active' : 'paused';
+  saveClients();
+  logActivity(`Channel ${channel} for ${c.name} → ${c.channels[channel].on ? 'ON' : 'OFF'}`);
+  showToast(`${channel} ${c.name} → ${c.channels[channel].on ? 'ACTIVE' : 'PAUSED'}`);
+  renderContent();
+
+  fetch('/api/toggle-channel', {
+    method: 'POST',
+    headers: getAdminHeaders(),
+    body: JSON.stringify({ clientId, channel, on: c.channels[channel].on })
+  }).catch(() => {});
+}
+
+function approveService(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  c.status = true;
+  c.paymentStatus = 'Paid';
+  c.lastPayment = new Date().toISOString().slice(0, 10);
+  saveClients();
+  logActivity(`Service Approved for ${c.name} — Payment Paid`);
   showToast(`✅ Service Approved — ${c.name} — Payment Paid`);
   renderContent();
-  fetch('/api/admin/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId})}).catch(()=>{});
+
+  fetch('/api/admin/approve', {
+    method: 'POST',
+    headers: getAdminHeaders(),
+    body: JSON.stringify({ clientId, txRef: c.txRef })
+  }).catch(() => {});
 }
-function deployBot(clientId){
-  const c=clientsData.find(x=>x.id===clientId);
-  Object.keys(c.channels).forEach(ch=>{ c.channels[ch].on=true; c.channels[ch].status='active'; });
-  c.status=true; saveClients(); logActivity(`Bot Deployed for ${c.name}`);
+
+function deployBot(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  Object.keys(c.channels).forEach(ch => {
+    c.channels[ch].on = true;
+    c.channels[ch].status = 'active';
+  });
+  c.status = true;
+  saveClients();
+  logActivity(`Bot Deployed for ${c.name}`);
   showToast(`🚀 Bot Deployed for ${c.name} — All Channels ON`);
   renderContent();
-  fetch('/api/deploy-bot',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId,clientName:c.name,channels:Object.keys(c.channels),package:c.pkg})}).catch(()=>{});
+
+  fetch('/api/deploy-bot', {
+    method: 'POST',
+    headers: getAdminHeaders(),
+    body: JSON.stringify({ clientId, clientName: c.name, channels: Object.keys(c.channels), package: c.pkg })
+  }).catch(() => {});
 }
-function pauseAll(clientId){
-  const c=clientsData.find(x=>x.id===clientId);
-  Object.keys(c.channels).forEach(ch=>{ c.channels[ch].on=false; c.channels[ch].status='paused'; });
-  c.status=false; saveClients(); logActivity(`All Paused for ${c.name}`);
-  showToast(`⏸️ All Paused — ${c.name}`); renderContent();
+
+function pauseAll(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  Object.keys(c.channels).forEach(ch => {
+    c.channels[ch].on = false;
+    c.channels[ch].status = 'paused';
+  });
+  c.status = false;
+  saveClients();
+  logActivity(`All Paused for ${c.name}`);
+  showToast(`⏸️ All Paused — ${c.name}`);
+  renderContent();
 }
-function openClient(clientId){
-  const c=clientsData.find(x=>x.id===clientId);
-  document.getElementById('clientModalTitle').textContent=c.name+' • '+c.biz;
-  document.getElementById('clientModalBody').innerHTML=`
+
+function openClient(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  document.getElementById('clientModalTitle').textContent = c.name + ' • ' + c.biz;
+  document.getElementById('clientModalBody').innerHTML = `
   <div class="space-y-4 text-xs">
-  <div class="p-4 rounded-xl bg-[#04222B] border border-teal-500/20 grid grid-cols-2 gap-3">
-  <div><span class="text-slate-400">Name:</span><br><b>${c.name}</b></div><div><span class="text-slate-400">Business:</span><br><b>${c.biz}</b></div>
-  <div><span class="text-slate-400">Email:</span><br>${c.email}</div><div><span class="text-slate-400">Phone:</span><br>${c.mobile}</div>
-  <div><span class="text-slate-400">Package:</span><br><b>${c.pkg}</b></div><div><span class="text-slate-400">Field:</span><br>${c.field}</div>
-  <div><span class="text-slate-400">Payment:</span><br>${paymentBadge(c.paymentStatus)}</div><div><span class="text-slate-400">Amount:</span><br><span class="dual">$${c.amountUSD} / ₦${c.amountNGN.toLocaleString()}</span></div>
-  <div><span class="text-slate-400">Last Payment:</span><br>${c.lastPayment}</div><div><span class="text-slate-400">Next Due:</span><br>${c.nextDue}</div>
-  <div class="col-span-2"><span class="text-slate-400">Tx Ref:</span> <span class="font-mono text-[10px]">${c.txRef}</span></div>
-  </div>
-  <div><div class="font-bold mb-2">Services / Channels — Toggle</div><div class="space-y-2">${Object.keys(c.channels).map(ch=>{const d=c.channels[ch];return `<div class="flex justify-between items-center p-3 rounded-xl bg-[#04222B] border border-teal-500/20"><div><b class="capitalize">${ch}</b> • <span class="text-slate-400">${d.type} • $${d.priceUSD} / ₦${d.priceNGN.toLocaleString()} • ${d.status}</span></div><div class="toggle ${d.on?'on':''}" onclick="toggleChannel('${c.id}','${ch}');openClient('${c.id}')"></div></div>`}).join('')}</div></div>
-  <div class="grid grid-cols-2 gap-2">
-  <button onclick="approveService('${c.id}');closeClientModal()" class="h-11 rounded-xl bg-[#00B894] text-black font-bold">✅ Approve Service</button>
-  <button onclick="deployBot('${c.id}');closeClientModal()" class="h-11 rounded-xl bg-white text-black font-bold">🚀 Deploy Bot</button>
-  <button onclick="openPaymentModal('${c.id}')" class="h-11 rounded-xl bg-white/5 border border-white/10 font-bold">💳 Payment Details</button>
-  <a href="https://wa.me/${c.mobile.replace('+','')}" target="_blank" class="h-11 rounded-xl bg-[#25D366] text-black font-bold flex items-center justify-center">💬 WhatsApp Client</a>
-  <button onclick="deleteClient('${c.id}');closeClientModal()" class="col-span-2 h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-[11px]">🗑️ Delete Client</button>
-  </div>
+    <div class="p-4 rounded-xl bg-[#04222B] border border-teal-500/20 grid grid-cols-2 gap-3">
+      <div><span class="text-slate-400">Name:</span><br><b>${c.name}</b></div>
+      <div><span class="text-slate-400">Business:</span><br><b>${c.biz}</b></div>
+      <div><span class="text-slate-400">Email:</span><br>${c.email}</div>
+      <div><span class="text-slate-400">Phone:</span><br>${c.mobile}</div>
+      <div><span class="text-slate-400">Package:</span><br><b>${c.pkg}</b></div>
+      <div><span class="text-slate-400">Field:</span><br>${c.field}</div>
+      <div><span class="text-slate-400">Payment:</span><br>${paymentBadge(c.paymentStatus)}</div>
+      <div><span class="text-slate-400">Amount:</span><br><span class="dual">$${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()}</span></div>
+      <div><span class="text-slate-400">Last Payment:</span><br>${c.lastPayment}</div>
+      <div><span class="text-slate-400">Next Due:</span><br>${c.nextDue}</div>
+      <div class="col-span-2"><span class="text-slate-400">Tx Ref:</span> <span class="font-mono text-[10px]">${c.txRef}</span></div>
+    </div>
+    <div>
+      <div class="font-bold mb-2">Services / Channels — Toggle</div>
+      <div class="space-y-2">
+        ${Object.keys(c.channels).map(ch => {
+          const d = c.channels[ch];
+          return `<div class="flex justify-between items-center p-3 rounded-xl bg-[#04222B] border border-teal-500/20">
+            <div><b class="capitalize">${ch}</b> • <span class="text-slate-400">${d.type} • $${d.priceUSD} / ₦${d.priceNGN.toLocaleString()} • ${d.status}</span></div>
+            <div class="toggle ${d.on ? 'on' : ''}" onclick="toggleChannel('${c.id}','${ch}');openClient('${c.id}')"></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="approveService('${c.id}');closeClientModal()" class="h-11 rounded-xl bg-[#00B894] text-black font-bold">✅ Approve Service</button>
+      <button onclick="deployBot('${c.id}');closeClientModal()" class="h-11 rounded-xl bg-white text-black font-bold">🚀 Deploy Bot</button>
+      <button onclick="openPaymentModal('${c.id}')" class="h-11 rounded-xl bg-white/5 border border-white/10 font-bold">💳 Payment Details</button>
+      <a href="https://wa.me/${String(c.mobile).replace('+', '')}" target="_blank" class="h-11 rounded-xl bg-[#25D366] text-black font-bold flex items-center justify-center">💬 WhatsApp Client</a>
+      <button onclick="deleteClient('${c.id}');closeClientModal()" class="col-span-2 h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-[11px]">🗑️ Remove Client</button>
+    </div>
   </div>`;
   document.getElementById('clientModal').classList.add('open');
 }
-function closeClientModal(){document.getElementById('clientModal').classList.remove('open');}
-function openPaymentModal(clientId){
-  const c=clientsData.find(x=>x.id===clientId);
-  document.getElementById('paymentModalBody').innerHTML=`
+
+function closeClientModal() { document.getElementById('clientModal').classList.remove('open'); }
+
+function openPaymentModal(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  document.getElementById('paymentModalBody').innerHTML = `
   <div class="space-y-4 text-xs">
-  <div class="p-4 rounded-xl bg-[#04222B] border border-white/10">
-  <div class="flex justify-between py-1"><span class="text-slate-400">Client:</span><b>${c.name}</b></div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Business:</span><b>${c.biz}</b></div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Package:</span><b>${c.pkg}</b></div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Amount:</span><b class="teal-text">$${c.amountUSD} / ₦${c.amountNGN.toLocaleString()}</b></div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Status:</span>${paymentBadge(c.paymentStatus)}</div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Last Payment:</span>${c.lastPayment}</div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Next Due:</span>${c.nextDue}</div>
-  <div class="flex justify-between py-1"><span class="text-slate-400">Tx Ref:</span><span class="font-mono text-[10px]">${c.txRef}</span></div>
-  </div>
-  <div class="grid grid-cols-2 gap-2">
-  <button onclick="verifyPayment('${c.id}')" class="h-11 rounded-xl bg-[#00B894] text-black font-bold">Verify Payment →</button>
-  <button onclick="markPaid('${c.id}')" class="h-11 rounded-xl bg-emerald-500 text-black font-bold">Mark as Paid</button>
-  </div>
-  <div id="verifyResult" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px]"></div>
-  <button onclick="sendPayLink('${c.id}')" class="w-full h-11 rounded-xl bg-white/5 border border-white/10 font-bold">📩 Send Pay Link on WhatsApp</button>
+    <div class="p-4 rounded-xl bg-[#04222B] border border-white/10">
+      <div class="flex justify-between py-1"><span class="text-slate-400">Client:</span><b>${c.name}</b></div>
+      <div class="flex justify-between py-1"><span class="text-slate-400">Business:</span><b>${c.biz}</b></div>
+      <div class="flex justify-between py-1"><span class="text-slate-400">Package:</span><b>${c.pkg}</b></div>
+      <div class="flex justify-between py-1"><span class="text-slate-400">Amount:</span><b class="teal-text">$${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()}</b></div>
+      <div class="flex justify-between py-1"><span class="text-slate-400">Status:</span>${paymentBadge(c.paymentStatus)}</div>
+      <div class="flex justify-between py-1"><span class="text-slate-400">Last Payment:</span>${c.lastPayment}</div>
+      <div class="flex justify-between py-1"><span class="text-slate-400">Tx Ref:</span><span class="font-mono text-[10px]">${c.txRef}</span></div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="verifyPayment('${c.id}')" class="h-11 rounded-xl bg-[#00B894] text-black font-bold">Verify Gateway →</button>
+      <button onclick="markPaid('${c.id}')" class="h-11 rounded-xl bg-emerald-500 text-black font-bold">Mark as Paid</button>
+    </div>
+    <div id="verifyResult" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px]"></div>
+    <button onclick="sendPayLink('${c.id}')" class="w-full h-11 rounded-xl bg-white/5 border border-white/10 font-bold">📩 Send Pay Link on WhatsApp</button>
   </div>`;
   document.getElementById('paymentModal').classList.add('open');
 }
-function closePaymentModal(){document.getElementById('paymentModal').classList.remove('open');}
-function verifyPayment(clientId){
-  const c=clientsData.find(x=>x.id===clientId);
-  const res=document.getElementById('verifyResult'); res.classList.remove('hidden'); res.innerHTML='Verifying '+c.txRef+'... Please wait...';
-  fetch('/api/verify-payment/'+encodeURIComponent(c.txRef)).then(r=>r.json()).then(d=>{
-    if(d.success){c.paymentStatus='Paid'; saveClients(); res.innerHTML='✅ Payment Verified — '+c.txRef+' — $'+c.amountUSD+' / ₦'+c.amountNGN.toLocaleString()+' — Paid'; showToast('Payment Verified — '+c.name); renderContent();}
-    else{res.innerHTML='Status: '+(d.message||'Pending')+' — If money deducted, check again in 2 mins or mark manually.';}
-  }).catch(()=>{res.innerHTML='Verification pending. Check dashboard or mark manually if client shared proof.';});
-}
-function markPaid(clientId){const c=clientsData.find(x=>x.id===clientId); c.paymentStatus='Paid'; c.lastPayment=new Date().toISOString().slice(0,10); saveClients(); logActivity('Payment Marked Paid — '+c.name); showToast('✅ Marked Paid — '+c.name); closePaymentModal(); renderContent();}
-function sendPayLink(clientId){const c=clientsData.find(x=>x.id===clientId); const msg=encodeURIComponent(`Hello ${c.name}, your payment for ${c.pkg} — $${c.amountUSD} / ₦${c.amountNGN.toLocaleString()} is pending. Pay here: https://www.krishnyanshzenovapeaks.com/altraai.html — Zenova Peaks`); window.open(`https://wa.me/${c.mobile.replace('+','')}?text=${msg}`,'_blank');}
-function updateLeadStatus(id,status){const l=leadsData.find(x=>x.id===id); l.status=status; saveLeads(); logActivity('Lead '+l.name+' → '+status); showToast('Lead → '+status); renderContent();}
-function saveHomepage(){homepageData.heroTitle=document.getElementById('hpTitle').value; homepageData.heroSub=document.getElementById('hpSub').value; localStorage.setItem('zenova_homepage_v2',JSON.stringify(homepageData)); logActivity('Homepage updated'); showToast('Homepage Saved');}
-function saveAbout(){aboutData.ceoName=document.getElementById('aboutName').value; aboutData.aboutText=document.getElementById('aboutText').value; localStorage.setItem('zenova_about_v2',JSON.stringify(aboutData)); logActivity('About updated'); showToast('About Saved');}
-function emptyClientsHTML(){return `<div class="card p-10 text-center"><div style="font-size:48px">👥</div><div class="font-bold text-[16px] mt-3">No Clients Yet</div><p class="text-[12px] text-slate-400 mt-2">Jab koi real client register ya pay karega,<br>wo yahan apne aap aa jayega — Payment Status ke saath.</p><div class="flex justify-center gap-2 mt-5 flex-wrap"><button onclick="openAddClient()" class="h-10 px-5 rounded-full bg-[#00B894] text-black font-bold text-[12px]">+ Add Real Client</button><a href="index.html" class="h-10 px-5 rounded-full bg-white/5 border border-white/10 text-[12px] flex items-center">🌐 View Website</a></div></div>`;}
-function emptyLeadsHTML(){return `<div class="card p-10 text-center"><div style="font-size:48px">📩</div><div class="font-bold text-[16px] mt-3">No Leads Yet</div><p class="text-[12px] text-slate-400 mt-2">Website form ya bot se jo real lead aayega,<br>wo yahin dikhega.</p></div>`;}
 
-function renderContent(){
-const area=document.getElementById('contentArea');
-const totalMRR=clientsData.reduce((a,c)=>a+Object.values(c.channels).filter(ch=>ch.on&&ch.type==='monthly').reduce((s,ch)=>s+ch.priceNGN,0),0);
-const totalMRRUSD=clientsData.reduce((a,c)=>a+Object.values(c.channels).filter(ch=>ch.on&&ch.type==='monthly').reduce((s,ch)=>s+ch.priceUSD,0),0);
-const activeBots=clientsData.reduce((a,c)=>a+Object.values(c.channels).filter(ch=>ch.on).length,0);
-const paidCount=clientsData.filter(c=>c.paymentStatus==='Paid').length;
-const pendingCount=clientsData.filter(c=>c.paymentStatus!=='Paid').length;
+function closePaymentModal() { document.getElementById('paymentModal').classList.remove('open'); }
 
-if(activeTab==='Overview'){
-area.innerHTML=`<div class="space-y-6">
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-<div class="card p-5"><div class="text-[11px] text-slate-400">TOTAL CLIENTS</div><div class="text-2xl font-bold">${clientsData.length}</div><div class="text-[10px] text-emerald-400">Real clients only • No demo</div></div>
-<div class="card p-5"><div class="text-[11px] text-slate-400">ACTIVE BOTS / CHANNELS</div><div class="text-2xl font-bold text-emerald-400">${activeBots}</div><div class="text-[10px] text-slate-500">Across real clients</div></div>
-<div class="card p-5"><div class="text-[11px] text-slate-400">MRR — USD & NAIRA</div><div class="text-xl font-bold">$${totalMRRUSD} / ₦${totalMRR.toLocaleString()}</div><div class="text-[10px] text-slate-500">Monthly recurring</div></div>
-<div class="card p-5"><div class="text-[11px] text-slate-400">PAYMENTS</div><div class="text-2xl font-bold"><span class="text-emerald-400">${paidCount} Paid</span> <span class="text-yellow-300 text-sm">• ${pendingCount} Pending</span></div><div class="text-[10px] text-slate-500">From real client payments</div></div>
-</div>
-<div class="card p-6"><div class="font-bold text-[16px]">Welcome — Full Control Admin — Clean, No Demo</div><p class="text-[12px] text-slate-400 mt-2">Sab kuch ek jagah — Clients, Payment Status, Bot Deploy, Leads, Services, Invoices. Website jaisa clean UI. Koi demo data nahi.</p><div class="flex flex-wrap gap-2 mt-4"><button onclick="setTab('Clients & Payment Status')" class="h-11 px-5 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">View Clients & Payments →</button><button onclick="openAddClient()" class="h-11 px-5 rounded-xl bg-white text-black font-bold text-[12px]">+ Add Real Client</button><button onclick="loadFromServer();showToast('Refreshed from server')" class="h-11 px-5 rounded-xl bg-white/5 border border-white/10 text-[12px]">🔄 Refresh Live Data</button><button onclick="clearAllDemo()" class="h-11 px-5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-[12px]">Clear Demo Data</button></div></div>
-${clientsData.length===0?emptyClientsHTML():`<div class="card p-6"><div class="font-bold mb-4">Recent Payment Status — From Real Clients</div><div class="overflow-x-auto"><table class="w-full text-left text-[11px]"><thead class="text-slate-400 border-b border-white/10"><tr><th class="pb-2">Client</th><th class="pb-2">Package</th><th class="pb-2">Amount (USD / NGN)</th><th class="pb-2">Status</th><th class="pb-2">Next Due</th><th class="pb-2">Action</th></tr></thead><tbody>${clientsData.map(c=>`<tr class="border-b border-white/5"><td class="py-3"><div class="font-bold">${c.name}</div><div class="text-[10px] text-slate-400">${c.biz}</div></td><td>${c.pkg}</td><td><span class="dual">$${c.amountUSD} / ₦${c.amountNGN.toLocaleString()}</span></td><td>${paymentBadge(c.paymentStatus)}</td><td>${c.nextDue}</td><td><button onclick="openPaymentModal('${c.id}')" class="h-7 px-3 rounded-full bg-white/5 border border-white/10 text-[10px]">View →</button> <button onclick="openClient('${c.id}')" class="h-7 px-3 rounded-full bg-[#00B894] text-black font-bold text-[10px]">Manage →</button></td></tr>`).join('')}</tbody></table></div></div>`}
-${leadsData.length===0?emptyLeadsHTML():`<div class="card p-6"><div class="font-bold mb-3">Latest Leads</div>${leadsData.slice(0,3).map(l=>`<div class="flex justify-between items-center py-2 border-b border-white/5 text-[12px]"><div><b>${l.name}</b> • ${l.service} • <span class="text-slate-400">${l.date}</span></div><span class="text-[10px] px-2 py-1 rounded-full bg-white/5 border border-white/10">${l.status}</span></div>`).join('')}<button onclick="setTab('Leads')" class="mt-4 h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">View All Leads →</button></div>`}
-</div>`;
+function verifyPayment(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  const res = document.getElementById('verifyResult');
+  res.classList.remove('hidden');
+  res.innerHTML = 'Verifying ' + c.txRef + ' on Paystack / Flutterwave...';
+
+  fetch('/api/verify-payment/' + encodeURIComponent(c.txRef), { headers: getAdminHeaders() })
+    .then(r => r.json())
+    .then(d => {
+      if (d.success || d.status === 'paid') {
+        c.paymentStatus = 'Paid';
+        c.status = true;
+        saveClients();
+        res.innerHTML = '✅ Payment Verified — ' + c.txRef + ' — Paid';
+        showToast('Payment Verified — ' + c.name);
+        renderContent();
+      } else {
+        res.innerHTML = 'Status: ' + (d.message || d.status || 'Pending') + ' — Not confirmed by gateway yet.';
+      }
+    })
+    .catch(() => {
+      res.innerHTML = 'Verification request failed. Check network or mark manually if proof confirmed.';
+    });
 }
-else if(activeTab==='Clients & Payment Status'){
-if(clientsData.length===0){area.innerHTML=`<div class="space-y-6"><div class="flex justify-between items-center"><div><div class="font-bold text-[18px]">Clients & Payment Status</div><p class="text-[11px] text-slate-400">No demo — only real clients</p></div><button onclick="openAddClient()" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">+ Add Real Client</button></div>${emptyClientsHTML()}</div>`;return;}
-area.innerHTML=`<div class="space-y-6">
-<div class="flex flex-wrap justify-between gap-3 items-center"><div><div class="font-bold text-[18px]">Clients & Payment Status</div><p class="text-[11px] text-slate-400">Payment status direct client se — Paid / Pending / Failed • Approve + Deploy yahin se</p></div><div class="flex gap-2"><button onclick="openAddClient()" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">+ Add Real Client</button><button onclick="loadFromServer();showToast('Refreshed')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">🔄 Refresh</button><button onclick="exportClients()" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Export List</button></div></div>
-<div class="grid md:grid-cols-3 gap-4"><div class="card p-4"><div class="text-[11px] text-slate-400">Paid Clients</div><div class="text-xl font-bold text-emerald-400">${paidCount} Clients</div></div><div class="card p-4"><div class="text-[11px] text-slate-400">Pending / Failed</div><div class="text-xl font-bold text-yellow-300">${pendingCount} Clients</div></div><div class="card p-4"><div class="text-[11px] text-slate-400">Total Collected (This View)</div><div class="text-xl font-bold">$${clientsData.filter(c=>c.paymentStatus==='Paid').reduce((a,c)=>a+c.amountUSD,0)} / ₦${clientsData.filter(c=>c.paymentStatus==='Paid').reduce((a,c)=>a+c.amountNGN,0).toLocaleString()}</div></div></div>
-<div class="space-y-4">${clientsData.map(c=>`<div class="card p-5"><div class="flex flex-col md:flex-row justify-between gap-4"><div><div class="font-bold text-[15px]">${c.name} • ${c.biz}</div><div class="text-[11px] text-slate-400">${c.id} • ${c.email} • ${c.mobile} • ${c.field} • ${c.pkg}</div><div class="flex flex-wrap gap-2 mt-2">${paymentBadge(c.paymentStatus)} <span class="dual">$${c.amountUSD} / ₦${c.amountNGN.toLocaleString()}</span> <span class="text-[10px] text-slate-400 px-2 py-1">Last: ${c.lastPayment} • Next: ${c.nextDue} • Tx: ${c.txRef}</span></div><div class="text-[10px] text-slate-500 mt-1">${Object.values(c.channels).filter(ch=>ch.on).length}/${Object.keys(c.channels).length} channels ON • Status: <span class="${c.status?'text-emerald-400':'text-red-400'} font-bold">${c.status?'Active':'Paused'}</span></div></div><div class="flex flex-wrap gap-2 items-start"><button onclick="approveService('${c.id}')" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">✅ Approve</button><button onclick="deployBot('${c.id}')" class="h-9 px-4 rounded-full bg-white text-black font-bold text-[11px]">🚀 Deploy Bot</button><button onclick="openPaymentModal('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">💳 Payment</button><button onclick="openClient('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Manage →</button></div></div><div class="mt-4 grid md:grid-cols-3 lg:grid-cols-5 gap-2">${Object.keys(c.channels).map(ch=>{const d=c.channels[ch];return `<div class="p-3 rounded-xl bg-[#04222B] border ${d.on?'border-teal-500/30':'border-white/10 opacity-60'}"><div class="flex justify-between items-start"><div><div class="font-bold text-[11px] capitalize">${ch}</div><div class="text-[10px] text-slate-400">$${d.priceUSD} / ₦${d.priceNGN.toLocaleString()} • ${d.type}</div><div class="text-[9px] ${d.status==='active'?'text-emerald-400':'text-yellow-300'}">${d.status}</div></div><div class="toggle ${d.on?'on':''}" onclick="toggleChannel('${c.id}','${ch}')"></div></div></div>`}).join('')}</div></div>`).join('')}</div>
-</div>`;
+
+function markPaid(clientId) {
+  approveService(clientId);
+  closePaymentModal();
 }
-else if(activeTab==='Altra AI Clients'){
-const altra=clientsData.filter(c=>c.pkg.includes('Altra'));
-if(altra.length===0){area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Altra AI Clients</div>${emptyClientsHTML()}</div>`;return;}
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Altra AI Clients</div><p class="text-[11px] text-slate-400">Sirf Altra AI wale clients — HEXA Memory • Local Voice • Midnight Report (11 PM, owner only)</p><div class="space-y-4">${altra.map(c=>`<div class="card p-5 flex flex-col md:flex-row justify-between gap-4"><div><div class="font-bold">${c.name} • ${c.biz}</div><div class="text-[11px] text-slate-400">${c.field} • ${c.pkg} • WhatsApp Bot: ${c.channels.whatsapp.on?'ON':'OFF'}</div><div class="mt-2 flex gap-2">${paymentBadge(c.paymentStatus)} <span class="dual">$${c.amountUSD} / ₦${c.amountNGN.toLocaleString()}</span></div><div class="text-[10px] text-slate-500 mt-1">Features: HEXA Memory ✅ • Local Voice ✅ • Midnight Report 11 PM ✅ • AX Bot Icon ✅</div></div><div class="flex gap-2 items-start"><button onclick="deployBot('${c.id}')" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">🚀 Deploy</button><button onclick="openClient('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Manage →</button></div></div>`).join('')}</div></div>`;
+
+function sendPayLink(clientId) {
+  const c = clientsData.find(x => x.id === clientId);
+  if (!c) return;
+  const msg = encodeURIComponent(`Hello ${c.name}, your payment for ${c.pkg} — $${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()} is ready. Pay securely via Paystack or Flutterwave here: https://www.krishnyanshzenovapeaks.com/altraai.html — Krishnyansh Zenova Peaks Ltd`);
+  window.open(`https://wa.me/${String(c.mobile).replace('+', '')}?text=${msg}`, '_blank');
 }
-else if(activeTab==='Leads'){
-if(leadsData.length===0){area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Leads — Form + Bot Capture</div>${emptyLeadsHTML()}</div>`;return;}
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Leads — Form + Bot Capture</div><div class="space-y-3">${leadsData.map(l=>`<div class="card p-5 flex flex-col md:flex-row justify-between gap-4"><div><div class="font-bold">${l.name} • ${l.service}</div><div class="text-[11px] text-slate-400">${l.phone} • ${l.email} • ${l.source} • ${l.date}</div><p class="text-[12px] text-slate-300 mt-1">${l.message}</p></div><div class="flex gap-2 items-start flex-wrap"><span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px]">${l.status}</span><button onclick="updateLeadStatus('${l.id}','Contacted')" class="h-8 px-3 rounded-full bg-white/5 border border-white/10 text-[10px]">Contacted</button><button onclick="updateLeadStatus('${l.id}','Converted')" class="h-8 px-3 rounded-full bg-[#00B894] text-black font-bold text-[10px]">Converted ✅</button><a href="https://wa.me/${l.phone.replace('+','')}" target="_blank" class="h-8 px-3 rounded-full bg-[#25D366] text-black font-bold text-[10px] flex items-center">WhatsApp</a></div></div>`).join('')}</div></div>`;
+
+function updateLeadStatus(id, status) {
+  const l = leadsData.find(x => x.id === id);
+  if (!l) return;
+  l.status = status;
+  saveLeads();
+  logActivity('Lead ' + l.name + ' → ' + status);
+  showToast('Lead → ' + status);
+  renderContent();
 }
-else if(activeTab==='Services & Pricing'){
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Services & Pricing — USD & Naira Together</div><p class="text-[11px] text-slate-400">Website pe bhi yahi prices dikhenge — dono currency ek saath</p><div class="grid md:grid-cols-2 gap-4">${servicesData.map(s=>`<div class="card p-5 flex justify-between gap-4"><div><div class="font-bold">${s.name}</div><div class="text-[11px] text-slate-400">${s.note} • ${s.type}</div></div><span class="dual">${s.price}</span></div>`).join('')}</div><div class="card p-5"><div class="font-bold mb-2">Note</div><p class="text-[11px] text-slate-400">Altra AI ka Pay button homepage pe nahi hai — sirf Explore Altra AI pe redirect hota hai. Baaki sab services pe Pay button hai.</p></div></div>`;
+
+function saveHomepage() {
+  homepageData.heroTitle = document.getElementById('hpTitle').value;
+  homepageData.heroSub = document.getElementById('hpSub').value;
+  localStorage.setItem('zenova_homepage_v2', JSON.stringify(homepageData));
+  logActivity('Homepage updated');
+  showToast('Homepage Saved');
 }
-else if(activeTab==='Subscriptions'){
-if(clientsData.length===0){area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Subscriptions — Monthly / One-time</div>${emptyClientsHTML()}</div>`;return;}
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Subscriptions — Monthly / One-time</div><div class="overflow-x-auto card p-5"><table class="w-full text-left text-[11px]"><thead class="text-slate-400 border-b border-white/10"><tr><th class="pb-2">Client</th><th class="pb-2">Service</th><th class="pb-2">Type</th><th class="pb-2">Amount</th><th class="pb-2">Next Due</th><th class="pb-2">Status</th></tr></thead><tbody>${clientsData.flatMap(c=>Object.keys(c.channels).map(ch=>{const d=c.channels[ch];return `<tr class="border-b border-white/5"><td class="py-2"><b>${c.name}</b><div class="text-[10px] text-slate-400">${c.biz}</div></td><td class="capitalize">${ch}</td><td>${d.type}</td><td><span class="dual">$${d.priceUSD} / ₦${d.priceNGN.toLocaleString()}</span></td><td>${c.nextDue}</td><td>${paymentBadge(c.paymentStatus)}</td></tr>`})).join('')}</tbody></table></div></div>`;
+
+function saveAbout() {
+  aboutData.ceoName = document.getElementById('aboutName').value;
+  aboutData.aboutText = document.getElementById('aboutText').value;
+  localStorage.setItem('zenova_about_v2', JSON.stringify(aboutData));
+  logActivity('About updated');
+  showToast('About Saved');
 }
-else if(activeTab==='Invoices'){
-if(clientsData.length===0){area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Invoices — USD & Naira</div>${emptyClientsHTML()}</div>`;return;}
-area.innerHTML=`<div class="space-y-6"><div class="flex justify-between items-center"><div class="font-bold text-[18px]">Invoices — USD & Naira</div><button onclick="showToast('New Invoice — Client select karke banao')" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">+ New Invoice</button></div><div class="space-y-3">${clientsData.map(c=>`<div class="card p-5 flex flex-col md:flex-row justify-between gap-4"><div><div class="font-bold">INV-${c.id} • ${c.name}</div><div class="text-[11px] text-slate-400">${c.biz} • ${c.pkg} • Tx: ${c.txRef}</div><div class="mt-2"><span class="dual">$${c.amountUSD} / ₦${c.amountNGN.toLocaleString()}</span> ${paymentBadge(c.paymentStatus)}</div></div><div class="flex gap-2 items-start"><button onclick="openPaymentModal('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">View Payment →</button><button onclick="sendPayLink('${c.id}')" class="h-9 px-4 rounded-full bg-[#25D366] text-black font-bold text-[11px]">Send Pay Link</button></div></div>`).join('')}</div></div>`;
+
+function emptyClientsHTML() {
+  return `<div class="card p-10 text-center">
+    <div style="font-size:48px">👥</div>
+    <div class="font-bold text-[16px] mt-3">No Clients Yet</div>
+    <p class="text-[12px] text-slate-400 mt-2">When a client registers or completes Paystack/Flutterwave checkout,<br>they will appear here automatically with live payment status.</p>
+    <div class="flex justify-center gap-2 mt-5 flex-wrap">
+      <button onclick="openAddClient()" class="h-10 px-5 rounded-full bg-[#00B894] text-black font-bold text-[12px]">+ Add Real Client</button>
+      <a href="index.html" class="h-10 px-5 rounded-full bg-white/5 border border-white/10 text-[12px] flex items-center">🌐 View Website</a>
+    </div>
+  </div>`;
 }
-else if(activeTab==='Bot Deployment'){
-if(clientsData.length===0){area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Bot Deployment Center — All Channels</div>${emptyClientsHTML()}</div>`;return;}
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Bot Deployment Center — All Channels</div><p class="text-[11px] text-slate-400">Website + WhatsApp + GBP + Google Ads + AI Video — ek click me deploy / pause</p><div class="space-y-4">${clientsData.map(c=>`<div class="card p-5"><div class="flex flex-col md:flex-row justify-between gap-4"><div><div class="font-bold">${c.name} • ${c.biz}</div><div class="text-[11px] text-slate-400">${c.pkg} • ${c.field} • ${Object.values(c.channels).filter(ch=>ch.on).length}/${Object.keys(c.channels).length} ON • ${paymentBadge(c.paymentStatus)}</div></div><div class="flex gap-2"><button onclick="deployBot('${c.id}')" class="h-9 px-4 rounded-full bg-emerald-500 text-black font-bold text-[11px]">🚀 Deploy ALL</button><button onclick="pauseAll('${c.id}')" class="h-9 px-4 rounded-full bg-red-500/10 border border-red-500/20 text-red-300 text-[11px]">⏸️ Pause ALL</button><button onclick="openClient('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Manage →</button></div></div><div class="mt-4 grid md:grid-cols-3 lg:grid-cols-5 gap-2">${Object.keys(c.channels).map(ch=>{const d=c.channels[ch];return `<div class="p-3 rounded-xl bg-[#04222B] border ${d.on?'border-teal-500/30':'border-white/10 opacity-60'}"><div class="flex justify-between"><div><b class="capitalize text-[11px]">${ch}</b><div class="text-[10px] text-slate-400">${d.status}</div></div><div class="toggle ${d.on?'on':''}" onclick="toggleChannel('${c.id}','${ch}')"></div></div></div>`}).join('')}</div></div>`).join('')}</div></div>`;
+
+function emptyLeadsHTML() {
+  return `<div class="card p-10 text-center">
+    <div style="font-size:48px">📩</div>
+    <div class="font-bold text-[16px] mt-3">No Leads Yet</div>
+    <p class="text-[12px] text-slate-400 mt-2">Leads captured from AltraAI Chat, Voice Care, and Website Forms appear here.</p>
+  </div>`;
 }
-else if(activeTab==='Homepage'){
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Homepage — Edit</div><div class="card p-6 space-y-4"><div><label class="text-[11px] text-slate-400">Hero Title</label><input id="hpTitle" value="${homepageData.heroTitle}" class="w-full h-11 rounded-xl px-3 mt-1"></div><div><label class="text-[11px] text-slate-400">Hero Subtitle</label><textarea id="hpSub" class="w-full rounded-xl p-3 mt-1">${homepageData.heroSub}</textarea></div><button onclick="saveHomepage()" class="h-11 px-6 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">Save Homepage</button></div></div>`;
+
+function renderContent() {
+  const area = document.getElementById('contentArea');
+  const totalMRR = clientsData.reduce((a, c) => a + Object.values(c.channels || {}).filter(ch => ch.on && ch.type === 'monthly').reduce((s, ch) => s + ch.priceNGN, 0), 0);
+  const totalMRRUSD = clientsData.reduce((a, c) => a + Object.values(c.channels || {}).filter(ch => ch.on && ch.type === 'monthly').reduce((s, ch) => s + ch.priceUSD, 0), 0);
+  const activeBots = clientsData.reduce((a, c) => a + Object.values(c.channels || {}).filter(ch => ch.on).length, 0);
+  const paidCount = clientsData.filter(c => c.paymentStatus === 'Paid').length;
+  const pendingCount = clientsData.filter(c => c.paymentStatus !== 'Paid').length;
+
+  if (activeTab === 'Overview') {
+    area.innerHTML = `<div class="space-y-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="card p-5"><div class="text-[11px] text-slate-400">TOTAL CLIENTS</div><div class="text-2xl font-bold">${clientsData.length}</div><div class="text-[10px] text-emerald-400">Live Supabase synced</div></div>
+        <div class="card p-5"><div class="text-[11px] text-slate-400">ACTIVE BOTS / CHANNELS</div><div class="text-2xl font-bold text-emerald-400">${activeBots}</div><div class="text-[10px] text-slate-500">Across active clients</div></div>
+        <div class="card p-5"><div class="text-[11px] text-slate-400">MRR — USD & NAIRA</div><div class="text-xl font-bold">$${totalMRRUSD} / ₦${totalMRR.toLocaleString()}</div><div class="text-[10px] text-slate-500">Monthly recurring</div></div>
+        <div class="card p-5"><div class="text-[11px] text-slate-400">PAYMENTS</div><div class="text-2xl font-bold"><span class="text-emerald-400">${paidCount} Paid</span> <span class="text-yellow-300 text-sm">• ${pendingCount} Pending</span></div><div class="text-[10px] text-slate-500">Paystack + Flutterwave</div></div>
+      </div>
+      <div class="card p-6">
+        <div class="font-bold text-[16px]">Welcome — Krishnyansh Zenova Peaks Admin Control</div>
+        <p class="text-[12px] text-slate-400 mt-2">Manage clients, verify Paystack & Flutterwave payments, deploy AltraAI bots, and track leads in real time.</p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <button onclick="setTab('Clients & Payment Status')" class="h-11 px-5 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">View Clients & Payments →</button>
+          <button onclick="openAddClient()" class="h-11 px-5 rounded-xl bg-white text-black font-bold text-[12px]">+ Add Real Client</button>
+          <button onclick="loadFromServer();showToast('Refreshed from Supabase')" class="h-11 px-5 rounded-xl bg-white/5 border border-white/10 text-[12px]">🔄 Refresh Live Data</button>
+        </div>
+      </div>
+      ${clientsData.length === 0 ? emptyClientsHTML() : `<div class="card p-6">
+        <div class="font-bold mb-4">Recent Client Payments</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[11px]">
+            <thead class="text-slate-400 border-b border-white/10">
+              <tr><th class="pb-2">Client</th><th class="pb-2">Package</th><th class="pb-2">Amount</th><th class="pb-2">Status</th><th class="pb-2">Date</th><th class="pb-2">Action</th></tr>
+            </thead>
+            <tbody>
+              ${clientsData.map(c => `<tr class="border-b border-white/5">
+                <td class="py-3"><div class="font-bold">${c.name}</div><div class="text-[10px] text-slate-400">${c.biz}</div></td>
+                <td>${c.pkg}</td>
+                <td><span class="dual">$${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()}</span></td>
+                <td>${paymentBadge(c.paymentStatus)}</td>
+                <td>${c.lastPayment}</td>
+                <td>
+                  <button onclick="openPaymentModal('${c.id}')" class="h-7 px-3 rounded-full bg-white/5 border border-white/10 text-[10px]">Verify →</button>
+                  <button onclick="openClient('${c.id}')" class="h-7 px-3 rounded-full bg-[#00B894] text-black font-bold text-[10px]">Manage →</button>
+                </td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`}
+      ${leadsData.length === 0 ? emptyLeadsHTML() : `<div class="card p-6">
+        <div class="font-bold mb-3">Latest Leads</div>
+        ${leadsData.slice(0, 5).map(l => `<div class="flex justify-between items-center py-2 border-b border-white/5 text-[12px]">
+          <div><b>${l.name}</b> • ${l.service} • <span class="text-slate-400">${l.date}</span></div>
+          <span class="text-[10px] px-2 py-1 rounded-full bg-white/5 border border-white/10">${l.status}</span>
+        </div>`).join('')}
+        <button onclick="setTab('Leads')" class="mt-4 h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">View All Leads →</button>
+      </div>`}
+    </div>`;
+  } else if (activeTab === 'Clients & Payment Status') {
+    if (clientsData.length === 0) {
+      area.innerHTML = `<div class="space-y-6"><div class="flex justify-between items-center"><div><div class="font-bold text-[18px]">Clients & Payment Status</div></div><button onclick="openAddClient()" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">+ Add Real Client</button></div>${emptyClientsHTML()}</div>`;
+      return;
+    }
+    area.innerHTML = `<div class="space-y-6">
+      <div class="flex flex-wrap justify-between gap-3 items-center">
+        <div><div class="font-bold text-[18px]">Clients & Payment Status</div><p class="text-[11px] text-slate-400">Live Paystack & Flutterwave orders • Approve & Deploy</p></div>
+        <div class="flex gap-2">
+          <button onclick="openAddClient()" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">+ Add Real Client</button>
+          <button onclick="loadFromServer();showToast('Refreshed')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">🔄 Refresh</button>
+          <button onclick="exportClients()" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Export List</button>
+        </div>
+      </div>
+      <div class="space-y-4">
+        ${clientsData.map(c => `<div class="card p-5">
+          <div class="flex flex-col md:flex-row justify-between gap-4">
+            <div>
+              <div class="font-bold text-[15px]">${c.name} • ${c.biz}</div>
+              <div class="text-[11px] text-slate-400">${c.id} • ${c.email} • ${c.mobile} • ${c.pkg}</div>
+              <div class="flex flex-wrap gap-2 mt-2">
+                ${paymentBadge(c.paymentStatus)}
+                <span class="dual">$${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()}</span>
+                <span class="text-[10px] text-slate-400 px-2 py-1">Ref: ${c.txRef}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 items-start">
+              <button onclick="approveService('${c.id}')" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">✅ Approve</button>
+              <button onclick="deployBot('${c.id}')" class="h-9 px-4 rounded-full bg-white text-black font-bold text-[11px]">🚀 Deploy Bot</button>
+              <button onclick="openPaymentModal('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">💳 Payment</button>
+              <button onclick="openClient('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Manage →</button>
+            </div>
+          </div>
+          <div class="mt-4 grid md:grid-cols-3 lg:grid-cols-5 gap-2">
+            ${Object.keys(c.channels || {}).map(ch => {
+              const d = c.channels[ch];
+              return `<div class="p-3 rounded-xl bg-[#04222B] border ${d.on ? 'border-teal-500/30' : 'border-white/10 opacity-60'}">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <div class="font-bold text-[11px] capitalize">${ch}</div>
+                    <div class="text-[10px] text-slate-400">$${d.priceUSD} / ₦${d.priceNGN.toLocaleString()}</div>
+                    <div class="text-[9px] ${d.status === 'active' ? 'text-emerald-400' : 'text-yellow-300'}">${d.status}</div>
+                  </div>
+                  <div class="toggle ${d.on ? 'on' : ''}" onclick="toggleChannel('${c.id}','${ch}')"></div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (activeTab === 'Altra AI Clients') {
+    const altra = clientsData.filter(c => String(c.pkg).toLowerCase().includes('altra'));
+    if (altra.length === 0) {
+      area.innerHTML = `<div class="space-y-6"><div class="font-bold text-[18px]">Altra AI Clients</div>${emptyClientsHTML()}</div>`;
+      return;
+    }
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Altra AI Clients</div>
+      <div class="space-y-4">
+        ${altra.map(c => `<div class="card p-5 flex flex-col md:flex-row justify-between gap-4">
+          <div>
+            <div class="font-bold">${c.name} • ${c.biz}</div>
+            <div class="text-[11px] text-slate-400">${c.field} • ${c.pkg}</div>
+            <div class="mt-2 flex gap-2">${paymentBadge(c.paymentStatus)} <span class="dual">$${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()}</span></div>
+          </div>
+          <div class="flex gap-2 items-start">
+            <button onclick="deployBot('${c.id}')" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px]">🚀 Deploy</button>
+            <button onclick="openClient('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Manage →</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (activeTab === 'Leads') {
+    if (leadsData.length === 0) {
+      area.innerHTML = `<div class="space-y-6"><div class="font-bold text-[18px]">Leads — Form + Bot Capture</div>${emptyLeadsHTML()}</div>`;
+      return;
+    }
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Leads — Form + Bot Capture</div>
+      <div class="space-y-3">
+        ${leadsData.map(l => `<div class="card p-5 flex flex-col md:flex-row justify-between gap-4">
+          <div>
+            <div class="font-bold">${l.name} • ${l.service}</div>
+            <div class="text-[11px] text-slate-400">${l.phone} • ${l.email} • ${l.source} • ${l.date}</div>
+            <p class="text-[12px] text-slate-300 mt-1">${l.message}</p>
+          </div>
+          <div class="flex gap-2 items-start flex-wrap">
+            <span class="px-2 py-1 rounded-full bg-white/5 border border-white/10 text-[10px]">${l.status}</span>
+            <button onclick="updateLeadStatus('${l.id}','Contacted')" class="h-8 px-3 rounded-full bg-white/5 border border-white/10 text-[10px]">Contacted</button>
+            <button onclick="updateLeadStatus('${l.id}','Converted')" class="h-8 px-3 rounded-full bg-[#00B894] text-black font-bold text-[10px]">Converted ✅</button>
+            ${l.phone ? `<a href="https://wa.me/${String(l.phone).replace('+', '')}" target="_blank" class="h-8 px-3 rounded-full bg-[#25D366] text-black font-bold text-[10px] flex items-center">WhatsApp</a>` : ''}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (activeTab === 'Services & Pricing') {
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Services & Pricing — USD & Naira</div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${servicesData.map(s => `<div class="card p-5 flex justify-between gap-4">
+          <div><div class="font-bold">${s.name}</div><div class="text-[11px] text-slate-400">${s.note} • ${s.type}</div></div>
+          <span class="dual">${s.price}</span>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (activeTab === 'Subscriptions') {
+    if (clientsData.length === 0) {
+      area.innerHTML = `<div class="space-y-6"><div class="font-bold text-[18px]">Subscriptions</div>${emptyClientsHTML()}</div>`;
+      return;
+    }
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Subscriptions — Monthly / One-time</div>
+      <div class="overflow-x-auto card p-5">
+        <table class="w-full text-left text-[11px]">
+          <thead class="text-slate-400 border-b border-white/10">
+            <tr><th class="pb-2">Client</th><th class="pb-2">Service</th><th class="pb-2">Type</th><th class="pb-2">Amount</th><th class="pb-2">Status</th></tr>
+          </thead>
+          <tbody>
+            ${clientsData.flatMap(c => Object.keys(c.channels || {}).map(ch => {
+              const d = c.channels[ch];
+              return `<tr class="border-b border-white/5">
+                <td class="py-2"><b>${c.name}</b><div class="text-[10px] text-slate-400">${c.biz}</div></td>
+                <td class="capitalize">${ch}</td>
+                <td>${d.type}</td>
+                <td><span class="dual">$${d.priceUSD} / ₦${d.priceNGN.toLocaleString()}</span></td>
+                <td>${paymentBadge(c.paymentStatus)}</td>
+              </tr>`;
+            })).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  } else if (activeTab === 'Invoices') {
+    if (clientsData.length === 0) {
+      area.innerHTML = `<div class="space-y-6"><div class="font-bold text-[18px]">Invoices</div>${emptyClientsHTML()}</div>`;
+      return;
+    }
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Invoices — USD & Naira</div>
+      <div class="space-y-3">
+        ${clientsData.map(c => `<div class="card p-5 flex flex-col md:flex-row justify-between gap-4">
+          <div>
+            <div class="font-bold">INV-${c.id} • ${c.name}</div>
+            <div class="text-[11px] text-slate-400">${c.biz} • ${c.pkg} • Ref: ${c.txRef}</div>
+            <div class="mt-2"><span class="dual">$${c.amountUSD} / ₦${Number(c.amountNGN).toLocaleString()}</span> ${paymentBadge(c.paymentStatus)}</div>
+          </div>
+          <div class="flex gap-2 items-start">
+            <button onclick="openPaymentModal('${c.id}')" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px]">Verify Payment →</button>
+            <button onclick="sendPayLink('${c.id}')" class="h-9 px-4 rounded-full bg-[#25D366] text-black font-bold text-[11px]">Send Pay Link</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (activeTab === 'Bot Deployment') {
+    if (clientsData.length === 0) {
+      area.innerHTML = `<div class="space-y-6"><div class="font-bold text-[18px]">Bot Deployment Center</div>${emptyClientsHTML()}</div>`;
+      return;
+    }
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Bot Deployment Center — All Channels</div>
+      <div class="space-y-4">
+        ${clientsData.map(c => `<div class="card p-5">
+          <div class="flex flex-col md:flex-row justify-between gap-4">
+            <div>
+              <div class="font-bold">${c.name} • ${c.biz}</div>
+              <div class="text-[11px] text-slate-400">${c.pkg} • ${paymentBadge(c.paymentStatus)}</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="deployBot('${c.id}')" class="h-9 px-4 rounded-full bg-emerald-500 text-black font-bold text-[11px]">🚀 Deploy ALL</button>
+              <button onclick="pauseAll('${c.id}')" class="h-9 px-4 rounded-full bg-red-500/10 border border-red-500/20 text-red-300 text-[11px]">⏸️ Pause ALL</button>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  } else if (activeTab === 'Homepage') {
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Homepage — Edit</div>
+      <div class="card p-6 space-y-4">
+        <div><label class="text-[11px] text-slate-400">Hero Title</label><input id="hpTitle" value="${homepageData.heroTitle}" class="w-full h-11 rounded-xl px-3 mt-1"></div>
+        <div><label class="text-[11px] text-slate-400">Hero Subtitle</label><textarea id="hpSub" class="w-full rounded-xl p-3 mt-1">${homepageData.heroSub}</textarea></div>
+        <button onclick="saveHomepage()" class="h-11 px-6 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">Save Homepage</button>
+      </div>
+    </div>`;
+  } else if (activeTab === 'About & CEO') {
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">About & CEO — Edit</div>
+      <div class="card p-6 space-y-4">
+        <div><label class="text-[11px] text-slate-400">CEO Name</label><input id="aboutName" value="${aboutData.ceoName}" class="w-full h-11 rounded-xl px-3 mt-1"></div>
+        <div><label class="text-[11px] text-slate-400">About Text</label><textarea id="aboutText" class="w-full rounded-xl p-3 mt-1">${aboutData.aboutText}</textarea></div>
+        <button onclick="saveAbout()" class="h-11 px-6 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">Save About</button>
+      </div>
+    </div>`;
+  } else if (activeTab === 'Gallery') {
+    area.innerHTML = `<div class="space-y-6"><div class="font-bold text-[18px]">Gallery</div><div class="card p-10 text-center"><div style="font-size:48px">🖼️</div><div class="font-bold mt-3">Gallery Active on Homepage</div><p class="text-[12px] text-slate-400 mt-2">Update images/gallery1.jpg, gallery2.jpg, and gallery3.jpg in your repo.</p></div></div>`;
+  } else if (activeTab === 'Activity Logs') {
+    area.innerHTML = `<div class="card p-6">
+      <div class="font-bold mb-4">Activity Logs</div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-[11px]">
+          <thead class="text-slate-400 border-b border-white/10"><tr><th class="pb-2">Time</th><th class="pb-2">Admin</th><th class="pb-2">Action</th><th class="pb-2">Status</th></tr></thead>
+          <tbody>
+            ${activityLogs.slice(0, 30).map(l => `<tr class="border-b border-white/5"><td class="py-2 text-[10px]">${l.time}</td><td>${l.admin}</td><td>${l.action}</td><td><span class="px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px]">${l.status}</span></td></tr>`).join('') || '<tr><td colspan="4" class="py-4 text-center text-slate-400">No activity yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+  } else if (activeTab === 'Settings') {
+    area.innerHTML = `<div class="space-y-6">
+      <div class="font-bold text-[18px]">Settings</div>
+      <div class="card p-6 space-y-4">
+        <div><label class="text-[11px] text-slate-400">Business Name</label><input value="Krishnyansh Zenova Peaks Ltd" class="w-full h-11 rounded-xl px-3 mt-1"></div>
+        <div><label class="text-[11px] text-slate-400">WhatsApp Number</label><input value="+2349067862223" class="w-full h-11 rounded-xl px-3 mt-1"></div>
+        <div><label class="text-[11px] text-slate-400">Support Email</label><input value="Krishnyanshzenovapeaksltd@gmail.com" class="w-full h-11 rounded-xl px-3 mt-1"></div>
+        <div><label class="text-[11px] text-slate-400">Website</label><input value="www.krishnyanshzenovapeaks.com" class="w-full h-11 rounded-xl px-3 mt-1"></div>
+        <button onclick="showToast('Settings Saved')" class="h-11 px-6 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">Save Settings</button>
+      </div>
+      <div class="card p-6">
+        <div class="font-bold mb-2 text-red-300">Cache Management</div>
+        <button onclick="clearAllDemo()" class="h-10 px-5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-[12px]">Clear Local Browser Cache</button>
+      </div>
+    </div>`;
+  }
 }
-else if(activeTab==='About & CEO'){
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">About & CEO — Edit</div><div class="card p-6 space-y-4"><div><label class="text-[11px] text-slate-400">CEO Name</label><input id="aboutName" value="${aboutData.ceoName}" class="w-full h-11 rounded-xl px-3 mt-1"></div><div><label class="text-[11px] text-slate-400">About Text</label><textarea id="aboutText" class="w-full rounded-xl p-3 mt-1">${aboutData.aboutText}</textarea></div><button onclick="saveAbout()" class="h-11 px-6 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">Save About</button></div></div>`;
+
+function exportClients() {
+  if (clientsData.length === 0) { showToast('No clients to export'); return; }
+  const txt = clientsData.map(c => `${c.name}, ${c.biz}, ${c.pkg}, $${c.amountUSD} / ₦${c.amountNGN}, ${c.paymentStatus}`).join('\n');
+  const blob = new Blob([txt], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'zenova-clients.txt';
+  a.click();
+  showToast('Clients Exported');
 }
-else if(activeTab==='Gallery'){
-if(galleryData.length===0){area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Gallery</div><div class="card p-10 text-center"><div style="font-size:48px">🖼️</div><div class="font-bold mt-3">No Gallery Images Yet</div><p class="text-[12px] text-slate-400 mt-2">Website se gallery images yahan manage hongi.</p></div></div>`;return;}
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Gallery</div>${galleryData.map(g=>`<div class="card p-5 flex justify-between"><div><b>${g.title}</b><div class="text-[11px] text-slate-400">${g.id} • Visible: ${g.visible?'Yes':'No'}</div></div><button onclick="showToast('Gallery item toggled')" class="h-8 px-3 rounded-full bg-white/5 border border-white/10 text-[11px]">Toggle</button></div>`).join('')}</div>`;
-}
-else if(activeTab==='Activity Logs'){
-area.innerHTML=`<div class="card p-6"><div class="font-bold mb-4">Activity Logs</div><div class="overflow-x-auto"><table class="w-full text-left text-[11px]"><thead class="text-slate-400 border-b border-white/10"><tr><th class="pb-2">Time</th><th class="pb-2">Admin</th><th class="pb-2">Action</th><th class="pb-2">Status</th></tr></thead><tbody>${activityLogs.slice(0,30).map(l=>`<tr class="border-b border-white/5"><td class="py-2 text-[10px]">${l.time}</td><td>${l.admin}</td><td>${l.action}</td><td><span class="px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px]">${l.status}</span></td></tr>`).join('')||'<tr><td colspan="4" class="py-4 text-center text-slate-400">No activity yet.</td></tr>'}</tbody></table></div></div>`;
-}
-else if(activeTab==='Settings'){
-area.innerHTML=`<div class="space-y-6"><div class="font-bold text-[18px]">Settings</div><div class="card p-6 space-y-4"><div><label class="text-[11px] text-slate-400">Business Name</label><input value="Krishnyansh Zenova Peaks Ltd" class="w-full h-11 rounded-xl px-3 mt-1"></div><div><label class="text-[11px] text-slate-400">WhatsApp Number</label><input value="+2349067862223" class="w-full h-11 rounded-xl px-3 mt-1"></div><div><label class="text-[11px] text-slate-400">Support Email</label><input value="Krishnyanshzenovapeaksltd@gmail.com" class="w-full h-11 rounded-xl px-3 mt-1"></div><div><label class="text-[11px] text-slate-400">Website</label><input value="www.krishnyanshzenovapeaks.com" class="w-full h-11 rounded-xl px-3 mt-1"></div><button onclick="showToast('Settings Saved')" class="h-11 px-6 rounded-xl bg-[#00B894] text-black font-bold text-[12px]">Save Settings</button></div><div class="card p-6"><div class="font-bold mb-2">Quick Links</div><div class="flex flex-wrap gap-2"><a href="index.html" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px] flex items-center">🌐 Website</a><a href="altraai.html" class="h-9 px-4 rounded-full bg-[#00B894] text-black font-bold text-[11px] flex items-center">🤖 Altra AI</a><a href="index.html#company-profile" class="h-9 px-4 rounded-full bg-white/5 border border-white/10 text-[11px] flex items-center">🏢 Company Profile</a></div></div><div class="card p-6"><div class="font-bold mb-2 text-red-300">Danger Zone</div><p class="text-[11px] text-slate-400 mb-3">Ye sirf tab dabana jab purana demo data saaf karna ho.</p><button onclick="clearAllDemo()" class="h-10 px-5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-[12px]">Clear All Demo Data</button></div></div>`;
-}
-}
-function exportClients(){if(clientsData.length===0){showToast('No clients to export');return;}const txt=clientsData.map(c=>`${c.name}, ${c.biz}, ${c.pkg}, $${c.amountUSD} / ₦${c.amountNGN}, ${c.paymentStatus}`).join('\n'); const blob=new Blob([txt],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='zenova-clients.txt'; a.click(); showToast('Clients Exported');}
+
 checkLock();
-document.getElementById('adminPassInput')?.addEventListener('keydown',e=>{if(e.key==='Enter') unlockAdmin();});
+document.getElementById('adminPassInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') unlockAdmin(); });
 </script>
 </body>
 </html>
