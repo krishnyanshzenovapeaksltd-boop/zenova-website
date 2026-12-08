@@ -381,6 +381,7 @@ app.get('/api/health', (_req, res) => {
     paystack_live: ENV.PAYSTACK_PUBLIC_KEY.startsWith('pk_live_'),
     whatsapp_configured: !!WA_TOKEN,
     voice_calling_configured: !!(ENV.TWILIO_ACCOUNT_SID && ENV.TWILIO_AUTH_TOKEN && ENV.TWILIO_PHONE_NUMBER),
+    media_studio_configured: !!ENV.GEMINI_API_KEY,
     timestamp: new Date().toISOString()
   });
 });
@@ -432,6 +433,127 @@ app.post('/api/altra-ai-chat', async (req, res) => {
   });
 
   return res.json({ success: true, brand, model: result.model, reply: result.reply });
+});
+
+// ===== AI IMAGE GENERATION STUDIO =====
+app.post('/api/generate-image', async (req, res) => {
+  try {
+    const { prompt, aspectRatio = '1:1' } = req.body || {};
+    if (!prompt || !prompt.trim()) {
+      return res.status(400).json({ success: false, error: 'Image prompt is required' });
+    }
+    const apiKey = ENV.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render Environment' });
+    }
+
+    const response = await fetchFn(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt.trim() }] }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio }
+          }
+        })
+      }
+    );
+
+    const data = await response.json();
+    if (data.error) {
+      return res.json({ success: false, error: data.error.message });
+    }
+
+    const parts = data.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+    if (!imgPart) {
+      return res.json({ success: false, error: 'No image returned by model' });
+    }
+
+    const mimeType = imgPart.inlineData.mimeType || 'image/png';
+    return res.json({
+      success: true,
+      mimeType,
+      imageUrl: `data:${mimeType};base64,${imgPart.inlineData.data}`
+    });
+  } catch (e) {
+    return res.json({ success: false, error: e.message });
+  }
+});
+
+// ===== AI VIDEO GENERATION STUDIO (GEMINI OMNI FLASH) =====
+app.post('/api/generate-video', async (req, res) => {
+  try {
+    const { prompt } = req.body || {};
+    if (!prompt || !prompt.trim()) {
+      return res.status(400).json({ success: false, error: 'Video prompt is required' });
+    }
+    const apiKey = ENV.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render Environment' });
+    }
+
+    const response = await fetchFn(
+      'https://generativelanguage.googleapis.com/v1beta/interactions',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          model: 'gemini-omni-1.2-flash',
+          input: prompt.trim(),
+          response_modalities: ['VIDEO'],
+          background: true
+        })
+      }
+    );
+
+    const data = await response.json();
+    if (data.error) {
+      return res.json({ success: false, error: data.error.message });
+    }
+
+    return res.json({
+      success: true,
+      interactionId: data.id,
+      status: data.status || 'in_progress'
+    });
+  } catch (e) {
+    return res.json({ success: false, error: e.message });
+  }
+});
+
+app.get('/api/generate-video/status/:id', async (req, res) => {
+  try {
+    const apiKey = ENV.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render Environment' });
+    }
+    const response = await fetchFn(
+      `https://generativelanguage.googleapis.com/v1beta/interactions/${encodeURIComponent(req.params.id)}`,
+      { headers: { 'x-goog-api-key': apiKey } }
+    );
+    const data = await response.json();
+    if (data.error) return res.json({ success: false, error: data.error.message });
+
+    const videoOutput = (data.outputs || []).find(o => o.type === 'video' || o.mime_type?.startsWith('video/'));
+    return res.json({
+      success: true,
+      status: data.status,
+      videoUrl: videoOutput?.uri || videoOutput?.url || null,
+      raw: data
+    });
+  } catch (e) {
+    return res.json({ success: false, error: e.message });
+  }
 });
 
 // ===== OUTBOUND & INBOUND AI VOICE CALLING ROUTES =====
@@ -699,10 +821,13 @@ app.post('/api/register', async (req, res) => {
 
     await safeDb(sb?.from('orders').insert([{
       name: clientName,
+      customer_name: clientName,
       business: bizName,
       email: clientEmail,
       phone: clientPhone,
       service: planInfo.name,
+      service_name: planInfo.name,
+      price: planInfo.ngn,
       amountNGN: planInfo.ngn,
       amountUSD: planInfo.usd,
       tx_ref: txRef,
@@ -778,6 +903,9 @@ app.post('/api/paystack/init', async (req, res) => {
 
     const data = await psRes.json();
     if (data && data.status && data.data && data.data.authorization_url) {
+      const ngnVal = cur === 'NGN' ? chosenAmount : planInfo.ngn;
+      const usdVal = cur === 'USD' ? chosenAmount : planInfo.usd;
+
       MEMORY_ORDERS.unshift({
         txRef,
         gateway: 'paystack',
@@ -785,19 +913,22 @@ app.post('/api/paystack/init', async (req, res) => {
         email: email || '',
         phone: phone || '',
         service: planInfo.name,
-        amountNGN: cur === 'NGN' ? chosenAmount : planInfo.ngn,
-        amountUSD: cur === 'USD' ? chosenAmount : planInfo.usd,
+        amountNGN: ngnVal,
+        amountUSD: usdVal,
         status: 'pending',
         created_at: new Date().toISOString()
       });
 
       await safeDb(sb?.from('orders').insert([{
         name: name || 'Zenova Client',
+        customer_name: name || 'Zenova Client',
         email: email || '',
         phone: phone || '',
         service: planInfo.name,
-        amountNGN: cur === 'NGN' ? chosenAmount : planInfo.ngn,
-        amountUSD: cur === 'USD' ? chosenAmount : planInfo.usd,
+        service_name: planInfo.name,
+        price: ngnVal,
+        amountNGN: ngnVal,
+        amountUSD: usdVal,
         tx_ref: txRef,
         status: 'pending',
         created_at: new Date().toISOString()
@@ -913,6 +1044,9 @@ app.post('/api/pay', async (req, res) => {
     const data = await r.json();
 
     if (data && data.data && data.data.link) {
+      const ngnVal = cur === 'NGN' ? finalAmount : planInfo.ngn;
+      const usdVal = cur === 'USD' ? finalAmount : planInfo.usd;
+
       MEMORY_ORDERS.unshift({
         txRef: finalTxRef,
         gateway: 'flutterwave',
@@ -920,19 +1054,22 @@ app.post('/api/pay', async (req, res) => {
         email: email || '',
         phone: phone || '',
         service: planInfo.name,
-        amountNGN: cur === 'NGN' ? finalAmount : planInfo.ngn,
-        amountUSD: cur === 'USD' ? finalAmount : planInfo.usd,
+        amountNGN: ngnVal,
+        amountUSD: usdVal,
         status: 'pending',
         created_at: new Date().toISOString()
       });
 
       await safeDb(sb?.from('orders').insert([{
         name: name || 'Zenova Customer',
+        customer_name: name || 'Zenova Customer',
         email: email || '',
         phone: phone || '',
         service: planInfo.name,
-        amountNGN: cur === 'NGN' ? finalAmount : planInfo.ngn,
-        amountUSD: cur === 'USD' ? finalAmount : planInfo.usd,
+        service_name: planInfo.name,
+        price: ngnVal,
+        amountNGN: ngnVal,
+        amountUSD: usdVal,
         tx_ref: finalTxRef,
         status: 'pending',
         created_at: new Date().toISOString()
@@ -1028,20 +1165,21 @@ app.get('/api/admin/clients', checkAdmin, async (_req, res) => {
     const data = dbRes && dbRes.data;
     if (data && data.length) {
       const mapped = data.map((o, i) => {
-        const pkgName = o.service || o.package || o.plan || 'Altra AI Starter';
+        const pkgName = o.service || o.service_name || o.package || o.plan || 'Altra AI Starter';
         const pInfo = findPlan(pkgName, pkgName, 0);
         const isPaid = String(o.status).toLowerCase() === 'paid';
+        const clientDisplayName = o.name || o.customer_name || 'Client';
         return {
-          id: o.tx_ref || 'CLI-' + (i + 1),
-          name: o.name || 'Client',
-          biz: o.business || o.biz || o.name || 'Business',
+          id: o.tx_ref || o.id || 'CLI-' + (i + 1),
+          name: clientDisplayName,
+          biz: o.business || o.biz || clientDisplayName,
           email: o.email || '',
           mobile: o.phone || o.mobile || '',
           pkg: pkgName,
           field: o.field || 'Other',
           paymentStatus: isPaid ? 'Paid' : 'Pending',
           lastPayment: (o.created_at && o.created_at.slice(0, 10)) || '-',
-          amountNGN: o.amountNGN || o.amount || pInfo.ngn,
+          amountNGN: o.amountNGN || o.price || o.amount || pInfo.ngn,
           amountUSD: o.amountUSD || pInfo.usd,
           nextDue: '-',
           txRef: o.tx_ref || '',
@@ -1097,12 +1235,15 @@ app.post('/api/admin/add-client', checkAdmin, async (req, res) => {
 
     await safeDb(sb?.from('orders').insert([{
       name: c.name,
+      customer_name: c.name,
       business: c.biz,
       email: c.email,
       phone: c.mobile,
       service: c.pkg,
-      amountNGN: c.amountNGN,
-      amountUSD: c.amountUSD,
+      service_name: c.pkg,
+      price: c.amountNGN || 0,
+      amountNGN: c.amountNGN || 0,
+      amountUSD: c.amountUSD || 0,
       tx_ref: txRef,
       status: (c.paymentStatus || 'Pending').toLowerCase(),
       created_at: new Date().toISOString()
