@@ -435,9 +435,62 @@ app.post('/api/altra-ai-chat', async (req, res) => {
   return res.json({ success: true, brand, model: result.model, reply: result.reply });
 });
 
+// ===== PAID STUDIO SUBSCRIBER VERIFICATION =====
+async function verifyStudioAccess(req) {
+  const adminPass = ENV.ADMIN_PASSWORD;
+  const sentAdmin = req.headers['x-admin-password'] || req.body?.admin_key;
+  if (adminPass && sentAdmin === adminPass) {
+    return { allowed: true, tier: 'Admin Studio Access' };
+  }
+
+  const email = (req.body?.email || '').toString().trim().toLowerCase();
+  const txRef = (req.body?.txRef || '').toString().trim();
+  if (!email && !txRef) return { allowed: false };
+
+  const memMatch = MEMORY_ORDERS.find(o =>
+    String(o.status).toLowerCase() === 'paid' &&
+    ((email && String(o.email).toLowerCase() === email) || (txRef && o.txRef === txRef))
+  );
+  if (memMatch) return { allowed: true, tier: memMatch.service || 'Studio Subscriber' };
+
+  if (sb) {
+    let query = sb.from('orders').select('*').eq('status', 'paid');
+    if (txRef) {
+      query = query.eq('tx_ref', txRef);
+    } else {
+      query = query.ilike('email', email);
+    }
+    const dbRes = await safeDb(query.limit(5));
+    if (dbRes && dbRes.data && dbRes.data.length > 0) {
+      return {
+        allowed: true,
+        tier: dbRes.data[0].service || dbRes.data[0].service_name || 'Studio Subscriber'
+      };
+    }
+  }
+
+  return { allowed: false };
+}
+
+app.post('/api/studio/unlock', async (req, res) => {
+  const access = await verifyStudioAccess(req);
+  if (access.allowed) {
+    return res.json({ success: true, tier: access.tier });
+  }
+  return res.json({
+    success: false,
+    error: 'No active paid subscription found for this email or reference. Please subscribe to an AI Video & Image Studio plan first.'
+  });
+});
+
 // ===== AI IMAGE GENERATION STUDIO =====
 app.post('/api/generate-image', async (req, res) => {
   try {
+    const access = await verifyStudioAccess(req);
+    if (!access.allowed) {
+      return res.status(403).json({ success: false, error: 'Active paid AI Studio subscription required.' });
+    }
+
     const { prompt, aspectRatio = '1:1' } = req.body || {};
     if (!prompt || !prompt.trim()) {
       return res.status(400).json({ success: false, error: 'Image prompt is required' });
@@ -487,10 +540,15 @@ app.post('/api/generate-image', async (req, res) => {
   }
 });
 
-// ===== AI VIDEO GENERATION STUDIO (GEMINI OMNI FLASH) =====
+// ===== AI VIDEO GENERATION STUDIO (GEMINI OMNI FLASH: 3s-15s, 10s DEFAULT) =====
 app.post('/api/generate-video', async (req, res) => {
   try {
-    const { prompt } = req.body || {};
+    const access = await verifyStudioAccess(req);
+    if (!access.allowed) {
+      return res.status(403).json({ success: false, error: 'Active paid AI Studio subscription required.' });
+    }
+
+    const { prompt, duration = '10s', aspectRatio = '16:9' } = req.body || {};
     if (!prompt || !prompt.trim()) {
       return res.status(400).json({ success: false, error: 'Video prompt is required' });
     }
@@ -498,6 +556,9 @@ app.post('/api/generate-video', async (req, res) => {
     if (!apiKey) {
       return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render Environment' });
     }
+
+    const allowedDurations = ['5s', '10s', '15s'];
+    const safeDuration = allowedDurations.includes(String(duration)) ? String(duration) : '10s';
 
     const response = await fetchFn(
       'https://generativelanguage.googleapis.com/v1beta/interactions',
@@ -511,6 +572,12 @@ app.post('/api/generate-video', async (req, res) => {
           model: 'gemini-omni-1.2-flash',
           input: prompt.trim(),
           response_modalities: ['VIDEO'],
+          response_format: {
+            type: 'video',
+            duration: safeDuration,
+            aspect_ratio: aspectRatio,
+            resolution: '720p'
+          },
           background: true
         })
       }
@@ -524,6 +591,7 @@ app.post('/api/generate-video', async (req, res) => {
     return res.json({
       success: true,
       interactionId: data.id,
+      duration: safeDuration,
       status: data.status || 'in_progress'
     });
   } catch (e) {
@@ -1398,6 +1466,14 @@ app.get('/altraai.html', (_req, res) => {
   const f = path.join(__dirname, 'altraai.html');
   if (fs.existsSync(f)) return res.sendFile(f);
   const f2 = path.join(__dirname, 'public', 'altraai.html');
+  if (fs.existsSync(f2)) return res.sendFile(f2);
+  return res.redirect('/');
+});
+
+app.get('/studio.html', (_req, res) => {
+  const f = path.join(__dirname, 'studio.html');
+  if (fs.existsSync(f)) return res.sendFile(f);
+  const f2 = path.join(__dirname, 'public', 'studio.html');
   if (fs.existsSync(f2)) return res.sendFile(f2);
   return res.redirect('/');
 });
