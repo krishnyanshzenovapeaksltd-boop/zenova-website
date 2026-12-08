@@ -3,25 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Altra AI - Dashboard | Krishnyansh Zenova Peaks Ltd</title>
+<title>Altra AI - SaaS Dashboard | Krishnyansh Zenova Peaks Ltd</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-/* ========== LIGHT AI ANIMATION - NO VIDEO, NO HEAVY IMAGE ========== */
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:#0A0F1F;color:#fff;overflow-x:hidden;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,rgba(201,168,106,.18),transparent 40%),radial-gradient(circle at 80% 80%,rgba(15,76,117,.35),transparent 45%),linear-gradient(180deg,#0A0F1F,#0F1E35);animation:glowMove 8s ease-in-out infinite alternate;z-index:0}
-@keyframes glowMove{from{filter:brightness(1)}to{filter:brightness(1.25)}}
-.gold-dots{position:fixed;inset:0;pointer-events:none;z-index:0}
-.gold-dots span{position:absolute;width:4px;height:4px;background:#C9A86A;border-radius:50%;opacity:.5;animation:floatUp 9s linear infinite}
-.gold-dots span:nth-child(1){left:10%;animation-delay:0s}.gold-dots span:nth-child(2){left:25%;animation-delay:2s}.gold-dots span:nth-child(3){left:45%;animation-delay:1s}.gold-dots span:nth-child(4){left:65%;animation-delay:3s}.gold-dots span:nth-child(5){left:85%;animation-delay:1.5s}.gold-dots span:nth-child(6){left:35%;animation-delay:4s}
-@keyframes floatUp{from{transform:translateY(100vh);opacity:0}10%{opacity:.6}to{transform:translateY(-10vh);opacity:0}}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,rgba(201,168,106,.18),transparent 40%),radial-gradient(circle at 80% 80%,rgba(15,76,117,.35),transparent 45%),linear-gradient(180deg,#0A0F1F,#0F1E35);z-index:0}
 .topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(255,255,255,.06);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,106,.3)}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
 .logo img{width:42px;height:42px;border-radius:12px;object-fit:cover;border:1px solid #C9A86A}
 .logo small{display:block;font-weight:400;font-size:11px;color:#C9A86A;letter-spacing:1px}
-.btn{padding:11px 22px;border-radius:999px;border:0;cursor:pointer;font-weight:600}
+.btn{padding:11px 22px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:13px}
 .btn-gold{background:#C9A86A;color:#0A0F1F}
-.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ps{background:#0BA4DB;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);text-decoration:none;display:inline-flex;align-items:center}
 .btn-outline{background:transparent;color:#C9A86A;border:1px solid #C9A86A}
 .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:24px 16px 80px}
 .hero{text-align:center;padding:28px 0 10px}
@@ -32,7 +27,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle
 .grid{display:grid;gap:16px}
 .grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:820px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.hero h1{font-size:30px}}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;margin-top:6px;outline:none}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;margin-top:6px;outline:none}
 label{font-size:13px;color:#cbd5e1;display:block;margin-top:12px}
 .badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
 .badge-on{background:#dcfce7;color:#166534}.badge-off{background:#fee2e2;color:#991b1b}.badge-gold{background:rgba(201,168,106,.2);color:#C9A86A;border:1px solid #C9A86A}
@@ -40,241 +35,450 @@ label{font-size:13px;color:#cbd5e1;display:block;margin-top:12px}
 .toggle::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
 .toggle.on{background:#C9A86A}.toggle.on::after{left:27px}
 .flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
-.flow div{background:rgba(201,168,106,.15);border:1px solid #C9A86A;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:600}
-.flow span{color:#C9A86A;font-weight:800}
-.bot-float{position:fixed;right:18px;bottom:18px;z-index:20;width:62px;height:62px;border-radius:50%;overflow:hidden;border:2px solid #C9A86A;box-shadow:0 0 0 4px rgba(201,168,106,.2),0 10px 30px rgba(0,0,0,.5);cursor:pointer;animation:breath 2.8s ease-in-out infinite}
+.bot-float{position:fixed;right:18px;bottom:18px;z-index:20;width:62px;height:62px;border-radius:50%;overflow:hidden;border:2px solid #C9A86A;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;background:#0F1E35;display:flex;align-items:center;justify-content:center;font-size:26px}
 .bot-float img{width:100%;height:100%;object-fit:cover}
-@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.chat-preview{position:fixed;right:18px;bottom:90px;z-index:20;width:300px;max-width:calc(100vw - 32px);display:none}
+.chat-preview{position:fixed;right:18px;bottom:90px;z-index:25;width:330px;max-width:calc(100vw - 32px);display:none}
 .chat-preview.show{display:block}
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;font-size:13px;line-height:1.5}
 .msg-ai{background:rgba(255,255,255,.12)}
-.msg-user{background:#C9A86A;color:#0A0F1F;margin-left:32px}
+.msg-user{background:#C9A86A;color:#0A0F1F;margin-left:32px;font-weight:600}
 .hidden{display:none!important}
 .sidebar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .sidebar button{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
 .sidebar button.active{background:#C9A86A;color:#0A0F1F;border-color:#C9A86A;font-weight:700}
 .small{font-size:12px;color:#94a3b8;line-height:1.6}
-h3{font-size:17px}h4{font-size:15px}
+.banner{background:rgba(16,185,129,.2);border:1px solid #10b981;color:#a7f3d0;padding:14px 18px;border-radius:14px;margin-bottom:16px;font-size:13px}
 .footer{margin-top:28px;text-align:center;color:#94a3b8;font-size:12px}
-.footer a{color:#C9A86A;text-decoration:none;margin:0 8px}
 </style>
 </head>
 <body>
-<div class="gold-dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-<!-- ========== WEBSITE TOPBAR - ONLY COMPANY NAME + ONE LOGIN BUTTON ========== -->
 <div class="topbar" id="websiteTop">
-  <div class="logo"><img src="altra-logo.png" alt="Altra AI"><span>KRISHNYANSH ZENOVA PEAKS LTD<small>ALTRA AI</small></span></div>
-  <button class="btn btn-gold" onclick="showLogin()">Login</button>
+  <div class="logo">
+    <img src="altra-logo.png" alt="Altra AI" onerror="this.style.display='none'">
+    <span>KRISHNYANSH ZENOVA PEAKS LTD<small>ALTRA AI SAAS PLATFORM</small></span>
+  </div>
+  <div style="display:flex;gap:10px">
+    <a href="index.html" class="btn btn-ghost">← Main Site</a>
+    <button class="btn btn-gold" onclick="showLogin()">Client Login</button>
+  </div>
 </div>
 
-<!-- ========== DASHBOARD TOPBAR - AFTER LOGIN ========== -->
 <div class="topbar hidden" id="dashTop">
-  <div class="logo"><img src="altra-logo.png" alt="Altra AI"><span>Altra AI<small id="dashBiz">YOUR BUSINESS</small></span></div>
-  <div style="display:flex;gap:10px;align-items:center"><span class="badge badge-on">● 24/7 ON</span><button class="btn btn-ghost" onclick="logout()">Logout</button></div>
+  <div class="logo">
+    <img src="altra-logo.png" alt="Altra AI" onerror="this.style.display='none'">
+    <span>Altra AI<small id="dashBiz">YOUR BUSINESS</small></span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span class="badge badge-on" id="planStatusBadge">● ACTIVE</span>
+    <button class="btn btn-ghost" onclick="logout()">Logout</button>
+  </div>
 </div>
 
 <div class="wrap">
-<!-- ========== WEBSITE HERO - SAME HERO, GLOBAL FEEL ========== -->
-<div id="websiteView">
-  <div class="hero">
-    <div class="badge badge-gold">✦ WHOLE COMPANY GROWTH — NOT ONLY AI ✦</div>
-    <h1>Where Business <span>Grows Globally</span></h1>
-    <p>From CAC to Branding, Website to AI Automation — complete growth for your company. Your AI works 24/7, even when you sleep.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-      <button class="btn btn-gold" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
-      <button class="btn btn-ghost" onclick="toggleChat()">Chat with AI 24/7</button>
-    </div>
-  </div>
+  <div id="paymentBanner" class="banner hidden"></div>
 
-  <div class="grid grid-3" style="margin-top:20px">
-    <div class="card"><h3>🌍 CAC + Branding + Website</h3><p class="small">Start legally, brand beautifully, grow globally. Nigeria + Global.</p></div>
-    <div class="card"><h3>🤖 Altra AI Automation</h3><p class="small">WhatsApp, Instagram, Facebook, Website — 24/7 AI replies, FAQs, urgent tagging.</p></div>
-    <div class="card"><h3>📈 Google Ads + GBP</h3><p class="small">Get customers on Google, Maps and Ads — tracked in one dashboard.</p></div>
-  </div>
-
-  <div id="services" class="card" style="margin-top:16px">
-    <div class="flex"><h3>Services & Pricing</h3><div><button class="btn btn-outline" id="usdBtn" onclick="setCur('USD')">USD $</button> <button class="btn btn-ghost" id="ngnBtn" onclick="setCur('NGN')">NGN ₦</button></div></div>
-    <div class="grid grid-3" style="margin-top:14px" id="plans"></div>
-    <p class="small" style="margin-top:10px">Reseller and White-Label are for agencies. Normal plans are for your own company only — reselling not allowed.</p>
-  </div>
-
-  <div class="card" style="margin-top:16px">
-    <h3>How It Works</h3>
-    <div class="flow"><div>Visitor</div><span>→</span><div>Random 24/7 Avatar</div><span>→</span><div>AI Reply</div><span>→</span><div>Payment</div><span>→</span><div>Dashboard</div></div>
-    <p class="small">Avatar is random generic assistant, NOT CEO avatar. Zenova messages go ONLY to you (owner). Your customers get messages in YOUR company name.</p>
-  </div>
-</div>
-
-<!-- ========== LOGIN / SIGNUP - MINIMAL, ONLY ONE CARD ========== -->
-<div id="loginView" class="hidden">
-  <div style="max-width:440px;margin:20px auto">
-    <div class="card" style="text-align:center">
-      <img src="altra-logo.png" style="width:72px;height:72px;border-radius:18px;border:1px solid #C9A86A;object-fit:cover" alt="Altra AI">
-      <h3 style="margin-top:10px">Welcome to Altra AI</h3>
-      <p class="small">Login to your dashboard</p>
-      <div style="text-align:left">
-        <label>Business Name</label><input id="bizName" placeholder="Your Company Name">
-        <label>Field / Industry</label>
-        <select id="fieldSel"><option>Real Estate</option><option>Salon / Beauty</option><option>Clinic / Health</option><option>Restaurant / Food</option><option>School / Education</option><option>E-commerce</option><option>Agency / Consultancy</option><option>Other</option></select>
-        <label>Email</label><input id="loginEmail" placeholder="you@company.com">
-        <label>Password</label><input type="password" placeholder="••••••••">
-        <button class="btn btn-gold" style="width:100%;margin-top:16px" onclick="doLogin()">Login to Dashboard →</button>
-        <p class="small" style="text-align:center;margin-top:10px">New? <a href="#" style="color:#C9A86A" onclick="doLogin();return false">Create Account</a> • <a href="#" style="color:#C9A86A">Forgot Password</a></p>
+  <!-- PUBLIC SAAS LANDING -->
+  <div id="websiteView">
+    <div class="hero">
+      <div class="badge badge-gold">✦ 24/7 OMNICHANNEL AI AUTOMATION ✦</div>
+      <h1>Where Business <span>Grows Globally</span></h1>
+      <p>Deploy your own AI assistant across WhatsApp, Instagram, Facebook, and your Website. Works 24/7 in English, Pidgin, Yoruba, Hausa, Igbo, Hindi, and French.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-gold" onclick="showLogin()">Launch Your Dashboard →</button>
+        <button class="btn btn-ghost" onclick="toggleChat()">Test Live AltraAI</button>
       </div>
     </div>
-    <p class="footer">© Krishnyansh Zenova Peaks Ltd • <a href="#">Privacy</a> <a href="#">Terms</a> <a href="#">Refund</a></p>
-  </div>
-</div>
 
-<!-- ========== DASHBOARD ========== -->
-<div id="dashView" class="hidden">
-  <div class="sidebar">
-    <button class="active" onclick="tab(this,'overview')">Overview</button>
-    <button onclick="tab(this,'platforms')">Platforms</button>
-    <button onclick="tab(this,'leads')">Leads</button>
-    <button onclick="tab(this,'signature')">Signature Features</button>
-    <button onclick="tab(this,'payments')">Payments</button>
-    <button onclick="tab(this,'reseller')">Reseller</button>
-    <button onclick="tab(this,'settings')">Settings</button>
-  </div>
-
-  <!-- OVERVIEW -->
-  <div id="tab-overview">
-    <div class="grid grid-4">
-      <div class="card"><p class="small">Total Conversations</p><h3>No data yet</h3></div>
-      <div class="card"><p class="small">Leads</p><h3>0</h3></div>
-      <div class="card"><p class="small">Pending Replies</p><h3>0</h3></div>
-      <div class="card"><p class="small">Automation</p><h3><span class="badge badge-on">ON • 24/7</span></h3></div>
-    </div>
-    <div class="card" style="margin-top:16px"><h3>2-Layer Messaging — Important</h3><p class="small"><b>Layer 1 — Zenova → You (Owner):</b> Midnight Report, Updates — ONLY to you.<br><b>Layer 2 — Your Company → Your Customer:</b> AI replies in YOUR company name + your field language. Small AX bot icon at bottom is our signature. Zenova name is NOT shown to your customers.</p></div>
-  </div>
-
-  <!-- PLATFORMS -->
-  <div id="tab-platforms" class="hidden">
-    <div class="grid grid-2" id="platformGrid"></div>
-    <div class="card" style="margin-top:16px"><h3>Website Widget</h3><p class="small">Copy this embed code to your website. Bot icon will appear on your site automatically.</p><input readonly value='<script src="https://www.krishnyanshzenovapeaks.com/widget.js" data-bot="AX"></script>' onclick="this.select()"></div>
-  </div>
-
-  <!-- LEADS -->
-  <div id="tab-leads" class="hidden"><div class="card"><h3>Leads</h3><p class="small">No leads yet — Connect a platform to start. Leads from WhatsApp, Instagram, Facebook, Website will appear here together.</p></div></div>
-
-  <!-- SIGNATURE -->
-  <div id="tab-signature" class="hidden">
-    <div class="grid grid-3">
-      <div class="card"><h3>🧠 HEXA Memory</h3><p class="small">AI remembers customer by name + last interaction, adapted to your field.</p><div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin-top:10px;font-size:13px" id="memoryExample">Welcome back! How can I help today?</div><div class="flex" style="margin-top:10px"><span>Memory</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></div>
-      <div class="card"><h3>🗣️ Local Voice</h3><p class="small">AI speaks customer's language + your field tone.</p><label>Language</label><select id="langSel" onchange="updateVoice()"><option>English</option><option>Pidgin</option><option>Yoruba</option><option>Hausa</option><option>Igbo</option><option>Hindi</option><option>French</option></select><div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin-top:10px;font-size:13px" id="voiceExample">Hello! How can I help your business today?</div></div>
-      <div class="card"><h3>🌙 Midnight Report — Only to You</h3><p class="small">At 11 PM, Zenova sends YOU a 1-line report. NOT to your customers.</p><div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin-top:10px;font-size:13px">Today: Your <span id="mrField">Agency</span> got 12 leads, 11 replied, 1 pending. Your AI was ON all day.</div><div class="flex" style="margin-top:10px"><span>11 PM Report</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div></div>
+    <div id="services" class="card" style="margin-top:20px">
+      <div class="flex">
+        <h3>AltraAI Plans &amp; Pricing</h3>
+        <div>
+          <button class="btn btn-gold" id="usdBtn" onclick="setCur('USD')">USD $</button>
+          <button class="btn btn-ghost" id="ngnBtn" onclick="setCur('NGN')">NGN ₦</button>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:14px" id="plans"></div>
     </div>
   </div>
 
-  <!-- PAYMENTS -->
-  <div id="tab-payments" class="hidden"><div class="grid grid-3" id="payGrid"></div><p class="small" style="margin-top:10px">Pay button uses your payment wiring in code. No keys are shown on dashboard.</p></div>
-
-  <!-- RESELLER -->
-  <div id="tab-reseller" class="hidden">
-    <div class="card"><h3>Reseller — For Agencies</h3><p class="small">Normal plans are for your own company only. Reseller lets you resell Altra AI to up to 10 client companies.</p>
-    <div class="grid grid-3" style="margin-top:12px"><div class="card"><p class="small">Resold Clients</p><h3>0</h3></div><div class="card"><p class="small">Commission Earned</p><h3>$0</h3></div><div class="card"><p class="small">Resell Status</p><h3><span class="badge badge-off">OFF</span></h3></div></div>
-    <div style="background:rgba(255,255,255,.06);padding:14px;border-radius:14px;margin-top:14px"><h4>Reseller Terms & Conditions</h4><p class="small" style="margin-top:8px">1. Resell ONLY to companies/agencies for their own use.<br>2. Cannot claim Altra AI is your own product (except White-Label).<br>3. AX bot icon must stay on every resold bot (except White-Label). Removing it cancels Reseller.<br>4. Cannot resell below $35. You can charge higher for your services.<br>5. Commission paid monthly after client payment is confirmed.<br>6. Zenova can cancel Reseller if terms are broken.<br>7. Midnight Report goes ONLY to you (owner), not to your end customers.</p>
-    <label><input type="checkbox" id="agreeBox" style="width:auto"> I have read and agree to Reseller Terms & Conditions</label>
-    <button class="btn btn-gold" style="margin-top:12px" onclick="activateReseller()">Pay $200/mo to Activate Reseller →</button>
-    </div></div>
+  <!-- LOGIN / ONBOARDING -->
+  <div id="loginView" class="hidden">
+    <div style="max-width:460px;margin:20px auto">
+      <div class="card">
+        <h3 style="text-align:center">Client SaaS Login / Setup</h3>
+        <p class="small" style="text-align:center">Access your AI automation workspace</p>
+        <label>Business Name *</label><input id="bizName" placeholder="e.g. Divine Stores Ltd">
+        <label>Field / Industry</label>
+        <select id="fieldSel">
+          <option>E-commerce</option><option>Real Estate</option><option>Salon / Beauty</option>
+          <option>Clinic / Health</option><option>Restaurant / Food</option><option>School / Education</option>
+          <option>Agency / Consultancy</option><option>Other</option>
+        </select>
+        <label>Email Address *</label><input id="loginEmail" type="email" placeholder="you@company.com">
+        <label>WhatsApp Phone *</label><input id="loginPhone" placeholder="+2348012345678">
+        <button class="btn btn-gold" style="width:100%;margin-top:18px" onclick="doLogin()">Enter Dashboard →</button>
+        <button class="btn btn-ghost" style="width:100%;margin-top:10px;justify-content:center" onclick="backHome()">← Back</button>
+      </div>
+    </div>
   </div>
 
-  <!-- SETTINGS -->
-  <div id="tab-settings" class="hidden"><div class="card"><h3>Settings</h3><label>Business Name</label><input id="setBiz"><label>Field</label><select id="setField"><option>Real Estate</option><option>Salon / Beauty</option><option>Clinic / Health</option><option>Restaurant / Food</option><option>School / Education</option><option>E-commerce</option><option>Agency / Consultancy</option><option>Other</option></select><label>AI Avatar (Random, NOT CEO)</label><select><option>Generic Tech Bot</option><option>Professional Assistant</option><option>Friendly Support</option></select><p class="small" style="margin-top:10px">Resell Status: OFF — For your own company only. <a href="#" style="color:#C9A86A" onclick="tab(document.querySelectorAll('.sidebar button')[5],'reseller');return false">Upgrade to Reseller</a></p></div></div>
-</div>
+  <!-- AUTHENTICATED CLIENT DASHBOARD -->
+  <div id="dashView" class="hidden">
+    <div class="sidebar">
+      <button class="active" onclick="tab(this,'overview')">Overview</button>
+      <button onclick="tab(this,'platforms')">Platforms</button>
+      <button onclick="tab(this,'signature')">Signature AI</button>
+      <button onclick="tab(this,'payments')">Subscribe / Pay</button>
+      <button onclick="tab(this,'reseller')">Reseller</button>
+    </div>
+
+    <div id="tab-overview">
+      <div class="grid grid-4">
+        <div class="card"><p class="small">Client ID</p><h3 id="ovClientId">CLI-001</h3></div>
+        <div class="card"><p class="small">Active Channels</p><h3 id="ovChannels">1 / 4</h3></div>
+        <div class="card"><p class="small">Subscription</p><h3 id="ovSubStatus">Trial / Pending</h3></div>
+        <div class="card"><p class="small">AI Engine</p><h3><span class="badge badge-on">ONLINE • 24/7</span></h3></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Website Embed Widget</h3>
+        <p class="small">Paste this tag before &lt;/body&gt; on your website to enable your 24/7 AI bot:</p>
+        <input id="embedInput" readonly onclick="this.select()">
+      </div>
+    </div>
+
+    <div id="tab-platforms" class="hidden">
+      <div class="grid grid-2" id="platformGrid"></div>
+    </div>
+
+    <div id="tab-signature" class="hidden">
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>🧠 HEXA Memory</h3>
+          <p class="small">AI remembers customer context tailored to your industry.</p>
+          <div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin-top:10px;font-size:13px" id="memoryExample">Welcome back! How can I help today?</div>
+        </div>
+        <div class="card">
+          <h3>🗣️ Multilingual Voice</h3>
+          <p class="small">Auto-detects customer language.</p>
+          <label>Preview Language</label>
+          <select id="langSel" onchange="updateVoice()">
+            <option>English</option><option>Pidgin</option><option>Yoruba</option>
+            <option>Hausa</option><option>Igbo</option><option>Hindi</option><option>French</option>
+          </select>
+          <div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin-top:10px;font-size:13px" id="voiceExample">Hello! How can I help your business today?</div>
+        </div>
+        <div class="card">
+          <h3>🌙 Midnight Owner Summary</h3>
+          <p class="small">Daily lead &amp; conversation summary sent exclusively to your WhatsApp.</p>
+          <div style="background:rgba(255,255,255,.08);padding:10px;border-radius:12px;margin-top:10px;font-size:13px">24/7 Automated Lead Capture Active.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-payments" class="hidden">
+      <div class="flex" style="margin-bottom:14px">
+        <h3>Activate or Upgrade Your Plan</h3>
+        <div>
+          <button class="btn btn-gold" onclick="setCur('USD')">USD $</button>
+          <button class="btn btn-ghost" onclick="setCur('NGN')">NGN ₦</button>
+        </div>
+      </div>
+      <div class="grid grid-3" id="payGrid"></div>
+      <p class="small" id="payMsg" style="margin-top:12px;color:#C9A86A"></p>
+    </div>
+
+    <div id="tab-reseller" class="hidden">
+      <div class="card">
+        <h3>Agency Reseller Program</h3>
+        <p class="small">Resell AltraAI to up to 10 client businesses under your agency.</p>
+        <label style="margin-top:14px"><input type="checkbox" id="agreeBox" style="width:auto;margin-right:8px"> I agree to the Krishnyansh Zenova Peaks Reseller Terms ($35 minimum floor price).</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn btn-ps" onclick="activateReseller('paystack')">Pay $200 / ₦320k via Paystack →</button>
+          <button class="btn btn-gold" onclick="activateReseller('flutterwave')">Pay $200 / ₦320k via Flutterwave →</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- BOT ICON - FOR EVERY CLIENT BOT -->
-<div class="bot-float" onclick="toggleChat()"><img src="bot-icon.png" alt="Bot"></div>
+<!-- LIVE AI CHAT POPUP -->
+<div class="bot-float" onclick="toggleChat()" title="Chat with AltraAI">
+  <img src="bot-icon.png" alt="Bot" onerror="this.parentElement.innerHTML='🤖'">
+</div>
 <div class="chat-preview card" id="chatBox">
-  <div class="flex"><h4>HEXA - Altra AI</h4><span class="badge badge-on">Online</span></div>
-  <div class="msg msg-ai">Hi! I'm your 24/7 assistant. How can I help your business today?</div>
-  <div class="msg msg-user">I need CAC + Logo for my business</div>
-  <div class="msg msg-ai">Perfect! Please share your business name + service. Example: "Divine Stores, Need CAC + Logo"</div>
-  <input placeholder="Type business name + service...">
+  <div class="flex" style="margin-bottom:8px">
+    <h4>AltraAI Live Assistant</h4>
+    <span class="badge badge-on" style="cursor:pointer" onclick="toggleChat()">✕</span>
+  </div>
+  <div id="liveChatMsgs" style="max-height:240px;overflow-y:auto">
+    <div class="msg msg-ai">Hi! I'm AltraAI. Ask me anything about automating your business!</div>
+  </div>
+  <div style="display:flex;gap:6px;margin-top:8px">
+    <input id="liveChatInp" placeholder="Type message..." style="margin-top:0">
+    <button class="btn btn-gold" style="padding:10px 14px" onclick="sendLiveChat()">Send</button>
+  </div>
 </div>
 
-<div class="footer">© Krishnyansh Zenova Peaks Ltd</div>
+<div class="footer">© 2026 Krishnyansh Zenova Peaks Ltd • RC-9810296</div>
 
 <script>
-/* ============================================================
-   HIDDEN WIRING - IN CODE ONLY, NOT SHOWN ON DASHBOARD
-   Later, add real keys in Render / Env, NOT in UI.
-   Endpoints already exist: /api/auth, /api/leads, /api/payments,
-   /api/webhooks/paystack, /api/webhooks/opay,
-   /api/whatsapp/webhook, /api/instagram/webhook, /api/facebook/webhook
-   ============================================================ */
-const CONFIG = {
-  // Payment wiring - fill in Render Env later, never show in UI
-  paystack: { publicKey: "", secretKey: "", callback: "https://www.krishnyanshzenovapeaks.com/dashboard?payment=success", webhook: "https://www.krishnyanshzenovapeaks.com/api/webhooks/paystack" },
-  opay: { merchantId: "", publicKey: "", secretKey: "", webhook: "https://www.krishnyanshzenovapeaks.com/api/webhooks/opay" },
-  flutterwave: { publicKey: "", secretKey: "" },
-  // Automation wiring - fill in Render Env later
-  whatsapp: { token: "", phoneId: "", verifyToken: "" },
-  instagram: { userId: "", token: "" },
-  facebook: { pageToken: "", pageId: "" },
-  database: { mongoUrl: "", supabaseUrl: "", supabaseKey: "" },
-  // Reseller link format: https://www.krishnyanshzenovapeaks.com/?ref=RESELLER_ID
-};
+let CUR = 'NGN';
+let USER = JSON.parse(localStorage.getItem('altra_saas_user') || 'null');
 
-let CUR = 'USD';
 const PLANS = [
-  {n:'Starter', usd:35, ngn:'₦55k', d:'For own company • WhatsApp + Website'},
-  {n:'Premium', usd:65, ngn:'₦85k', d:'For own company • + Instagram + Facebook'},
-  {n:'Pro', usd:120, ngn:'₦150k', d:'For own company • All platforms + Voice + Calls'},
-  {n:'Reseller', usd:200, ngn:'₦320k', d:'For Agencies • Resell to 10 clients • Commission'},
-  {n:'White-Label', usd:250, ngn:'₦400k', d:'For Agencies • Own brand • AX icon can hide'},
+  { key: 'altra-starter', n: 'Starter', usd: 43, ngn: 65000, d: 'WhatsApp + Website AI Bot (Own Company)' },
+  { key: 'altra-premium', n: 'Premium', usd: 80, ngn: 120000, d: 'WhatsApp + Website + Instagram + Facebook' },
+  { key: 'altra-pro', n: 'Pro', usd: 133, ngn: 200000, d: 'All Platforms + Voice Care + Priority Support' },
+  { key: 'altra-reseller', n: 'Reseller', usd: 200, ngn: 320000, d: 'Agency License • Up to 10 Client Companies' },
+  { key: 'altra-whitelabel', n: 'White-Label', usd: 250, ngn: 400000, d: 'Full Agency Brand • Custom Domain & Icon' }
 ];
-function price(p){ return CUR==='USD' ? '$'+p.usd+'/mo' : p.ngn+'/mo'; }
-function renderPlans(){
-  document.getElementById('plans').innerHTML = PLANS.slice(0,3).map(p=>`<div class="card"><h4>${p.n}</h4><h3 style="color:#C9A86A;margin:6px 0">${price(p)}</h3><p class="small">${p.d}</p><button class="btn btn-gold" style="margin-top:10px;width:100%" onclick="showLogin()">Select →</button></div>`).join('');
-  const pg=document.getElementById('payGrid'); if(pg) pg.innerHTML = PLANS.map(p=>`<div class="card"><h4>${p.n}</h4><h3 style="color:#C9A86A;margin:6px 0">${price(p)}</h3><p class="small">${p.d}</p><button class="btn btn-gold" style="margin-top:10px;width:100%" onclick="alert('Payment will open via wiring in code - Add keys in Render to go live')">Pay ${price(p)} →</button></div>`).join('');
+
+function formatPrice(p) {
+  return CUR === 'USD' ? `$${p.usd}/mo` : `₦${p.ngn.toLocaleString()}/mo`;
 }
-function setCur(c){ CUR=c; document.getElementById('usdBtn').style.background = c==='USD'?'#C9A86A':''; document.getElementById('usdBtn').style.color = c==='USD'?'#0A0F1F':''; renderPlans(); }
-function showLogin(){ document.getElementById('websiteView').classList.add('hidden'); document.getElementById('dashView').classList.add('hidden'); document.getElementById('loginView').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); }
-function doLogin(){
-  const biz = document.getElementById('bizName').value || 'YOUR BUSINESS';
+
+function renderPlans() {
+  document.getElementById('plans').innerHTML = PLANS.slice(0, 3).map(p => `
+    <div class="card">
+      <h4>${p.n}</h4>
+      <h3 style="color:#C9A86A;margin:6px 0">${formatPrice(p)}</h3>
+      <p class="small">${p.d}</p>
+      <button class="btn btn-gold" style="margin-top:12px;width:100%" onclick="showLogin()">Get Started →</button>
+    </div>
+  `).join('');
+
+  const pg = document.getElementById('payGrid');
+  if (pg) {
+    pg.innerHTML = PLANS.map(p => `
+      <div class="card">
+        <h4>${p.n}</h4>
+        <h3 style="color:#C9A86A;margin:6px 0">${formatPrice(p)}</h3>
+        <p class="small">${p.d}</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <button class="btn btn-ps" onclick="payPlan('${p.key}','${p.n}',${p.usd},${p.ngn},'paystack')">Paystack (${formatPrice(p)})</button>
+          <button class="btn btn-gold" onclick="payPlan('${p.key}','${p.n}',${p.usd},${p.ngn},'flutterwave')">Flutterwave (${formatPrice(p)})</button>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function setCur(c) {
+  CUR = c;
+  renderPlans();
+}
+
+function showLogin() {
+  document.getElementById('websiteView').classList.add('hidden');
+  document.getElementById('dashView').classList.add('hidden');
+  document.getElementById('loginView').classList.remove('hidden');
+}
+
+function backHome() {
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('websiteView').classList.remove('hidden');
+}
+
+async function doLogin() {
+  const biz = document.getElementById('bizName').value.trim();
   const field = document.getElementById('fieldSel').value;
-  document.getElementById('dashBiz').textContent = biz.toUpperCase() + ' • ' + field.toUpperCase();
-  document.getElementById('mrField').textContent = field;
-  document.getElementById('setBiz').value = biz;
-  document.getElementById('setField').value = field;
-  updateMemory(field);
+  const email = document.getElementById('loginEmail').value.trim();
+  const phone = document.getElementById('loginPhone').value.trim();
+
+  if (!biz || !email) {
+    alert('Please enter your Business Name and Email Address.');
+    return;
+  }
+
+  let clientId = 'CLI-' + Math.floor(100 + Math.random() * 900);
+  try {
+    const r = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: biz, business: biz, email, phone, field, plan: 'Altra AI Starter' })
+    });
+    const d = await r.json();
+    if (d.client && d.client.id) clientId = d.client.id;
+  } catch (e) {}
+
+  USER = { clientId, biz, field, email, phone, paid: false };
+  localStorage.setItem('altra_saas_user', JSON.stringify(USER));
+  openDashboard();
+}
+
+function openDashboard() {
+  if (!USER) return;
+  document.getElementById('dashBiz').textContent = `${USER.biz.toUpperCase()} • ${USER.field.toUpperCase()}`;
+  document.getElementById('ovClientId').textContent = USER.clientId;
+  document.getElementById('ovSubStatus').textContent = USER.paid ? 'Paid • Active' : 'Pending Payment';
+  document.getElementById('planStatusBadge').textContent = USER.paid ? '● PAID & LIVE' : '● SANDBOX';
+  document.getElementById('embedInput').value = `<script src="https://www.krishnyanshzenovapeaks.com/widget.js" data-client="${USER.clientId}"><\/script>`;
+
   document.getElementById('websiteView').classList.add('hidden');
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('websiteTop').classList.add('hidden');
   document.getElementById('dashTop').classList.remove('hidden');
   document.getElementById('dashView').classList.remove('hidden');
-  renderPlatforms(field);
+  renderPlatforms(USER.field);
 }
-function logout(){ location.reload(); }
-function tab(btn,id){
-  document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-  ['overview','platforms','leads','signature','payments','reseller','settings'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('hidden', k!==id));
+
+function logout() {
+  localStorage.removeItem('altra_saas_user');
+  location.href = 'altraai.html';
 }
-function renderPlatforms(field){
-  const pls=[['WhatsApp','Auto-Reply • FAQ • Urgent/VIP Tagging'],['Instagram','DM Auto-Reply • Comment Reply'],['Facebook','Messenger Auto-Reply'],['Website','AI Chat Widget • Embed Code']];
-  document.getElementById('platformGrid').innerHTML = pls.map(p=>`<div class="card"><div class="flex"><h4>${p[0]}</h4><span class="badge badge-off">Not Connected</span></div><p class="small" style="margin-top:8px">${p[1]} — For ${field}</p><div class="flex" style="margin-top:12px"><button class="btn btn-gold" onclick="this.parentElement.previousElementSibling.previousElementSibling.querySelector('.badge').textContent='Connected';this.parentElement.previousElementSibling.previousElementSibling.querySelector('.badge').className='badge badge-on'">Connect →</button><div class="toggle" onclick="this.classList.toggle('on')"></div></div></div>`).join('');
+
+function tab(btn, id) {
+  document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['overview', 'platforms', 'signature', 'payments', 'reseller'].forEach(k => {
+    document.getElementById('tab-' + k).classList.toggle('hidden', k !== id);
+  });
 }
-function updateMemory(field){
-  const ex={ 'Salon / Beauty':'Welcome back, Amara! Last time hair spa, today book?', 'Real Estate':'Welcome back! Last time 2BHK Lekki, new option arrived.', 'Clinic / Health':'Welcome back! Last appointment 10th, follow-up book?', 'Restaurant / Food':'Welcome back! Last time you ordered Jollof, today same?', 'School / Education':'Welcome back! Last class Geography, today History?', 'E-commerce':'Welcome back! Last order delivered, new drop is live.', 'Agency / Consultancy':'Welcome back! Last project CAC, today next step?', 'Other':'Welcome back! How can I help today?' };
-  const el=document.getElementById('memoryExample'); if(el) el.textContent = ex[field]||ex['Other'];
+
+function renderPlatforms(field) {
+  const pls = [
+    ['whatsapp', 'WhatsApp Business', '24/7 Auto-Reply • Lead Tagging'],
+    ['instagram', 'Instagram DM', 'DM & Story Reply Automation'],
+    ['facebook', 'Facebook Messenger', 'Instant Page Messenger AI'],
+    ['website', 'Website Widget', 'Embeddable Chat Assistant']
+  ];
+  document.getElementById('platformGrid').innerHTML = pls.map(p => `
+    <div class="card">
+      <div class="flex"><h4>${p[1]}</h4><span class="badge badge-off" id="badge-${p[0]}">Paused</span></div>
+      <p class="small" style="margin-top:8px">${p[2]} — Tailored for ${field}</p>
+      <div class="flex" style="margin-top:12px">
+        <span class="small">Toggle Channel</span>
+        <div class="toggle" onclick="togglePlatform('${p[0]}', this)"></div>
+      </div>
+    </div>
+  `).join('');
 }
-function updateVoice(){
-  const l=document.getElementById('langSel').value;
-  const map={ 'English':'Hello! How can I help your business today?', 'Pidgin':'How far, how your business dey? I fit help you now.', 'Yoruba':'Ẹ n lẹ! Bawo ni mo ṣe le ran ọ lọwọ?', 'Hausa':'Sannu! Yaya zan iya taimaka maka?', 'Igbo':'Ndewo! Kedu ka m ga-esi nyere gi aka?', 'Hindi':'Namaste! Aapke business ki kaise madad kar sakte hain?', 'French':'Bonjour! Comment puis-je aider votre entreprise?' };
-  document.getElementById('voiceExample').textContent = map[l]||map['English'];
+
+async function togglePlatform(channel, el) {
+  el.classList.toggle('on');
+  const isOn = el.classList.contains('on');
+  const badge = document.getElementById('badge-' + channel);
+  badge.textContent = isOn ? 'Active' : 'Paused';
+  badge.className = isOn ? 'badge badge-on' : 'badge badge-off';
+
+  await fetch('/api/toggle-channel', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ clientId: USER?.clientId, channel, on: isOn })
+  }).catch(() => {});
 }
-function activateReseller(){
-  if(!document.getElementById('agreeBox').checked){ alert('Please tick: I agree to Reseller Terms'); return; }
-  alert('Reseller payment will open via wiring in code. After payment, your Resell Link will be activated.');
+
+async function payPlan(planKey, planName, usd, ngn, gateway) {
+  const msgEl = document.getElementById('payMsg');
+  if (msgEl) msgEl.textContent = `Initializing ${gateway.toUpperCase()} checkout for ${planName}...`;
+
+  const endpoint = gateway === 'paystack' ? '/api/paystack/init' : '/api/pay';
+  const amount = CUR === 'USD' ? usd : ngn;
+
+  try {
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        plan: planKey,
+        service: `Altra AI ${planName}`,
+        amount,
+        currency: CUR,
+        name: USER?.biz || 'AltraAI Client',
+        email: USER?.email || 'client@krishnyanshzenovapeaks.com',
+        phone: USER?.phone || '',
+        redirectPage: 'altraai.html'
+      })
+    });
+    const d = await r.json();
+    if (d.success && d.link) {
+      window.location.href = d.link;
+    } else if (msgEl) {
+      msgEl.textContent = d.error || 'Could not start payment. Try the other gateway.';
+    }
+  } catch (e) {
+    if (msgEl) msgEl.textContent = 'Network error. Please retry.';
+  }
 }
-function toggleChat(){ document.getElementById('chatBox').classList.toggle('show'); }
-renderPlans(); updateMemory('Agency / Consultancy');
+
+function activateReseller(gateway) {
+  if (!document.getElementById('agreeBox').checked) {
+    alert('Please tick the Reseller Terms & Conditions checkbox first.');
+    return;
+  }
+  payPlan('altra-reseller', 'Reseller Agency', 200, 320000, gateway);
+}
+
+function updateVoice() {
+  const l = document.getElementById('langSel').value;
+  const map = {
+    English: 'Hello! How can I help your business today?',
+    Pidgin: 'How far! How your business dey today? I fit help you sharp-sharp.',
+    Yoruba: 'Ẹ n lẹ! Bawo ni mo ṣe le ran ilé-iṣẹ́ rẹ lọwọ lónìí?',
+    Hausa: 'Sannu! Yaya zan iya taimaka wa kasuwancinka yau?',
+    Igbo: 'Ndewo! Kedu ka m ga-esi nyere azụmahịa gị aka taa?',
+    Hindi: 'Namaste! Aapke business ki kaise madad kar sakte hain?',
+    French: 'Bonjour! Comment puis-je aider votre entreprise aujourd’hui?'
+  };
+  document.getElementById('voiceExample').textContent = map[l] || map.English;
+}
+
+function toggleChat() {
+  document.getElementById('chatBox').classList.toggle('show');
+}
+
+async function sendLiveChat() {
+  const inp = document.getElementById('liveChatInp');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  const box = document.getElementById('liveChatMsgs');
+  box.innerHTML += `<div class="msg msg-user">${txt}</div>`;
+  box.scrollTop = box.scrollHeight;
+
+  try {
+    const r = await fetch('/api/altra-ai-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: txt })
+    });
+    const d = await r.json();
+    box.innerHTML += `<div class="msg msg-ai">${d.reply || 'How can I assist?'}</div>`;
+    box.scrollTop = box.scrollHeight;
+  } catch (e) {
+    box.innerHTML += `<div class="msg msg-ai">Network issue. Reach us on WhatsApp: +2349067862223</div>`;
+  }
+}
+document.getElementById('liveChatInp').addEventListener('keypress', e => { if (e.key === 'Enter') sendLiveChat(); });
+
+// Auto-verify payment redirect (?payment=success&tx_ref=... or &reference=...)
+(async function checkPaymentReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('reference') || params.get('tx_ref');
+  if (params.get('payment') === 'success' && ref) {
+    const banner = document.getElementById('paymentBanner');
+    banner.classList.remove('hidden');
+    banner.textContent = `Verifying payment reference ${ref}...`;
+    try {
+      const r = await fetch(`/api/verify-payment/${encodeURIComponent(ref)}`);
+      const d = await r.json();
+      if (d.success || d.status === 'paid') {
+        banner.textContent = `✅ Payment Confirmed (${ref})! Your service is now active.`;
+        if (USER) {
+          USER.paid = true;
+          localStorage.setItem('altra_saas_user', JSON.stringify(USER));
+        }
+      } else {
+        banner.textContent = `⏳ Payment reference ${ref} received. Confirmation is processing.`;
+      }
+    } catch (e) {
+      banner.textContent = `Payment reference ${ref} logged. Contact +2349067862223 if needed.`;
+    }
+  }
+  renderPlans();
+  if (USER) openDashboard();
+})();
 </script>
 </body>
 </html>
