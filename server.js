@@ -20,6 +20,11 @@ ENV.PAYSTACK_SECRET_KEY = ENV.PAYSTACK_SECRET_KEY || ENV.PAYSTACK_SECRET || '';
 ENV.PAYSTACK_PUBLIC_KEY = ENV.PAYSTACK_PUBLIC_KEY || ENV.PAYSTACK_PUBLIC || '';
 ENV.ADMIN_PASSWORD = ENV.ADMIN_PASS || ENV.ADMIN_PASSWORD || '';
 
+// Optional Telephony (Twilio / SIP Voice) for Outbound & Inbound Phone Calls
+ENV.TWILIO_ACCOUNT_SID = ENV.TWILIO_ACCOUNT_SID || '';
+ENV.TWILIO_AUTH_TOKEN = ENV.TWILIO_AUTH_TOKEN || '';
+ENV.TWILIO_PHONE_NUMBER = ENV.TWILIO_PHONE_NUMBER || '';
+
 try {
   const WebSocket = require('ws');
   global.WebSocket = WebSocket;
@@ -55,6 +60,105 @@ let MEMORY_LEADS = [];
 let MEMORY_ORDERS = [];
 let PROCESSED_WEBHOOK_REFS = new Set();
 
+// ===== MULTI-BRAND AI KNOWLEDGE BASES =====
+const BRAND_PROMPTS = {
+  zenova_peaks: `You are AltraAI, the 24/7 AI business assistant for Krishnyansh Zenova Peaks Ltd (RC-9810296), trading as Zenova Peak Tech Hub, Lagos, Nigeria. Founder & CEO: Ruby Garg. Website: krishnyanshzenovapeaks.com.
+Services & Pricing:
+- Business Consultancy (30-min Audit): $32 / ₦49,000
+- AltraAI Automation: Starter $43 / ₦65,000, Premium $80 / ₦120,000, Pro $133 / ₦200,000 (Reseller $200/mo, White-Label $250/mo)
+- Google Business Profile (GBP) & Map: $36 / ₦55,000
+- Google Ads Management: Starter $50 / ₦75,000, Growth $83 / ₦125,000, Pro $166 / ₦250,000
+- Branding Pack: Essential $43 / ₦65,000, Premium $83 / ₦125,000, Complete $166 / ₦250,000
+- Website Development: Landing $80 / ₦120,000, Landing + Backend $166 / ₦250,000, Full Stack $366 / ₦550,000
+- AI Video & Image Studio: Starter $33 / ₦50,000/mo, Growth $50 / ₦75,000/mo, Pro $80 / ₦120,000/mo
+- CAC Registration (Nigeria Only): BN $40 / ₦60,000, Ltd $100 / ₦150,000, NGO $146 / ₦220,000
+- Compliance (Nigeria Only): SCUML/TIN $33 / ₦50,000, SMEDAN $23 / ₦35,000`,
+
+  zenova_fresh: `You are the 24/7 AI Customer Care Specialist for Zenova Fresh ("Instant essentials, absolute freshness"), operated by Krishnyansh Zenova Peaks Ltd in Lagos, Nigeria.
+Your Role:
+- Assist customers ordering fresh vegetables, mixed fruit packs, and daily-needs groceries.
+- Help with order status, delivery address confirmation, freshness/quality replacements, and bulk/family basket inquiries.
+- Ask for the customer's name, delivery area/address in Lagos, order items or order ID, and WhatsApp phone number so dispatch can confirm immediately.
+- Support line / WhatsApp: +2349067862223.`,
+
+  clickpeqr: `You are the 24/7 AI Customer & Merchant Support Assistant for ClickPeQR, a wallet-free Nigerian QR scan-and-pay payment gateway operated by Krishnyansh Zenova Peaks Ltd.
+Your Role:
+- Explain how ClickPeQR works: customers scan a merchant QR code with their camera and pay directly to the merchant's bank account with OTP and 6-digit PIN security—no wallet funding required.
+- Assist merchants with QR onboarding, settlement queries, and transaction support.
+- Collect the user's name, business/merchant name, and WhatsApp phone number for fast onboarding or transaction resolution.`,
+
+  altraai: `You are AltraAI, the 24/7 Omnichannel AI Automation Assistant by Krishnyansh Zenova Peaks Ltd (RC-9810296).
+Plans:
+- Starter: $43 / ₦65,000/mo (WhatsApp + Website AI Bot)
+- Premium: $80 / ₦120,000/mo (WhatsApp + Website + Instagram + Facebook)
+- Pro: $133 / ₦200,000/mo (All Channels + Live Voice Care + Priority Support)
+- Reseller Agency: $200 / ₦320,000/mo (Up to 10 client companies)
+- White-Label: $250 / ₦400,000/mo (Full agency rebrand)
+Help businesses deploy 24/7 AI support, lead capture, and automated replies.`
+};
+
+function buildBrandSystemPrompt(brandKey = 'zenova_peaks', customInstruction = '') {
+  if (customInstruction) return customInstruction;
+  const key = String(brandKey || 'zenova_peaks').toLowerCase().trim();
+  const base = BRAND_PROMPTS[key] || BRAND_PROMPTS.zenova_peaks;
+  return `${base}
+
+Rules:
+1. Detect the exact language the user writes or speaks in (English, Nigerian Pidgin, Yoruba, Igbo, Hausa, Hindi, Hinglish, French, Arabic, Spanish, etc.) and reply in that SAME language.
+2. Be warm, polite, clear, and concise (under 150 words for chat; under 45 words for phone voice calls).
+3. Collect their name and WhatsApp/phone number if they want follow-up or order/service action, and end with one helpful question.`;
+}
+
+// ===== SHARED GEMINI AI GENERATOR =====
+async function generateAIReply({ message, brand = 'zenova_peaks', customInstruction = '', maxTokens = 650 }) {
+  const apiKey = ENV.GEMINI_API_KEY.trim();
+  if (!apiKey) {
+    return {
+      reply: 'AI Customer Care is online, but GEMINI_API_KEY is not configured yet. Please contact +2349067862223.',
+      model: 'fallback'
+    };
+  }
+
+  const systemPrompt = buildBrandSystemPrompt(brand, customInstruction);
+  const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-pro'];
+
+  for (const model of modelsToTry) {
+    try {
+      const response = await fetchFn(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: message }] }],
+            generationConfig: { temperature: 0.65, maxOutputTokens: maxTokens }
+          })
+        }
+      );
+      const data = await response.json();
+      if (data.error) {
+        console.log(`Gemini ${model} error:`, data.error.message);
+        continue;
+      }
+      const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (aiText && aiText.trim()) {
+        return { reply: aiText.trim(), model };
+      }
+    } catch (err) {
+      console.log(`Gemini ${model} exception:`, err.message);
+    }
+  }
+
+  return {
+    reply: 'Thank you for contacting Krishnyansh Zenova Peaks Customer Care! Please share your name and WhatsApp number, or reach us directly at +2349067862223.',
+    model: 'fallback'
+  };
+}
+
 // ===== SERVICE CATALOG =====
 const PLANS = {
   'consultancy': { name: 'Business Consultancy', usd: 32, ngn: 49000 },
@@ -86,8 +190,7 @@ const PLANS = {
 function parseCleanNumber(val) {
   if (typeof val === 'number') return val;
   if (!val) return 0;
-  const cleaned = String(val).replace(/[^0-9.]/g, '');
-  return Number(cleaned) || 0;
+  return Number(String(val).replace(/[^0-9.]/g, '')) || 0;
 }
 
 function findPlan(key, fallbackName, fallbackAmount, currency = 'NGN') {
@@ -131,11 +234,6 @@ function findPlan(key, fallbackName, fallbackAmount, currency = 'NGN') {
     usd: currency === 'USD' ? numAmt : Math.round(numAmt / 1500),
     ngn: currency === 'NGN' ? numAmt : Math.round(numAmt * 1500)
   };
-}
-
-function safeKeyPrefix(k) {
-  if (!k) return 'NOT SET';
-  return k.slice(0, 10) + '...';
 }
 
 // ===== STATIC FILES SETUP =====
@@ -266,13 +364,13 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
     company: 'Krishnyansh Zenova Peaks Ltd (RC-9810296)',
+    brands: ['zenova_peaks', 'zenova_fresh', 'clickpeqr', 'altraai'],
     gemini_configured: !!ENV.GEMINI_API_KEY,
     supabase_configured: !!sb,
     flutterwave_configured: !!ENV.FLUTTERWAVE_SECRET_KEY,
-    flutterwave_live: ENV.FLUTTERWAVE_PUBLIC_KEY.includes('LIVE'),
     paystack_configured: !!ENV.PAYSTACK_SECRET_KEY,
-    paystack_live: ENV.PAYSTACK_PUBLIC_KEY.startsWith('pk_live_'),
     whatsapp_configured: !!WA_TOKEN,
+    voice_calling_configured: !!(ENV.TWILIO_ACCOUNT_SID && ENV.TWILIO_AUTH_TOKEN && ENV.TWILIO_PHONE_NUMBER),
     timestamp: new Date().toISOString()
   });
 });
@@ -301,92 +399,188 @@ app.get('/api/config', (_req, res) => {
   });
 });
 
-// ===== GEMINI AI CHAT (ALTRAAI) =====
+// ===== MULTI-BRAND AI CUSTOMER CARE CHAT (ZENOVA PEAKS, ZENOVA FRESH, CLICKPEQR, ALTRAAI) =====
 app.post('/api/altra-ai-chat', async (req, res) => {
   const userMessage = (req.body.message || '').toString().trim().slice(0, 3000);
+  const brand = (req.body.brand || 'zenova_peaks').toString().trim();
   const customInstruction = (req.body.instruction || '').toString().trim();
-  const apiKey = ENV.GEMINI_API_KEY.trim();
 
   if (!userMessage) {
-    return res.json({ reply: 'Hello! I am AltraAI from Krishnyansh Zenova Peaks Ltd. How can I help your business today?' });
+    const greetings = {
+      zenova_fresh: 'Welcome to Zenova Fresh! Instant essentials, absolute freshness. How can I help with your grocery or fruit & vegetable order today?',
+      clickpeqr: 'Welcome to ClickPeQR! Scan, verify, and pay directly to bank—no wallet needed. How can I assist you today?',
+      altraai: 'Hello! I am AltraAI. How can I automate your business customer support today?',
+      zenova_peaks: 'Hello! I am AltraAI from Krishnyansh Zenova Peaks Ltd. How can I help your business today?'
+    };
+    return res.json({ success: true, brand, reply: greetings[brand] || greetings.zenova_peaks });
   }
 
-  if (!apiKey) {
-    return res.json({
-      reply: 'AltraAI is active, but GEMINI_API_KEY is missing in Render Environment. Please contact our team on WhatsApp: +2349067862223.'
-    });
-  }
-
-  const systemPrompt = customInstruction || `You are AltraAI, the 24/7 AI business assistant for Krishnyansh Zenova Peaks Ltd (RC-9810296), Lagos, Nigeria. Founder & CEO: Ruby Garg. Website: krishnyanshzenovapeaks.com.
-Services & Pricing:
-- Business Consultancy (30-min Audit): $32 / ₦49,000
-- AltraAI Automation: Starter $43 / ₦65,000, Premium $80 / ₦120,000, Pro $133 / ₦200,000 (Reseller $200/mo, White-Label $250/mo)
-- Google Business Profile (GBP) & Map: $36 / ₦55,000
-- Google Ads Management: Starter $50 / ₦75,000, Growth $83 / ₦125,000, Pro $166 / ₦250,000
-- Branding Pack: Essential $43 / ₦65,000, Premium $83 / ₦125,000, Complete $166 / ₦250,000
-- Website Development: Landing $80 / ₦120,000, Landing + Backend $166 / ₦250,000, Full Stack $366 / ₦550,000
-- AI Video & Image Studio: Starter $33 / ₦50,000/mo, Growth $50 / ₦75,000/mo, Pro $80 / ₦120,000/mo
-- CAC Registration (Nigeria Only): BN $40 / ₦60,000, Ltd $100 / ₦150,000, NGO $146 / ₦220,000
-- Compliance (Nigeria Only): SCUML/TIN $33 / ₦50,000, SMEDAN $23 / ₦35,000
-
-Rules:
-1. Detect the exact language the user writes in (English, Hindi, Hinglish, Pidgin, Yoruba, Igbo, Hausa, French, Arabic, Spanish, etc.) and reply in that SAME language.
-2. Be warm, concise (under 180 words), accurate, and helpful.
-3. Ask for their name, business name, and phone/WhatsApp number so our team can follow up, and end with one helpful question.`;
-
-  const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-pro'];
-
-  for (const model of modelsToTry) {
-    try {
-      const response = await fetchFn(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: 'user', parts: [{ text: userMessage }] }],
-            generationConfig: { temperature: 0.7, maxOutputTokens: 700 }
-          })
-        }
-      );
-      const data = await response.json();
-      if (data.error) {
-        console.log(`Gemini ${model} error:`, data.error.message);
-        continue;
-      }
-      const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (aiText && aiText.trim()) {
-        return res.json({ success: true, model, reply: aiText.trim() });
-      }
-    } catch (err) {
-      console.log(`Gemini ${model} exception:`, err.message);
-    }
-  }
-
-  return res.json({
-    reply: 'Thank you for reaching out to Krishnyansh Zenova Peaks Ltd! Please share your name, business name, and WhatsApp number, or message Ruby Garg directly at +2349067862223.'
+  const result = await generateAIReply({
+    message: userMessage,
+    brand,
+    customInstruction
   });
+
+  return res.json({ success: true, brand, model: result.model, reply: result.reply });
+});
+
+// ===== OUTBOUND & INBOUND AI VOICE CALLING ROUTES =====
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+// Trigger an Outbound AI Customer Care Call (Zenova Fresh, ClickPeQR, Zenova Peaks, AltraAI)
+app.post('/api/outbound-call', async (req, res) => {
+  try {
+    const { to, customerName, brand = 'zenova_fresh', purpose = 'customer care follow-up' } = req.body || {};
+    if (!to) {
+      return res.status(400).json({ success: false, error: 'Recipient phone number ("to") is required, e.g. +2348012345678' });
+    }
+
+    if (!ENV.TWILIO_ACCOUNT_SID || !ENV.TWILIO_AUTH_TOKEN || !ENV.TWILIO_PHONE_NUMBER) {
+      return res.json({
+        success: false,
+        error: 'Telephony credentials missing. Add TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_PHONE_NUMBER in Render Environment to place GSM phone calls.'
+      });
+    }
+
+    const twimlUrl = `${SITE_URL}/api/voice-twiml?brand=${encodeURIComponent(brand)}&name=${encodeURIComponent(customerName || 'Valued Customer')}&purpose=${encodeURIComponent(purpose)}`;
+    const authHeader = 'Basic ' + Buffer.from(`${ENV.TWILIO_ACCOUNT_SID}:${ENV.TWILIO_AUTH_TOKEN}`).toString('base64');
+
+    const params = new URLSearchParams();
+    params.append('To', to);
+    params.append('From', ENV.TWILIO_PHONE_NUMBER);
+    params.append('Url', twimlUrl);
+
+    const callRes = await fetchFn(
+      `https://api.twilio.com/2010-04-01/Accounts/${ENV.TWILIO_ACCOUNT_SID}/Calls.json`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: authHeader,
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: params.toString()
+      }
+    );
+    const callData = await callRes.json();
+
+    if (callData.sid) {
+      MEMORY_LEADS.unshift({
+        id: 'CALL-' + Date.now(),
+        name: customerName || to,
+        phone: to,
+        email: '',
+        service: `Outbound AI Call (${brand})`,
+        message: `Purpose: ${purpose} | Call SID: ${callData.sid}`,
+        source: 'AI Voice Caller',
+        date: new Date().toISOString().slice(0, 10),
+        status: 'Calling'
+      });
+      return res.json({ success: true, callSid: callData.sid, status: callData.status, brand });
+    }
+
+    return res.json({ success: false, error: callData.message || 'Failed to initiate outbound call' });
+  } catch (e) {
+    return res.json({ success: false, error: e.message });
+  }
+});
+
+// TwiML Greeting & Speech Listener (Works for both Inbound & Outbound Calls)
+app.all('/api/voice-twiml', (req, res) => {
+  const brand = (req.query.brand || req.body?.brand || 'zenova_peaks').toString();
+  const name = (req.query.name || 'there').toString();
+  const purpose = (req.query.purpose || '').toString();
+
+  const brandNames = {
+    zenova_fresh: 'Zenova Fresh',
+    clickpeqr: 'ClickPeQR',
+    altraai: 'AltraAI',
+    zenova_peaks: 'Krishnyansh Zenova Peaks'
+  };
+  const brandLabel = brandNames[brand] || 'Krishnyansh Zenova Peaks';
+  const opening = purpose
+    ? `Hello ${name}, this is the AI Customer Care assistant calling from ${brandLabel} regarding your ${purpose}. How may I assist you today?`
+    : `Welcome to ${brandLabel} Customer Care. I am your AI assistant. How may I help you today?`;
+
+  const gatherAction = `${SITE_URL}/api/voice-gather?brand=${encodeURIComponent(brand)}`;
+  const twiml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Gather input="speech" action="${escapeXml(gatherAction)}" method="POST" speechTimeout="auto" language="en-NG">
+    <Say voice="Polly.Joanna">${escapeXml(opening)}</Say>
+  </Gather>
+  <Say voice="Polly.Joanna">We did not hear a response. Please reach us anytime on WhatsApp at +234 906 786 2223. Goodbye!</Say>
+</Response>`;
+
+  res.type('text/xml').send(twiml);
+});
+
+// Multi-Turn AI Speech Response Handler
+app.post('/api/voice-gather', async (req, res) => {
+  const brand = (req.query.brand || 'zenova_peaks').toString();
+  const speechResult = (req.body?.SpeechResult || '').toString().trim();
+  const callerPhone = (req.body?.From || '').toString();
+
+  if (!speechResult) {
+    const retryTwiml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="Polly.Joanna">I did not catch that. Thank you for calling Krishnyansh Zenova Peaks. Goodbye!</Say>
+</Response>`;
+    return res.type('text/xml').send(retryTwiml);
+  }
+
+  const ai = await generateAIReply({
+    message: `[Phone Call Speech from ${callerPhone}]: ${speechResult}`,
+    brand,
+    maxTokens: 160
+  });
+
+  // Log call interaction to Leads
+  MEMORY_LEADS.unshift({
+    id: 'VOX-' + Date.now(),
+    name: callerPhone || 'Phone Caller',
+    phone: callerPhone,
+    email: '',
+    service: `AI Phone Call (${brand})`,
+    message: `Caller: "${speechResult}" | AI: "${ai.reply}"`,
+    source: 'Phone Call',
+    date: new Date().toISOString().slice(0, 10),
+    status: 'Answered'
+  });
+
+  const gatherAction = `${SITE_URL}/api/voice-gather?brand=${encodeURIComponent(brand)}`;
+  const twiml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Gather input="speech" action="${escapeXml(gatherAction)}" method="POST" speechTimeout="auto" language="en-NG">
+    <Say voice="Polly.Joanna">${escapeXml(ai.reply)}</Say>
+  </Gather>
+  <Say voice="Polly.Joanna">Thank you for speaking with us. Have a wonderful day!</Say>
+</Response>`;
+
+  res.type('text/xml').send(twiml);
 });
 
 // ===== LEAD & FORM CAPTURE ROUTES =====
 app.post('/api/zenova-lead', async (req, res) => {
   try {
-    const { business_name, name, service, raw, message, phone, email } = req.body || {};
+    const { business_name, name, service, raw, message, phone, email, brand } = req.body || {};
     const leadName = name || business_name || 'Website Visitor';
     const leadMsg = raw || message || '';
+    const brandTag = brand ? `[${String(brand).toUpperCase()}] ` : '';
     const lead = {
       id: 'LEAD-' + Date.now(),
       name: leadName,
       business_name: business_name || leadName,
-      service: service || 'General Inquiry',
+      service: brandTag + (service || 'General Inquiry'),
       phone: phone || '',
       email: email || '',
       message: leadMsg,
-      source: 'AltraAI Bot',
+      source: brand || 'Website Chat',
       date: new Date().toISOString().slice(0, 10),
       status: 'New'
     };
@@ -568,7 +762,7 @@ app.post('/api/paystack/init', async (req, res) => {
       },
       body: JSON.stringify({
         email: email || 'customer@krishnyanshzenovapeaks.com',
-        amount: Math.round(chosenAmount * 100), // Paystack expects kobo / cents
+        amount: Math.round(chosenAmount * 100),
         currency: cur,
         reference: txRef,
         callback_url: callbackUrl,
@@ -781,7 +975,6 @@ app.post('/api/flutterwave-webhook', async (req, res) => {
   }
 });
 
-// Unified Verification Route (Works for both PSK- and ZENOVA- refs)
 app.get('/api/verify-payment/:txRef', async (req, res) => {
   const txRef = req.params.txRef;
   try {
@@ -887,7 +1080,7 @@ app.get('/api/admin/leads', checkAdmin, async (_req, res) => {
           email: c.email || '',
           service: c.service || 'General',
           message: c.message || '',
-          source: 'Website / Bot',
+          source: 'Website / Bot / Call',
           date: (c.created_at && c.created_at.slice(0, 10)) || '-',
           status: 'New'
         }));
@@ -960,7 +1153,7 @@ app.post('/api/toggle-channel', async (req, res) => {
 });
 
 app.post('/api/deploy-bot', async (req, res) => {
-  const { clientId, channels } = req.body || {};
+  const { clientId, channels, brand = 'zenova_peaks' } = req.body || {};
   try {
     const dir = path.join(__dirname, 'public', 'bot', String(clientId || 'default'));
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -970,14 +1163,14 @@ app.post('/api/deploy-bot', async (req, res) => {
     res.json({
       success: true,
       deployed: channels,
-      embed_code: `<script src="${SITE_URL}/widget.js" data-client="${clientId}"></script>`
+      embed_code: `<script src="${SITE_URL}/widget.js" data-brand="${brand}" data-client="${clientId}"></script>`
     });
   } catch (e) {
     res.json({ success: false, error: e.message });
   }
 });
 
-// ===== META / WHATSAPP / FB / IG WEBHOOKS =====
+// ===== DIRECT META / WHATSAPP / FB / IG AUTO-REPLY WEBHOOK =====
 app.get(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], (req, res) => {
   if (req.query['hub.mode'] === 'subscribe' && req.query['hub.verify_token'] === VERIFY_TOKEN) {
     return res.status(200).send(req.query['hub.challenge']);
@@ -985,8 +1178,80 @@ app.get(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], (req, re
   return res.sendStatus(403);
 });
 
-app.post(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], (_req, res) => {
+app.post(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], async (req, res) => {
+  // Acknowledge Meta immediately to prevent webhook retries
   res.sendStatus(200);
+
+  try {
+    const body = req.body || {};
+    if (!body.entry || !Array.isArray(body.entry)) return;
+
+    for (const entry of body.entry) {
+      // 1. WhatsApp Cloud API Incoming Messages
+      if (entry.changes && Array.isArray(entry.changes)) {
+        for (const change of entry.changes) {
+          const val = change.value || {};
+          if (val.messages && Array.isArray(val.messages) && WA_TOKEN && WA_PHONE_ID) {
+            for (const msg of val.messages) {
+              if (msg.type === 'text' && msg.text?.body && msg.from) {
+                const userText = msg.text.body;
+                const sender = msg.from;
+                const ai = await generateAIReply({ message: userText, brand: 'zenova_peaks' });
+
+                await fetchFn(`https://graph.facebook.com/v20.0/${WA_PHONE_ID}/messages`, {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${WA_TOKEN}`
+                  },
+                  body: JSON.stringify({
+                    messaging_product: 'whatsapp',
+                    to: sender,
+                    type: 'text',
+                    text: { body: ai.reply }
+                  })
+                }).catch(() => {});
+
+                MEMORY_LEADS.unshift({
+                  id: 'WA-' + Date.now(),
+                  name: val.contacts?.[0]?.profile?.name || sender,
+                  phone: sender,
+                  email: '',
+                  service: 'WhatsApp AI Chat',
+                  message: `User: ${userText} | AI: ${ai.reply}`,
+                  source: 'WhatsApp',
+                  date: new Date().toISOString().slice(0, 10),
+                  status: 'Replied'
+                });
+              }
+            }
+          }
+        }
+      }
+
+      // 2. Facebook Messenger & Instagram DM Incoming Messages
+      if (entry.messaging && Array.isArray(entry.messaging) && FB_PAGE_TOKEN) {
+        for (const event of entry.messaging) {
+          if (event.message && event.message.text && !event.message.is_echo && event.sender?.id) {
+            const senderId = event.sender.id;
+            const userText = event.message.text;
+            const ai = await generateAIReply({ message: userText, brand: 'zenova_peaks' });
+
+            await fetchFn(`https://graph.facebook.com/v20.0/me/messages?access_token=${encodeURIComponent(FB_PAGE_TOKEN)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                recipient: { id: senderId },
+                message: { text: ai.reply }
+              })
+            }).catch(() => {});
+          }
+        }
+      }
+    }
+  } catch (e) {
+    console.error('Meta webhook AI reply error:', e.message);
+  }
 });
 
 // ===== CLEAN PAGE ROUTING =====
@@ -1009,7 +1274,7 @@ app.get('/altraai.html', (_req, res) => {
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'API route not found' });
   if (frontendIndex && fs.existsSync(frontendIndex)) return res.sendFile(frontendIndex);
-  return res.status(200).send('<h1>Krishnyansh Zenova Peaks Ltd (RC-9810296)</h1><p>Production Server Active</p>');
+  return res.status(200).send('<h1>Krishnyansh Zenova Peaks Ltd (RC-9810296)</h1><p>Production Multi-Brand AI Server Active</p>');
 });
 
 const PORT = process.env.PORT || 10000;
