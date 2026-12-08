@@ -11,18 +11,19 @@ body{background:#04222B;color:#fff;font-family:Inter,system-ui,sans-serif;overfl
 .card:hover{border-color:#00E5B8;transform:translateY(-3px)}
 .teal{color:#00E5B8}
 .chip{background:#00E5B8;color:#000;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px;display:inline-block}
-.btn{background:#00B894;color:#000;font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px}
-.btn2{background:#fff;color:#04222B;font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px}
-.btn3{background:#0A4A5A;border:1px solid #00B894;color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px}
+.btn{background:#00B894;color:#000;font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px;cursor:pointer;transition:.2s}
+.btn:hover{background:#00E5B8}
+.btn2{background:#fff;color:#04222B;font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px;cursor:pointer}
+.btn3{background:#0A4A5A;border:1px solid #00B894;color:#fff;font-weight:800;padding:11px 18px;border-radius:999px;font-size:13px;cursor:pointer}
 input,select,textarea{width:100%;background:#04222B;border:1px solid rgba(0,184,148,.4);padding:12px;border-radius:12px;color:#fff;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#00E5B8}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999;align-items:center;justify-content:center;padding:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-#altraBtn{position:fixed;bottom:20px;right:20px;width:68px;height:68px;background:linear-gradient(135deg,#00B894,#0A4A5A);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-shadow:0 0 22px rgba(0,184,148,.6);border:2px solid #00E5B8;overflow:hidden}
+#altraBtn{position:fixed;bottom:98px;right:20px;width:62px;height:62px;background:linear-gradient(135deg,#00B894,#0A4A5A);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9998;box-shadow:0 0 22px rgba(0,184,148,.6);border:2px solid #00E5B8;overflow:hidden}
 #altraBtn img{width:100%;height:100%;object-fit:cover}
-#altraWin{position:fixed;bottom:100px;right:20px;width:370px;max-width:92vw;height:520px;background:#04222B;border-radius:18px;display:none;flex-direction:column;z-index:9999;border:1px solid #00B894;overflow:hidden}
-.msg{padding:9px 12px;border-radius:14px;max-width:88%;font-size:14px;line-height:1.5}
-.u{align-self:flex-end;background:#00B894;color:#000}
+#altraWin{position:fixed;bottom:170px;right:20px;width:370px;max-width:92vw;height:480px;background:#04222B;border-radius:18px;display:none;flex-direction:column;z-index:9999;border:1px solid #00B894;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.msg{padding:9px 12px;border-radius:14px;max-width:88%;font-size:13px;line-height:1.5}
+.u{align-self:flex-end;background:#00B894;color:#000;font-weight:600}
 .b{align-self:flex-start;background:#0A4A5A;color:#fff}
 .qchip{background:#0A4A5A;border:1px solid #00B894;color:#fff;padding:6px 10px;border-radius:999px;font-size:11px;cursor:pointer}
 .social-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -36,424 +37,656 @@ input:focus,select:focus,textarea:focus{border-color:#00E5B8}
 .client-logo-box{background:#fff;border-radius:10px;padding:6px 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);flex-shrink:0}
 .client-logo-box img{height:42px;width:auto;object-fit:contain;display:block}
 @keyframes clientMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#voiceAgentBtn{position:fixed;bottom:20px;right:20px;width:62px;height:62px;border-radius:50%;border:2px solid #00E5B8;cursor:pointer;z-index:9998;background:linear-gradient(135deg,#00d4a6,#0066ff);font-size:26px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+#voiceAgentBtn.listening{animation:vaPulse 1.2s infinite;background:#ff3b30}
+@keyframes vaPulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+#voiceAgentBox{display:none;position:fixed;bottom:95px;right:20px;width:320px;max-width:calc(100vw - 40px);background:#06303D;border:1px solid #00E5B8;border-radius:18px;padding:16px;z-index:9999;box-shadow:0 15px 40px rgba(0,0,0,.5);color:#fff}
 </style>
 </head>
 <body>
+
 <nav class="w-full px-4 md:px-8 py-4 flex justify-between items-center border-b border-teal-500/30 bg-[#04222B]/95 sticky top-0 z-40 flex-wrap gap-3">
-<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full overflow-hidden border border-teal-300"><img src="logo.png" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/80'"></div><div><h2 class="text-sm font-bold teal">KRISHNYANSH ZENOVA PEAKS LTD</h2><p class="text-[10px] text-gray-300">Zenova Peak Tech Hub • AltraAI</p></div></div>
-<div class="flex items-center gap-2 flex-wrap text-xs">
-<a href="#services" class="px-2">Services</a><a href="#about" class="px-2">About</a><a href="#careers" class="px-2">Careers</a><a href="#check-name" class="px-2">Check Name</a><a href="#register" class="px-2">Register</a>
-<a href="#company-profile" class="btn3 !py-2">Company Profile</a>
-<a href="altraai.html" class="btn !py-2">Explore AltraAI</a>
-<a href="admin.html" class="btn3 !py-2">Admin</a>
-</div>
+  <div class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-full overflow-hidden border border-teal-300">
+      <img src="logo.png" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <h2 class="text-sm font-bold teal">KRISHNYANSH ZENOVA PEAKS LTD</h2>
+      <p class="text-[10px] text-gray-300">Zenova Peak Tech Hub • AltraAI • RC 9810296</p>
+    </div>
+  </div>
+  <div class="flex items-center gap-2 flex-wrap text-xs">
+    <a href="#services" class="px-2 hover:text-teal-300">Services</a>
+    <a href="#about" class="px-2 hover:text-teal-300">About</a>
+    <a href="#careers" class="px-2 hover:text-teal-300">Careers</a>
+    <a href="#check-name" class="px-2 hover:text-teal-300">Check Name</a>
+    <a href="#register" class="px-2 hover:text-teal-300">Register</a>
+    <a href="#company-profile" class="btn3 !py-2">Company Profile</a>
+    <a href="altraai.html" class="btn !py-2">Explore AltraAI</a>
+    <a href="admin.html" class="btn3 !py-2">Admin</a>
+  </div>
 </nav>
 
 <header class="py-16 px-6 text-center max-w-5xl mx-auto">
-<div class="inline-flex border border-teal-300/40 px-4 py-1.5 rounded-full text-xs mb-4 text-teal-200">Serving Clients Globally • CAC, SMEDAN & SCUML Exclusive to Nigeria</div>
-<h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Start Your Business Today — <span class="teal">100% Online Globally</span></h1>
-<p class="italic text-lg teal">"From Idea to Enterprise - We Make It Happen."</p>
-<p class="text-gray-300 text-sm max-w-2xl mx-auto my-5">Where Business Grows Globally — From CAC to Branding, Website to AI Automation. Your AI works 24/7, even when you sleep. All prices in USD &amp; Naira.</p>
-<div class="flex flex-wrap justify-center gap-3">
-<a href="#register" class="btn">Register For Service</a>
-<a href="#check-name" class="btn2">Check Business Name →</a>
-<a href="#company-profile" class="btn3">Company Profile</a>
-</div>
-<!-- SOCIAL ICONS - YOUR REAL LINKS -->
-<div class="social-row">
-<a href="https://wa.me/2349067862223" target="_blank" aria-label="WhatsApp"><div><div class="social-btn" style="background:#25D366"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.2.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.7-.1 1.3z"/></svg></div><div class="social-label">WhatsApp</div></div></a>
-<a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><div><div class="social-btn" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="white"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5V14h2.7v8h3.3z"/></svg></div><div class="social-label">Facebook</div></div></a>
-<a href="https://www.instagram.com/krishnyansh_zenova_peaks?cnvx=cjk1aWU4Mmxpa3du&utm_source=qr" target="_blank" aria-label="Instagram"><div><div class="social-btn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></div><div class="social-label">Instagram</div></div></a>
-<a href="https://www.linkedin.com/in/ruby-garg-5a420881?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" aria-label="LinkedIn"><div><div class="social-btn" style="background:#0A66C2"><svg viewBox="0 0 24 24" fill="white"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></div><div class="social-label">LinkedIn</div></div></a>
-<a href="https://youtube.com/@zenovapeaktechhub?si=dl6xoYF1K6QMLnPh" target="_blank" aria-label="YouTube"><div><div class="social-btn" style="background:#FF0000"><svg viewBox="0 0 24 24" fill="white"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2.1C18.6 3.8 12 3.8 12 3.8s-6.6 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2.1 1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.8.5-5.6.5-5.6zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg></div><div class="social-label">YouTube</div></div></a>
-</div>
-<div class="flex gap-3 mt-8 justify-center flex-wrap text-xs"><span class="chip">RC 9810296</span><span class="chip">CAC Registered</span><span class="chip">Serving Globally</span><span class="chip">24/7 AltraAI Support</span></div>
+  <div class="inline-flex border border-teal-300/40 px-4 py-1.5 rounded-full text-xs mb-4 text-teal-200">Serving Clients Globally • CAC, SMEDAN & SCUML Exclusive to Nigeria</div>
+  <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Start Your Business Today — <span class="teal">100% Online Globally</span></h1>
+  <p class="italic text-lg teal">"From Idea to Enterprise - We Make It Happen."</p>
+  <p class="text-gray-300 text-sm max-w-2xl mx-auto my-5">Where Business Grows Globally — From CAC to Branding, Website to AI Automation. Your AI works 24/7, even when you sleep. All prices in USD &amp; Naira.</p>
+  <div class="flex flex-wrap justify-center gap-3">
+    <a href="#register" class="btn">Register For Service</a>
+    <a href="#check-name" class="btn2">Check Business Name →</a>
+    <a href="#company-profile" class="btn3">Company Profile</a>
+  </div>
+
+  <div class="social-row">
+    <a href="https://wa.me/2349067862223" target="_blank" aria-label="WhatsApp"><div><div class="social-btn" style="background:#25D366"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.7-4.4-3.9-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.2.5.2.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4.1.2.1.7-.1 1.3z"/></svg></div><div class="social-label">WhatsApp</div></div></a>
+    <a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><div><div class="social-btn" style="background:#1877F2"><svg viewBox="0 0 24 24" fill="white"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5V14h2.7v8h3.3z"/></svg></div><div class="social-label">Facebook</div></div></a>
+    <a href="https://www.instagram.com/krishnyansh_zenova_peaks?cnvx=cjk1aWU4Mmxpa3du&utm_source=qr" target="_blank" aria-label="Instagram"><div><div class="social-btn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)"><svg viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></div><div class="social-label">Instagram</div></div></a>
+    <a href="https://www.linkedin.com/in/ruby-garg-5a420881?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" aria-label="LinkedIn"><div><div class="social-btn" style="background:#0A66C2"><svg viewBox="0 0 24 24" fill="white"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></div><div class="social-label">LinkedIn</div></div></a>
+    <a href="https://youtube.com/@zenovapeaktechhub?si=dl6xoYF1K6QMLnPh" target="_blank" aria-label="YouTube"><div><div class="social-btn" style="background:#FF0000"><svg viewBox="0 0 24 24" fill="white"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2.1C18.6 3.8 12 3.8 12 3.8s-6.6 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2.1 1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.8.5-5.6.5-5.6zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg></div><div class="social-label">YouTube</div></div></a>
+  </div>
+  <div class="flex gap-3 mt-8 justify-center flex-wrap text-xs">
+    <span class="chip">RC 9810296</span>
+    <span class="chip">CAC Registered</span>
+    <span class="chip">Serving Globally</span>
+    <span class="chip">24/7 AltraAI Support</span>
+  </div>
 </header>
 
 <section class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-5">
-<div class="card p-6 rounded-2xl"><h3 class="font-bold teal text-lg">CAC Registration</h3><p class="text-xs text-gray-200 my-2">BN $40 / ₦60,000 • Ltd $100 / ₦150,000 • NGO $146 / ₦220,000</p><a href="#register" class="text-xs font-bold teal underline">Start CAC →</a></div>
-<div class="card p-6 rounded-2xl" style="border-color:#00E5B8"><h3 class="font-bold teal text-lg">AltraAI Automation</h3><p class="text-xs text-gray-200 my-2">Your 24/7 AI team. Starter $43 / ₦65K • Premium $80 / ₦120K • Pro $133 / ₦200K</p><a href="altraai.html" class="text-xs font-bold teal underline">Explore AltraAI →</a></div>
-<div class="card p-6 rounded-2xl"><h3 class="font-bold teal text-lg">Website Development</h3><p class="text-xs text-gray-200 my-2">Landing $80 / ₦120K • Landing + Backend $166 / ₦250K • Full Stack $366 / ₦550K</p><a href="#register" class="text-xs font-bold teal underline">Build My Website →</a></div>
+  <div class="card p-6 rounded-2xl"><h3 class="font-bold teal text-lg">CAC Registration</h3><p class="text-xs text-gray-200 my-2">BN $40 / ₦60,000 • Ltd $100 / ₦150,000 • NGO $146 / ₦220,000</p><a href="#register" class="text-xs font-bold teal underline">Start CAC →</a></div>
+  <div class="card p-6 rounded-2xl" style="border-color:#00E5B8"><h3 class="font-bold teal text-lg">AltraAI Automation</h3><p class="text-xs text-gray-200 my-2">Your 24/7 AI team. Starter $43 / ₦65K • Premium $80 / ₦120K • Pro $133 / ₦200K</p><a href="altraai.html" class="text-xs font-bold teal underline">Explore AltraAI →</a></div>
+  <div class="card p-6 rounded-2xl"><h3 class="font-bold teal text-lg">Website Development</h3><p class="text-xs text-gray-200 my-2">Landing $80 / ₦120K • Landing + Backend $166 / ₦250K • Full Stack $366 / ₦550K</p><a href="#register" class="text-xs font-bold teal underline">Build My Website →</a></div>
 </section>
 
 <section id="about" class="max-w-6xl mx-auto px-6 py-14">
-<div class="card p-8 rounded-3xl grid md:grid-cols-2 gap-8 items-center">
-<div><div class="rounded-3xl overflow-hidden border-2 border-teal-300"><img src="images/founder.jpg" class="w-full h-[380px] object-cover" onerror="this.src='founder.jpg'"></div><p class="text-center text-xs mt-3 font-bold">Ruby Garg — Founder &amp; CEO | RC 9810296</p><p class="text-center text-[11px] text-gray-300">Serving Globally • 24/7 AltraAI Support</p></div>
-<div><p class="text-xs font-bold teal tracking-widest">ABOUT THE FOUNDER &amp; CEO</p><h2 class="text-3xl font-extrabold my-3">Building businesses that run even when you sleep.</h2><p class="text-sm text-gray-200 leading-relaxed">Ruby Garg founded Krishnyansh Zenova Peaks Ltd with one belief — technology should not scare small business owners, it should serve them. From CAC registration to branding, websites and AI automation, the company walks with every client at every step.</p><p class="text-sm text-gray-200 leading-relaxed mt-3">As Founder &amp; CEO, Ruby leads a global team delivering corporate solutions, tech infrastructure and smart AI automation to clients in Nigeria, Dubai, USA and India.</p><blockquote class="border-l-4 border-[#00E5B8] pl-4 my-4 italic teal">"Your growth is our mission."</blockquote><p class="text-xs">Direct Contact / WhatsApp: <b>+2349067862223</b> • No 2A FIIRO Road, Cappa, Oshodi, Lagos</p><div class="flex gap-3 mt-5 flex-wrap"><a href="#register" class="btn">Book Free Audit</a><a href="altraai.html" class="btn2">Explore AltraAI →</a></div></div>
-</div>
-</section>
-
-<main id="services" class="max-w-6xl mx-auto px-6 py-8">
-<div class="text-center mb-8"><h2 class="text-3xl font-bold teal">OUR SERVICES &amp; PRICING</h2><p class="text-gray-300 text-xs mt-2">All prices in USD &amp; Naira • Global services worldwide (CAC, SCUML &amp; SMEDAN strictly for Nigeria)</p></div>
-<div class="grid md:grid-cols-3 gap-6" id="serviceGrid"></div>
-
-<section class="mt-14 p-8 rounded-3xl" style="background:linear-gradient(135deg,#04222B,#0A4A5A,#00B894);border:1px solid rgba(0,229,184,.4)">
-<div class="text-center"><span class="chip">NOW LIVE</span><h2 class="text-3xl font-extrabold mt-3">ZENOVA PEAK TECH HUB<br><span style="color:#A7FFF0">Where Business Geography, History &amp; AI Meet</span></h2><p class="text-sm mt-2">Practical classes for Students &amp; Business Owners — 100% Online.</p></div>
-<div class="grid md:grid-cols-2 gap-5 mt-6"><div class="card p-6 rounded-2xl"><h3 class="teal font-bold">WEEK A — BUSINESS WEEK</h3><p class="text-sm mt-2"><b>Tuesday:</b> Global Business Geography Check — Dubai, USA, India<br><b>Friday:</b> Computer &amp; AI Tools Class</p></div><div class="card p-6 rounded-2xl"><h3 class="teal font-bold">WEEK B — STUDENT WEEK</h3><p class="text-sm mt-2"><b>Tuesday:</b> History Class with AI<br><b>Friday:</b> Geography Class with AI</p></div></div>
-<div class="bg-white text-[#04222B] rounded-2xl p-5 mt-6 flex justify-between flex-wrap gap-3 items-center"><div><b>BONUS:</b> Once a Month — Saturday Q&amp;A Live<br><small>Founder: Ruby Garg | RC: 9810296</small></div><a href="https://youtube.com/@zenovapeaktechhub?si=dl6xoYF1K6QMLnPh" target="_blank" class="btn !bg-red-600 !text-white">Subscribe on YouTube</a></div>
-</section>
-
-<section class="mt-10 card p-6 rounded-2xl text-center"><h2 class="text-xl font-bold teal">How It Works</h2><p class="text-sm mt-3 font-bold">Visitor → AltraAI Assistant → AI Reply → Payment → Dashboard</p><p class="text-xs text-gray-300 mt-2">One brain — AltraAI. No separate bot, no fallbacks. AltraAI handles everything 24/7.</p></section>
-
-<section id="gallery" class="py-10"><h2 class="text-2xl font-bold teal text-center">OUR WORK &amp; CONSULTANCY GALLERY</h2><p class="text-center text-xs text-gray-300 mt-1">A glimpse into our tech operations and expert sessions</p><div class="grid md:grid-cols-3 gap-5 mt-6"><div class="card p-3 rounded-xl"><img src="images/gallery1.jpg" class="w-full h-48 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500'"><p class="text-xs text-center mt-2">Tech Infrastructure Setup</p></div><div class="card p-3 rounded-xl"><img src="images/gallery2.jpg" class="w-full h-48 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500'"><p class="text-xs text-center mt-2">Client Automation Strategy</p></div><div class="card p-3 rounded-xl"><img src="images/gallery3.jpg" class="w-full h-48 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500'"><p class="text-xs text-center mt-2">Full-Stack Engineering Hub</p></div></div></section>
-
-  <section id="company-profile" class="py-8"><div class="text-center mb-6"><h2 class="text-3xl font-bold teal">Why Zenova Peaks</h2><p class="text-xs text-gray-300 mt-1">Built for founders who want clarity, not confusion. • Krishnyansh Zenova Peaks Ltd • RC 9810296 • Active</p></div>
-<div class="grid md:grid-cols-2 gap-5"><div class="card p-6 rounded-2xl"><h3 class="teal font-bold">Our Mission</h3><p class="text-sm text-gray-200 mt-2">To help every business — from a small shop in Lagos to a founder in Dubai, the USA or India — start, grow and automate with confidence. We remove the fear of technology by making CAC, branding, websites and AI simple, affordable and done-for-you.</p></div><div class="card p-6 rounded-2xl"><h3 class="teal font-bold">Our Vision</h3><p class="text-sm text-gray-200 mt-2">A world where every company, no matter its size or location, has its own 24/7 AI team. Growth should never be limited by time, location or team size.</p></div></div>
-<div class="grid md:grid-cols-4 gap-5 mt-5">
-<div class="card p-5 rounded-2xl"><h4 class="font-bold">Done-For-You, Not DIY</h4><p class="text-xs text-gray-200 mt-1">We do CAC, branding, website and AI for you, end-to-end.</p></div>
-<div class="card p-5 rounded-2xl"><h4 class="font-bold">One Team, Global Reach</h4><p class="text-xs text-gray-200 mt-1">Nigeria roots, Dubai / USA / India clients, one standard of quality.</p></div>
-<div class="card p-5 rounded-2xl"><h4 class="font-bold">AltraAI-Powered</h4><p class="text-xs text-gray-200 mt-1">Every client gets AltraAI — smart automation that works 24/7.</p></div>
-<div class="card p-5 rounded-2xl"><h4 class="font-bold">Transparent Pricing</h4><p class="text-xs text-gray-200 mt-1">USD + Naira, no hidden charges. You know the price before we start.</p></div>
-</div>
-<div class="card p-6 rounded-2xl mt-5"><h3 class="teal font-bold">Terms • Privacy • Refund</h3><p class="text-xs text-gray-200 mt-2">Terms: Services delivered as described. Privacy: Details used only to deliver service, never shared. Refund: If work has not started, refund can be requested within 7 days. CAC / SCUML / SMEDAN depend on government timelines.</p></div>
-</section>
-
-<section id="careers" class="py-8"><h2 class="text-3xl font-bold teal text-center">Careers at Zenova Peaks</h2><p class="text-center text-xs text-gray-300 mt-1">Learn AI + Business together. Work globally, remotely.</p>
-<div class="grid md:grid-cols-2 gap-6 mt-6">
-<div class="card p-6 rounded-2xl"><h3 class="font-bold">Why Work With Us?</h3><ul class="text-sm text-gray-200 mt-3 space-y-2"><li>• Learn AI + Business together</li><li>• Work globally, remote</li><li>• Grow from intern to lead</li><li>• Real client work, not theory</li></ul><h4 class="font-bold mt-5">Open Roles — Remote / Lagos Hybrid</h4><p class="text-sm text-gray-200 mt-2">AI Automation Intern<br>Website Developer Intern<br>Social Media &amp; Branding Assistant<br>Business Development / Client Support</p></div>
-<form id="careerForm" class="card p-6 rounded-2xl space-y-3" onsubmit="submitCareer(event)"><h3 class="font-bold">Career Application Form</h3><input id="cName" required placeholder="Full Name *"><input id="cPhone" required placeholder="Phone with Country Code *"><input id="cEmail" type="email" required placeholder="Email *"><select id="cRole"><option>AI Automation Intern</option><option>Website Developer Intern</option><option>Social Media &amp; Branding Assistant</option><option>Business Development / Client Support</option></select><select id="cExp"><option>Fresher</option><option>0-1 yr</option><option>1-3 yrs</option><option>3+ yrs</option></select><input id="cLink" placeholder="Portfolio / LinkedIn Link"><textarea id="cMsg" placeholder="Why do you want to join Zenova Peaks?"></textarea><button class="btn w-full">Apply for Career →</button><p id="careerOk" class="hidden text-xs text-green-300">Application Received! Thank you! We will contact you via WhatsApp / Email shortly.</p></form>
-</div></section>
-
-<section id="check-name" class="py-8"><div class="card p-8 rounded-3xl grid md:grid-cols-2 gap-8">
-<div><h2 class="text-3xl font-bold teal">Is Your Business Name Available?</h2><p class="text-sm text-gray-200 mt-3">Before you pay for CAC, check in 30 seconds. Type your dream business name — we check format, CAC rules, domain &amp; social handle style instantly.</p><p class="text-xs mt-3">• No signup needed • Instant result • Free</p><p class="text-[11px] text-gray-400 mt-3">Final approval is always by CAC Nigeria. This checker gives you a strong early signal + next steps.</p><div class="flex gap-2 flex-wrap mt-4" id="popNames"></div></div>
-<div class="card !bg-[#04222B] p-6 rounded-2xl"><label class="text-xs">Business Name</label><input id="checkInput" placeholder="e.g. Divine Stores Ltd"><label class="text-xs block mt-3">Type</label><select id="checkType"><option>BN</option><option>Ltd</option><option>NGO</option></select><button class="btn w-full mt-4" onclick="checkName()">Check Availability →</button><div id="checkResult" class="mt-4 text-sm"></div></div>
-</div></section>
-
-<section id="register" class="card p-8 rounded-3xl max-w-2xl mx-auto"><h2 class="text-xl font-bold teal text-center">Service Registration Form</h2><p class="text-xs text-center text-gray-200 mt-1">Serving globally. CAC, SCUML &amp; SMEDAN apply to Nigeria Only • All prices in USD &amp; Naira</p>
-<form id="regForm" onsubmit="submitRegistration(event)" class="space-y-3 mt-5 text-sm"><input id="custName" required placeholder="Full Name"><div class="flex gap-2"><select id="countryCode" class="w-32"><option value="+234">Nigeria (+234)</option><option value="+1">USA (+1)</option><option value="+44">UK (+44)</option><option value="+91">India (+91)</option><option value="+971">UAE (+971)</option></select><input id="custPhone" required placeholder="8012345678"></div><select id="custService"><option>1. Business Consultancy - $32 / ₦49,000 (30min Audit) - Global</option><option>2. Altra AI Automation - $43 / ₦65K / $80 / ₦120K / $133 / ₦200K - Global</option><option>3. GBP &amp; Map - $36 / ₦55,000 - Global</option><option>4. Google Ads - $50 / ₦75K / $83 / ₦125K / $166 / ₦250K - Global</option><option>5. Branding Pack - $43 / ₦65K / $83 / ₦125K / $166 / ₦250K - Global</option><option>6. Website Development - $80 / ₦120K / $166 / ₦250K / $366 / ₦550K - Global</option><option>7. AI Video &amp; Image Studio - $33 / ₦50K / $50 / ₦75K / $80 / ₦120K per month - Global</option><option>8. CAC Registration - $40 / ₦60K / $100 / ₦150K / $146 / ₦220K - Nigeria Only</option><option>9. SCUML / TIN - $33 / ₦50,000 - Nigeria Only</option><option>10. SMEDAN - $23 / ₦35,000 - Nigeria Only</option></select><button class="btn w-full">Submit Registration</button></form><div id="successMsg" class="hidden mt-4 text-green-300 text-sm">Successfully Registered! Thank you! We will contact you via WhatsApp shortly.</div></section>
-</main>
-
-<!-- ============ OUR CLIENTS - MOVING LOGOS - SMALL AT LAST ============ -->
-<!-- client1.png = UNICRON+ | client2.png = OK CONTRACTORS LTD | No name - logo me hi naam hai -->
-<section style="max-width:900px;margin:0 auto;padding:12px 16px 4px;text-align:center">
-  <p style="font-size:11px;letter-spacing:2px;color:#94a3b8;font-weight:700;margin:0">TRUSTED BY OUR CLIENTS</p>
-  <div class="client-marquee">
-    <div class="client-track">
-      <div class="client-logo-box"><img src="client1.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client2.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client1.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client2.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client1.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client2.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client1.png" alt="Client Logo"></div>
-      <div class="client-logo-box"><img src="client2.png" alt="Client Logo"></div>
+  <div class="card p-8 rounded-3xl grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <div class="rounded-3xl overflow-hidden border-2 border-teal-300">
+        <img src="images/founder.jpg" alt="Ruby Garg" class="w-full h-[380px] object-cover" onerror="this.src='founder.jpg'">
+      </div>
+      <p class="text-center text-xs mt-3 font-bold">Ruby Garg — Founder &amp; CEO | RC 9810296</p>
+      <p class="text-center text-[11px] text-gray-300">Serving Globally • 24/7 AltraAI Support</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold teal tracking-widest">ABOUT THE FOUNDER &amp; CEO</p>
+      <h2 class="text-3xl font-extrabold my-3">Building businesses that run even when you sleep.</h2>
+      <p class="text-sm text-gray-200 leading-relaxed">Ruby Garg founded Krishnyansh Zenova Peaks Ltd with one belief — technology should not scare small business owners, it should serve them. From CAC registration to branding, websites and AI automation, the company walks with every client at every step.</p>
+      <p class="text-sm text-gray-200 leading-relaxed mt-3">As Founder &amp; CEO, Ruby leads a global team delivering corporate solutions, tech infrastructure and smart AI automation to clients in Nigeria, Dubai, USA and India.</p>
+      <blockquote class="border-l-4 border-[#00E5B8] pl-4 my-4 italic teal">"Your growth is our mission."</blockquote>
+      <p class="text-xs">Direct Contact / WhatsApp: <b>+2349067862223</b> • No 2A FIIRO Road, Cappa, Oshodi, Lagos</p>
+      <div class="flex gap-3 mt-5 flex-wrap">
+        <a href="#register" class="btn">Book Free Audit</a>
+        <a href="altraai.html" class="btn2">Explore AltraAI →</a>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="border-t border-teal-500/30 py-10 px-6 mt-4 text-center md:text-left"><div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-6"><div><h3 class="teal font-bold">KRISHNYANSH ZENOVA PEAK TECH HUB</h3><p class="text-sm text-gray-300">Founder &amp; CEO: <b>Ruby Garg</b> • +2349067862223</p><p class="text-xs text-gray-400">RC No 9810296 • CAC Registered in Nigeria (Serving Globally)</p>
-<!-- FOOTER SOCIAL ICONS -->
-<div class="social-row" style="justify-content:flex-start;margin-top:14px">
-<a href="https://wa.me/2349067862223" target="_blank" aria-label="WhatsApp"><div class="social-btn" style="background:#25D366;width:38px;height:38px"><svg viewBox="0 0 24 24" fill="white" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg></div></a>
-<a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><div class="social-btn" style="background:#1877F2;width:38px;height:38px"><svg viewBox="0 0 24 24" fill="white" style="width:20px;height:20px"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5V14h2.7v8h3.3z"/></svg></div></a>
-<a href="https://www.instagram.com/krishnyansh_zenova_peaks?cnvx=cjk1aWU4Mmxpa3du&utm_source=qr" target="_blank" aria-label="Instagram"><div class="social-btn" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);width:38px;height:38px"><svg viewBox="0 0 24 24" fill="white" style="width:20px;height:20px"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></div></a>
-<a href="https://www.linkedin.com/in/ruby-garg-5a420881?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" aria-label="LinkedIn"><div class="social-btn" style="background:#0A66C2;width:38px;height:38px"><svg viewBox="0 0 24 24" fill="white" style="width:20px;height:20px"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></div></a>
-<a href="https://youtube.com/@zenovapeaktechhub?si=dl6xoYF1K6QMLnPh" target="_blank" aria-label="YouTube"><div class="social-btn" style="background:#FF0000;width:38px;height:38px"><svg viewBox="0 0 24 24" fill="white" style="width:20px;height:20px"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1.1-1.8-2.1-2.1C18.6 3.8 12 3.8 12 3.8s-6.6 0-8.4.5c-1 .3-1.8 1.1-2.1 2.1C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1.1 1.8 2.1 2.1 1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.8.5-5.6.5-5.6zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg></div></a>
-</div>
-</div><div class="flex flex-col gap-2 text-xs"><a href="#services" class="teal underline">Services</a><a href="#company-profile" class="teal underline">Company Profile</a><a href="#careers" class="teal underline">Careers</a><a href="admin.html" class="teal underline">Admin Panel Login</a></div></div><p class="text-center text-xs text-gray-400 mt-8">© 2026 Krishnyansh Zenova Peaks Ltd. All Rights Reserved. • Design by Krishnyansh Zenova Peaks Ltd</p></footer>
+<main id="services" class="max-w-6xl mx-auto px-6 py-8">
+  <div class="text-center mb-8">
+    <h2 class="text-3xl font-bold teal">OUR SERVICES &amp; PRICING</h2>
+    <p class="text-gray-300 text-xs mt-2">All prices in USD &amp; Naira • Global services worldwide (CAC, SCUML &amp; SMEDAN strictly for Nigeria)</p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6" id="serviceGrid"></div>
+
+  <section class="mt-14 p-8 rounded-3xl" style="background:linear-gradient(135deg,#04222B,#0A4A5A,#00B894);border:1px solid rgba(0,229,184,.4)">
+    <div class="text-center">
+      <span class="chip">NOW LIVE</span>
+      <h2 class="text-3xl font-extrabold mt-3">ZENOVA PEAK TECH HUB<br><span style="color:#A7FFF0">Where Business Geography, History &amp; AI Meet</span></h2>
+      <p class="text-sm mt-2">Practical classes for Students &amp; Business Owners — 100% Online.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5 mt-6">
+      <div class="card p-6 rounded-2xl"><h3 class="teal font-bold">WEEK A — BUSINESS WEEK</h3><p class="text-sm mt-2"><b>Tuesday:</b> Global Business Geography Check — Dubai, USA, India<br><b>Friday:</b> Computer &amp; AI Tools Class</p></div>
+      <div class="card p-6 rounded-2xl"><h3 class="teal font-bold">WEEK B — STUDENT WEEK</h3><p class="text-sm mt-2"><b>Tuesday:</b> History Class with AI<br><b>Friday:</b> Geography Class with AI</p></div>
+    </div>
+    <div class="bg-white text-[#04222B] rounded-2xl p-5 mt-6 flex justify-between flex-wrap gap-3 items-center">
+      <div><b>BONUS:</b> Once a Month — Saturday Q&amp;A Live<br><small>Founder: Ruby Garg | RC: 9810296</small></div>
+      <a href="https://youtube.com/@zenovapeaktechhub?si=dl6xoYF1K6QMLnPh" target="_blank" class="btn !bg-red-600 !text-white">Subscribe on YouTube</a>
+    </div>
+  </section>
+
+  <section class="mt-10 card p-6 rounded-2xl text-center">
+    <h2 class="text-xl font-bold teal">How It Works</h2>
+    <p class="text-sm mt-3 font-bold">Visitor → AltraAI Assistant → AI Reply → Payment → Dashboard</p>
+    <p class="text-xs text-gray-300 mt-2">One brain — AltraAI. No separate bot, no fallbacks. AltraAI handles everything 24/7.</p>
+  </section>
+
+  <section id="gallery" class="py-10">
+    <h2 class="text-2xl font-bold teal text-center">OUR WORK &amp; CONSULTANCY GALLERY</h2>
+    <p class="text-center text-xs text-gray-300 mt-1">A glimpse into our tech operations and expert sessions</p>
+    <div class="grid md:grid-cols-3 gap-5 mt-6">
+      <div class="card p-3 rounded-xl"><img src="images/gallery1.jpg" class="w-full h-48 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500'"><p class="text-xs text-center mt-2">Tech Infrastructure Setup</p></div>
+      <div class="card p-3 rounded-xl"><img src="images/gallery2.jpg" class="w-full h-48 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500'"><p class="text-xs text-center mt-2">Client Automation Strategy</p></div>
+      <div class="card p-3 rounded-xl"><img src="images/gallery3.jpg" class="w-full h-48 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500'"><p class="text-xs text-center mt-2">Full-Stack Engineering Hub</p></div>
+    </div>
+  </section>
+
+  <section id="company-profile" class="py-8">
+    <div class="text-center mb-6">
+      <h2 class="text-3xl font-bold teal">Why Zenova Peaks</h2>
+      <p class="text-xs text-gray-300 mt-1">Built for founders who want clarity, not confusion. • Krishnyansh Zenova Peaks Ltd • RC 9810296 • Active</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="card p-6 rounded-2xl"><h3 class="teal font-bold">Our Mission</h3><p class="text-sm text-gray-200 mt-2">To help every business — from a small shop in Lagos to a founder in Dubai, the USA or India — start, grow and automate with confidence. We remove the fear of technology by making CAC, branding, websites and AI simple, affordable and done-for-you.</p></div>
+      <div class="card p-6 rounded-2xl"><h3 class="teal font-bold">Our Vision</h3><p class="text-sm text-gray-200 mt-2">A world where every company, no matter its size or location, has its own 24/7 AI team. Growth should never be limited by time, location or team size.</p></div>
+    </div>
+    <div class="grid md:grid-cols-4 gap-5 mt-5">
+      <div class="card p-5 rounded-2xl"><h4 class="font-bold">Done-For-You, Not DIY</h4><p class="text-xs text-gray-200 mt-1">We do CAC, branding, website and AI for you, end-to-end.</p></div>
+      <div class="card p-5 rounded-2xl"><h4 class="font-bold">One Team, Global Reach</h4><p class="text-xs text-gray-200 mt-1">Nigeria roots, Dubai / USA / India clients, one standard of quality.</p></div>
+      <div class="card p-5 rounded-2xl"><h4 class="font-bold">AltraAI-Powered</h4><p class="text-xs text-gray-200 mt-1">Every client gets AltraAI — smart automation that works 24/7.</p></div>
+      <div class="card p-5 rounded-2xl"><h4 class="font-bold">Transparent Pricing</h4><p class="text-xs text-gray-200 mt-1">USD + Naira, no hidden charges. You know the price before we start.</p></div>
+    </div>
+    <div class="card p-6 rounded-2xl mt-5">
+      <h3 class="teal font-bold">Terms • Privacy • Refund</h3>
+      <p class="text-xs text-gray-200 mt-2">Terms: Services delivered as described. Privacy: Details used only to deliver service, never shared. Refund: If work has not started, refund can be requested within 7 days. CAC / SCUML / SMEDAN depend on government timelines.</p>
+    </div>
+  </section>
+
+  <section id="careers" class="py-8">
+    <h2 class="text-3xl font-bold teal text-center">Careers at Zenova Peaks</h2>
+    <p class="text-center text-xs text-gray-300 mt-1">Learn AI + Business together. Work globally, remotely.</p>
+    <div class="grid md:grid-cols-2 gap-6 mt-6">
+      <div class="card p-6 rounded-2xl">
+        <h3 class="font-bold">Why Work With Us?</h3>
+        <ul class="text-sm text-gray-200 mt-3 space-y-2">
+          <li>• Learn AI + Business together</li>
+          <li>• Work globally, remote</li>
+          <li>• Grow from intern to lead</li>
+          <li>• Real client work, not theory</li>
+        </ul>
+        <h4 class="font-bold mt-5">Open Roles — Remote / Lagos Hybrid</h4>
+        <p class="text-sm text-gray-200 mt-2">AI Automation Intern<br>Website Developer Intern<br>Social Media &amp; Branding Assistant<br>Business Development / Client Support</p>
+      </div>
+      <form id="careerForm" class="card p-6 rounded-2xl space-y-3" onsubmit="submitCareer(event)">
+        <h3 class="font-bold">Career Application Form</h3>
+        <input id="cName" required placeholder="Full Name *">
+        <input id="cPhone" required placeholder="Phone with Country Code *">
+        <input id="cEmail" type="email" required placeholder="Email *">
+        <select id="cRole">
+          <option>AI Automation Intern</option>
+          <option>Website Developer Intern</option>
+          <option>Social Media &amp; Branding Assistant</option>
+          <option>Business Development / Client Support</option>
+        </select>
+        <select id="cExp">
+          <option>Fresher</option>
+          <option>0-1 yr</option>
+          <option>1-3 yrs</option>
+          <option>3+ yrs</option>
+        </select>
+        <input id="cLink" placeholder="Portfolio / LinkedIn Link">
+        <textarea id="cMsg" placeholder="Why do you want to join Zenova Peaks?"></textarea>
+        <button class="btn w-full" type="submit">Apply for Career →</button>
+        <p id="careerOk" class="hidden text-xs text-green-300">Application Received! Thank you! We will contact you via WhatsApp / Email shortly.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="check-name" class="py-8">
+    <div class="card p-8 rounded-3xl grid md:grid-cols-2 gap-8">
+      <div>
+        <h2 class="text-3xl font-bold teal">Is Your Business Name Available?</h2>
+        <p class="text-sm text-gray-200 mt-3">Before you pay for CAC, check in 30 seconds. Type your dream business name — we check format, CAC rules, domain &amp; social handle style instantly.</p>
+        <p class="text-xs mt-3">• No signup needed • Instant result • Free</p>
+        <p class="text-[11px] text-gray-400 mt-3">Final approval is always by CAC Nigeria. This checker gives you a strong early signal + next steps.</p>
+        <div class="flex gap-2 flex-wrap mt-4" id="popNames"></div>
+      </div>
+      <div class="card !bg-[#04222B] p-6 rounded-2xl">
+        <label class="text-xs">Business Name</label>
+        <input id="checkInput" placeholder="e.g. Divine Stores Ltd">
+        <label class="text-xs block mt-3">Type</label>
+        <select id="checkType"><option>BN</option><option>Ltd</option><option>NGO</option></select>
+        <button class="btn w-full mt-4" onclick="checkName()">Check Availability →</button>
+        <div id="checkResult" class="mt-4 text-sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register" class="card p-8 rounded-3xl max-w-2xl mx-auto">
+    <h2 class="text-xl font-bold teal text-center">Service Registration Form</h2>
+    <p class="text-xs text-center text-gray-200 mt-1">Serving globally. CAC, SCUML &amp; SMEDAN apply to Nigeria Only • All prices in USD &amp; Naira</p>
+    <form id="regForm" onsubmit="submitRegistration(event)" class="space-y-3 mt-5 text-sm">
+      <input id="custName" required placeholder="Full Name *">
+      <input id="custEmail" type="email" required placeholder="Email Address *">
+      <div class="flex gap-2">
+        <select id="countryCode" class="w-36">
+          <option value="+234">Nigeria (+234)</option>
+          <option value="+1">USA (+1)</option>
+          <option value="+44">UK (+44)</option>
+          <option value="+91">India (+91)</option>
+          <option value="+971">UAE (+971)</option>
+        </select>
+        <input id="custPhone" required placeholder="8012345678">
+      </div>
+      <select id="custService">
+        <option value="consultancy">1. Business Consultancy - $32 / ₦49,000 (30min Audit) - Global</option>
+        <option value="altra-starter">2. Altra AI Automation - Starter $43 / ₦65K - Global</option>
+        <option value="gbp">3. GBP &amp; Map - $36 / ₦55,000 - Global</option>
+        <option value="google-ads-starter">4. Google Ads - Starter $50 / ₦75K/mo - Global</option>
+        <option value="branding-essential">5. Branding Pack - Essential $43 / ₦65K - Global</option>
+        <option value="website-landing">6. Website Development - Landing $80 / ₦120K - Global</option>
+        <option value="ai-video-starter">7. AI Video &amp; Image Studio - Starter $33 / ₦50K/mo - Global</option>
+        <option value="cac-bn">8. CAC Registration - BN $40 / ₦60K - Nigeria Only</option>
+        <option value="scuml">9. SCUML / TIN - $33 / ₦50,000 - Nigeria Only</option>
+        <option value="smedan">10. SMEDAN - $23 / ₦35,000 - Nigeria Only</option>
+      </select>
+      <button class="btn w-full" type="submit">Submit Registration</button>
+    </form>
+    <div id="successMsg" class="hidden mt-4 text-green-300 text-sm text-center">Successfully Registered! Thank you! We will contact you via WhatsApp shortly.</div>
+  </section>
+</main>
+
+<section style="max-width:900px;margin:0 auto;padding:12px 16px 4px;text-align:center">
+  <p style="font-size:11px;letter-spacing:2px;color:#94a3b8;font-weight:700;margin:0">TRUSTED BY OUR CLIENTS</p>
+  <div class="client-marquee">
+    <div class="client-track">
+      <div class="client-logo-box"><img src="client1.png" alt="Client 1" onerror="this.parentElement.style.display='none'"></div>
+      <div class="client-logo-box"><img src="client2.png" alt="Client 2" onerror="this.parentElement.style.display='none'"></div>
+      <div class="client-logo-box"><img src="client1.png" alt="Client 1" onerror="this.parentElement.style.display='none'"></div>
+      <div class="client-logo-box"><img src="client2.png" alt="Client 2" onerror="this.parentElement.style.display='none'"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-teal-500/30 py-10 px-6 mt-4 text-center md:text-left">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between gap-6">
+    <div>
+      <h3 class="teal font-bold">KRISHNYANSH ZENOVA PEAK TECH HUB</h3>
+      <p class="text-sm text-gray-300">Founder &amp; CEO: <b>Ruby Garg</b> • +2349067862223</p>
+      <p class="text-xs text-gray-400">RC No 9810296 • CAC Registered in Nigeria (Serving Globally)</p>
+    </div>
+    <div class="flex flex-col gap-2 text-xs">
+      <a href="#services" class="teal underline">Services</a>
+      <a href="#company-profile" class="teal underline">Company Profile</a>
+      <a href="#careers" class="teal underline">Careers</a>
+      <a href="altraai.html" class="teal underline">AltraAI SaaS Portal</a>
+      <a href="admin.html" class="teal underline">Admin Panel Login</a>
+    </div>
+  </div>
+  <p class="text-center text-xs text-gray-400 mt-8">© 2026 Krishnyansh Zenova Peaks Ltd. All Rights Reserved.</p>
+</footer>
 
 <!-- Floating WhatsApp - Bottom Left -->
-<a href="https://wa.me/2349067862223" target="_blank" aria-label="WhatsApp Us" style="position:fixed;bottom:20px;left:20px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9999;box-shadow:0 0 18px rgba(37,211,102,.6)">
+<a href="https://wa.me/2349067862223" target="_blank" aria-label="WhatsApp Us" style="position:fixed;bottom:20px;left:20px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9998;box-shadow:0 0 18px rgba(37,211,102,.6)">
   <svg viewBox="0 0 24 24" width="30" height="30" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z"/></svg>
 </a>
 
-<div id="payModal" class="modal"><div class="w-full max-w-md bg-[#04222B] border border-teal-300/50 rounded-2xl p-6"><h3 class="teal font-bold" id="payTitle">Pay</h3><p class="text-xs text-gray-300 mt-1" id="payDesc"></p><div class="flex gap-2 mt-4"><button onclick="setPayCur('NGN')" id="payNgn" class="text-xs bg-[#00B894] text-black px-4 py-2 rounded-full font-bold">Pay in Naira ₦</button><button onclick="setPayCur('USD')" id="payUsd" class="text-xs border border-teal-300 px-4 py-2 rounded-full">Pay in USD $</button></div><div class="mt-4 space-y-2"><input id="payName" placeholder="Your Full Name *"><input id="payEmail" type="email" placeholder="Email *"><input id="payPhone" placeholder="Phone +234... *"></div><div class="flex gap-2 mt-4"><button id="payNowBtn" onclick="doPay()" class="btn flex-1"><button id="payBtn" onclick="zenovaPay()" style="background:#0A8A4B;color:#fff;padding:14px 20px;border:none;border-radius:10px;font-weight:700;width:100%;cursor:pointer;">Pay Securely</button> </div><p class="text-[11px] text-gray-400 mt-3 text-center" id="payStatus">Secure payment via Flutterwave. You will be redirected to pay.</p></div></div>
+<!-- CLEAN PAYMENT MODAL (PAYSTACK + FLUTTERWAVE) -->
+<div id="payModal" class="modal">
+  <div class="w-full max-w-md bg-[#04222B] border border-teal-300/50 rounded-2xl p-6 relative">
+    <button onclick="closePay()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-white font-bold">✕</button>
+    <h3 class="teal font-bold text-lg pr-8" id="payTitle">Pay</h3>
+    <p class="text-xs text-gray-300 mt-1" id="payDesc"></p>
 
-<div id="altraBtn" onclick="toggleAltra()"><img src="bot-icon.png" alt="AltraAI"></div>
-<div id="altraWin"><div style="background:#00B894;color:#000;padding:12px 14px;font-weight:900;display:flex;justify-content:space-between;align-items:center"><div><span>AltraAI • 24/7 Assistant</span><div style="font-size:10px;font-weight:600;opacity:.8">Online • Replies instantly • RC-9810296</div></div><span onclick="toggleAltra()" style="cursor:pointer;font-size:22px">×</span></div><div id="altraMsgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div><div style="display:flex;gap:6px;padding:8px;flex-wrap:wrap"><button class="qchip" onclick="askAltra('Prices')">Prices</button><button class="qchip" onclick="askAltra('Altra AI')">Altra AI</button><button class="qchip" onclick="askAltra('CAC')">CAC</button><button class="qchip" onclick="askAltra('Tech Hub')">Tech Hub</button></div><div style="display:flex;padding:8px;gap:6px"><input id="altraInp" placeholder="Type here..." style="flex:1;padding:10px;border-radius:20px"><button onclick="sendAltra()" style="background:#00B894;border:none;padding:10px 14px;border-radius:20px;font-weight:900;color:#000;cursor:pointer">Send</button></div></div>
+    <div class="flex gap-2 mt-4">
+      <button onclick="setPayCur('NGN')" id="payNgn" class="text-xs bg-[#00B894] text-black px-4 py-2 rounded-full font-bold">Pay in Naira ₦</button>
+      <button onclick="setPayCur('USD')" id="payUsd" class="text-xs border border-teal-300 text-white px-4 py-2 rounded-full font-bold">Pay in USD $</button>
+    </div>
 
-<script>
-const SERVICES=[
-{name:"1. Business Consultancy",desc:"Global expert advisory to structure and scale your enterprise. Includes 30-min Audit Call.",price:"$32 / ₦49,000",pay:["Business Consultancy - 30min Audit","$32","₦49,000"]},
-{name:"2. Altra AI Automation",desc:"Smart workflows & AI bots (Global). Starter $43 / ₦65K • Premium $80 / ₦120K • Pro $133 / ₦200K • Reseller / White-Label On Request",price:"From $43 / ₦65K",altra:true},
-{name:"3. GBP & Map",desc:"Google Business Profile setup with map pin. 3 months free management, then $6 / ₦10K/mo.",price:"$36 / ₦55,000",pay:["GBP & Map","$36","₦55,000"]},
-{name:"4. Google Ads Management",desc:"Starter $50 / ₦75K / mo • Growth $83 / ₦125K / mo • Pro $166 / ₦250K / mo",price:"From $50 / ₦75K",pay:["Google Ads Management - Starter","$50","₦75,000"]},
-{name:"5. Branding Pack",desc:"Essential $43 / ₦65K • Premium $83 / ₦125K • Complete $166 / ₦250K",price:"From $43 / ₦65K",pay:["Branding Pack - Essential","$43","₦65,000"]},
-{name:"6. Website Development",desc:"Landing $80 / ₦120K • Landing + Backend $166 / ₦250K • Full Stack + Admin $366 / ₦550K",price:"From $80 / ₦120K",pay:["Website Development - Landing","$80","₦120,000"]},
-{name:"7. AI Video & Image Studio",desc:"Starter $33 / ₦50K / mo • Growth $50 / ₦75K / mo • Pro $80 / ₦120K / mo",price:"From $33 / ₦50K/mo",pay:["AI Video & Image Studio - Starter","$33","₦50,000"]},
-{name:"8. CAC Registration — Nigeria Only",desc:"BN $40 / ₦60K • Limited (Ltd) $100 / ₦150K • NGO $146 / ₦220K",price:"From $40 / ₦60K",pay:["CAC Registration - BN","$40","₦60,000"]},
-{name:"9 & 10. Compliance Setup — Nigeria Only",desc:"SCUML / TIN $33 / ₦50K • SMEDAN $23 / ₦35K",price:"From $23 / ₦35K",pay:["Compliance Setup - SMEDAN","$23","₦35,000"]}
-];
-document.getElementById('serviceGrid').innerHTML=SERVICES.map(s=>`<div class="card p-6 rounded-2xl flex flex-col justify-between"><div><h3 class="font-bold teal">${s.name}</h3><p class="text-xs text-gray-200 my-3">${s.desc}</p></div><div class="flex justify-between items-center border-t border-teal-500/30 pt-3 flex-wrap gap-2"><span class="chip">${s.price}</span>${s.altra?`<a href="altraai.html" class="btn2 !py-2 !px-4">Explore AltraAI →</a>`:`<button class="btn !py-2 !px-4" onclick="openPay('${s.pay[0]}','${s.pay[1]}','${s.pay[2]}')">Pay →</button>`}</div></div>`).join('');
-let curPay={service:'',usd:'',ngn:'',cur:'NGN'};
-function openPay(s,u,n){curPay={service:s,usd:u,ngn:n,cur:'NGN'};document.getElementById('payTitle').textContent='Pay — '+s;document.getElementById('payDesc').textContent='Price: '+u+' / '+n;document.getElementById('payModal').classList.add('open')}
-function closePay(){document.getElementById('payModal').classList.remove('open')}
-function setPayCur(c){curPay.cur=c;document.getElementById('payDesc').textContent='Price: '+(c==='USD'?curPay.usd:curPay.ngn)+' • Paying in '+c}
-async function doPay(){const name=document.getElementById('payName').value.trim(),email=document.getElementById('payEmail').value.trim(),phone=document.getElementById('payPhone').value.trim();if(!name||!email||!phone){document.getElementById('payStatus').textContent='Please fill Name + Email + Phone';return}try{const r=await fetch('/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:curPay.service,amount:curPay.cur==='USD'?curPay.usd:curPay.ngn,currency:curPay.cur,name,email,phone})});const d=await r.json();if(d.checkout_url||d.link) window.location.href=d.checkout_url||d.link; else document.getElementById('payStatus').textContent='Link issue. WhatsApp +2349067862223'}catch(e){document.getElementById('payStatus').textContent='Connection issue. WhatsApp +2349067862223'}}
-async function submitRegistration(e){e.preventDefault();const name=document.getElementById('custName').value.trim(),code=document.getElementById('countryCode').value,phone=code+document.getElementById('custPhone').value.trim(),service=document.getElementById('custService').value;try{await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,service})})}catch(err){}document.getElementById('regForm').reset();document.getElementById('successMsg').classList.remove('hidden')}
-async function submitCareer(e){e.preventDefault();const data={name:document.getElementById('cName').value,phone:document.getElementById('cPhone').value,email:document.getElementById('cEmail').value,role:document.getElementById('cRole').value,experience:document.getElementById('cExp').value,portfolio:document.getElementById('cLink').value,message:document.getElementById('cMsg').value};try{await fetch('/api/career',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}catch(err){}document.getElementById('careerOk').classList.remove('hidden');document.getElementById('careerForm').reset()}
-const pops=['Zenova Peak','Divine Stores','Royal Nest','Bright Path'];
-document.getElementById('popNames').innerHTML=pops.map(p=>`<button class="qchip" onclick="document.getElementById('checkInput').value='${p}';checkName()">${p}</button>`).join('');
-function checkName(){const raw=document.getElementById('checkInput').value.trim();const type=document.getElementById('checkType').value;const el=document.getElementById('checkResult');if(raw.length<3){el.innerHTML='<p class="text-amber-300">Please type at least 3 characters.</p>';return}const low=raw.toLowerCase();const banned=['federal','national','government','bank','university','police','army'];const hasBanned=banned.find(w=>low.includes(w));const words=raw.split(/\s+/).length;const slug=raw.toLowerCase().replace(/[^a-z0-9]+/g,'').replace(/(bn|ltd|limited|ngo)$/,'');let status,cls,msg;if(hasBanned){status='Needs a Change — Risky';cls='text-amber-300';msg='Contains a restricted word ('+hasBanned+'). CAC usually rejects this. Try a distinctive name without it.'}else if(words<2){status='Needs a Change — Too Generic';cls='text-amber-300';msg='Single-word names are hard to approve. Add a second distinctive word, e.g. "'+raw+' Global" or "'+raw+' NG".'}else{status='Likely Available — Good to Register';cls='text-green-300';msg='Looks distinctive and clean. Final approval is always by CAC Nigeria.'}el.innerHTML=`<p class="${cls} font-bold">${status}</p><p class="text-xs text-gray-200 mt-1">${msg}</p><ul class="text-xs mt-2 space-y-1"><li>✓ Name length OK</li><li>✓ Distinctive words: ${words}</li><li>${hasBanned?'✕':'✓'} No prohibited words</li><li>✓ Suffix matches: ${type}</li><li>✓ Domain style: ${slug}.com / ${slug}.ng — check on registrar</li><li>✓ Instagram style: @${slug}</li></ul><p class="text-xs mt-2">Alternatives: ${raw} Global • ${raw} NG • ${raw} by Zenova</p><div class="flex gap-2 flex-wrap mt-3"><button class="btn !py-2" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Register This Name with CAC →</button><a href="https://pre.cac.gov.ng" target="_blank" class="btn3 !py-2">Check on CAC Portal →</a><button class="btn3 !py-2" onclick="askAltra('Is ${raw} available?')">Ask AltraAI</button></div>`}
-let altraName='';
-function toggleAltra(){const w=document.getElementById('altraWin');const open=w.style.display==='flex';w.style.display=open?'none':'flex';if(!open && !document.getElementById('altraMsgs').children.length){altraAdd('Good day! I am <b>AltraAI</b> — Krishnyansh Zenova Peaks Ltd, RC-9810296.<br><br>I help with CAC, Branding, Website, AltraAI and more, 24/7.<br><br>What is your name + business name? e.g. "Aisha, Divine Stores"','bot')}}
-function altraAdd(txt,who){const m=document.getElementById('altraMsgs');const d=document.createElement('div');d.className='msg '+(who==='user'?'u':'b');d.innerHTML=txt;m.appendChild(d);m.scrollTop=m.scrollHeight}
-function askAltra(q){toggleAltra();if(document.getElementById('altraWin').style.display!=='flex')document.getElementById('altraWin').style.display='flex';handleAltra(q)}
-function sendAltra(){const i=document.getElementById('altraInp');if(i.value.trim()){handleAltra(i.value.trim());i.value=''}}
-document.getElementById('altraInp').addEventListener('keypress',e=>{if(e.key==='Enter')sendAltra()});
+    <div class="mt-4 space-y-2.5 text-sm">
+      <input id="payName" placeholder="Your Full Name *">
+      <input id="payEmail" type="email" placeholder="Your Email Address *">
+      <input id="payPhone" placeholder="WhatsApp Phone (+234...) *">
+    </div>
 
- function handleAltra(t){
-  altraAdd(t,'user');
-  altraAdd('AltraAI is thinking...','bot');
-  fetch('/api/altra-ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:t})})
-  .then(r=>r.json())
-  .then(d=>{
-    const msgs=document.getElementById('altraMsgs');
-    msgs.lastChild.remove();
-    const reply=d.reply||d.text||d.answer||'Sorry, can you please say that again?';
-    altraAdd(reply+'<br><br><a href="https://wa.me/2349067862223" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:900">Chat on WhatsApp</a>','bot');
-  })
-  .catch(e=>{
-    const msgs=document.getElementById('altraMsgs');
-    msgs.lastChild.remove();
-    altraAdd('Connection issue. Please WhatsApp us: +2349067862223','bot');
-  });
-  fetch('/api/zenova-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:'AltraAI Chat',raw:t})}).catch(()=>{});
-} 
+    <div class="mt-5 space-y-2.5">
+      <button id="paystackBtn" onclick="startCheckout('paystack')" class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-[#0BA4DB] text-white hover:opacity-95 transition">
+        Pay with Paystack (Card / Bank / Transfer) →
+      </button>
+      <button id="flwBtn" onclick="startCheckout('flutterwave')" class="w-full py-3.5 rounded-xl font-extrabold text-sm bg-[#00B894] text-black hover:bg-[#00E5B8] transition">
+        Pay with Flutterwave (NGN / Global USD) →
+      </button>
+    </div>
+    <p class="text-[11px] text-gray-300 mt-3 text-center" id="payStatus">Select Paystack or Flutterwave to complete secure payment.</p>
+  </div>
+</div>
 
-</script>
+<!-- ALTRAAI CHAT WIDGET -->
+<div id="altraBtn" onclick="toggleAltra()" title="Chat with AltraAI">
+  <img src="bot-icon.png" alt="AltraAI" onerror="this.parentElement.innerHTML='🤖'">
+</div>
+<div id="altraWin">
+  <div style="background:#00B894;color:#000;padding:12px 14px;font-weight:900;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <span>AltraAI • 24/7 Assistant</span>
+      <div style="font-size:10px;font-weight:600;opacity:.85">Online • Replies in any language • RC-9810296</div>
+    </div>
+    <span onclick="toggleAltra()" style="cursor:pointer;font-size:22px">×</span>
+  </div>
+  <div id="altraMsgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div>
+  <div style="display:flex;gap:6px;padding:8px;flex-wrap:wrap">
+    <button class="qchip" onclick="askAltra('What are your service prices?')">Prices</button>
+    <button class="qchip" onclick="askAltra('Tell me about Altra AI')">Altra AI</button>
+    <button class="qchip" onclick="askAltra('How do I register CAC in Nigeria?')">CAC</button>
+    <button class="qchip" onclick="askAltra('Tell me about Zenova Tech Hub')">Tech Hub</button>
+  </div>
+  <div style="display:flex;padding:8px;gap:6px">
+    <input id="altraInp" placeholder="Ask anything..." style="flex:1;padding:10px;border-radius:20px;font-size:13px">
+    <button onclick="sendAltra()" style="background:#00B894;border:none;padding:10px 14px;border-radius:20px;font-weight:900;color:#000;cursor:pointer;font-size:13px">Send</button>
+  </div>
+</div>
 
-
-<script>
-
-
-<!-- ===== FINAL VOICE AGENT - ALTRAAI CUSTOMER CARE - START ===== -->
-<style>
-#voiceAgentBtn{
-  position:fixed; bottom:22px; right:22px; width:68px; height:68px;
-  border-radius:50%; border:none; cursor:pointer; z-index:9999;
-  background:linear-gradient(135deg,#00d4a6,#0066ff);
-  font-size:30px; color:#fff;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
-  display:flex; align-items:center; justify-content:center;
-}
-#voiceAgentBtn.listening{ animation:vaPulse 1.2s infinite; background:#ff3b30; }
-@keyframes vaPulse{ 0%{transform:scale(1)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
-#voiceAgentBox{
-  display:none; position:fixed; bottom:105px; right:22px; width:320px; max-width:calc(100vw - 40px);
-  background:#ffffff; border-radius:18px; padding:16px; z-index:9999;
-  box-shadow:0 15px 40px rgba(0,0,0,.25); font-family:Arial, sans-serif; color:#111;
-}
-#voiceAgentBox h3{ margin:0 0 6px; font-size:16px; }
-#voiceAgentBox small{ color:#666; font-size:12px; }
-#voiceStatus{ font-size:13px; color:#555; min-height:20px; margin:10px 0 8px; }
-#voiceTranscript{ background:#f5f5f5; border-radius:10px; padding:10px; font-size:14px; line-height:1.5; max-height:180px; overflow-y:auto; }
-#voiceTranscript b{ color:#000; }
-#voiceEndBtn{ margin-top:12px; width:100%; padding:11px; border:none; border-radius:10px; background:#111; color:#fff; cursor:pointer; font-size:14px; }
-#voiceLangNote{ margin-top:8px; font-size:11px; color:#888; text-align:center; }
-</style>
-
-<button id="voiceAgentBtn" onclick="toggleVoiceAgent()" title="Talk to AltraAI Customer Care">🎙️</button>
-
+<!-- VOICE CUSTOMER CARE WIDGET -->
+<button id="voiceAgentBtn" onclick="toggleVoiceAgent()" title="Talk to AltraAI Voice Agent">🎙️</button>
 <div id="voiceAgentBox">
-  <h3>🎧 AltraAI Customer Care</h3>
-  <small>Krishnyansh Zenova Peaks Ltd • RC 9810296</small>
-  <div id="voiceStatus">Ready — Tap mic and speak</div>
-  <div id="voiceTranscript">AI will listen and reply in your language...</div>
-  <button id="voiceEndBtn" onclick="toggleVoiceAgent()">End Call ❌</button>
-  <div id="voiceLangNote">Speak in English • Hindi • Hinglish • Yoruba • Pidgin • French • Any Language</div>
+  <h3 class="font-bold teal text-sm">🎧 AltraAI Live Voice Care</h3>
+  <small class="text-gray-300 text-[11px]">Krishnyansh Zenova Peaks Ltd • RC 9810296</small>
+  <div id="voiceStatus" class="text-xs text-teal-200 my-2">Ready — Tap mic and speak</div>
+  <div id="voiceTranscript" class="bg-[#04222B] border border-teal-500/30 rounded-xl p-2.5 text-xs max-h-40 overflow-y-auto leading-relaxed">AI will listen and reply in your language...</div>
+  <button onclick="toggleVoiceAgent()" class="mt-3 w-full py-2 rounded-xl bg-red-600 text-white text-xs font-bold">End Voice Call ✕</button>
 </div>
 
 <script>
-/* ========== FINAL VOICE AGENT - REAL TIME + FLEXIBLE LANGUAGE ========== */
-let vaRec = null;
-let vaListening = false;
-let vaSpeaking = false;
-let currentLang = 'en-NG';
+const SERVICES = [
+  { key: "consultancy", name: "1. Business Consultancy", desc: "Global expert advisory to structure and scale your enterprise. Includes 30-min Audit Call.", price: "$32 / ₦49,000", usd: 32, ngn: 49000 },
+  { key: "altra-starter", name: "2. Altra AI Automation", desc: "Smart workflows & AI bots (Global). Starter $43 / ₦65K • Premium $80 / ₦120K • Pro $133 / ₦200K • Reseller On Request", price: "From $43 / ₦65K", altra: true },
+  { key: "gbp", name: "3. GBP & Map", desc: "Google Business Profile setup with map pin. 3 months free management, then $6 / ₦10K/mo.", price: "$36 / ₦55,000", usd: 36, ngn: 55000 },
+  { key: "google-ads-starter", name: "4. Google Ads Management", desc: "Starter $50 / ₦75K / mo • Growth $83 / ₦125K / mo • Pro $166 / ₦250K / mo", price: "From $50 / ₦75K", usd: 50, ngn: 75000 },
+  { key: "branding-essential", name: "5. Branding Pack", desc: "Essential $43 / ₦65K • Premium $83 / ₦125K • Complete $166 / ₦250K", price: "From $43 / ₦65K", usd: 43, ngn: 65000 },
+  { key: "website-landing", name: "6. Website Development", desc: "Landing $80 / ₦120K • Landing + Backend $166 / ₦250K • Full Stack + Admin $366 / ₦550K", price: "From $80 / ₦120K", usd: 80, ngn: 120000 },
+  { key: "ai-video-starter", name: "7. AI Video & Image Studio", desc: "Starter $33 / ₦50K / mo • Growth $50 / ₦75K / mo • Pro $80 / ₦120K / mo", price: "From $33 / ₦50K/mo", usd: 33, ngn: 50000 },
+  { key: "cac-bn", name: "8. CAC Registration — Nigeria Only", desc: "BN $40 / ₦60K • Limited (Ltd) $100 / ₦150K • NGO $146 / ₦220K", price: "From $40 / ₦60K", usd: 40, ngn: 60000 },
+  { key: "smedan", name: "9 & 10. Compliance Setup — Nigeria Only", desc: "SCUML / TIN $33 / ₦50K • SMEDAN $23 / ₦35K", price: "From $23 / ₦35K", usd: 23, ngn: 35000 }
+];
 
-function vaSetStatus(t){ const el = document.getElementById('voiceStatus'); if(el) el.innerText = t; }
-function vaAddToTranscript(who, text){
-  const el = document.getElementById('voiceTranscript');
-  if(el) { el.innerHTML += '<br><b>' + who + ':</b> ' + text; el.scrollTop = el.scrollHeight; }
+document.getElementById('serviceGrid').innerHTML = SERVICES.map(s => `
+  <div class="card p-6 rounded-2xl flex flex-col justify-between">
+    <div>
+      <h3 class="font-bold teal">${s.name}</h3>
+      <p class="text-xs text-gray-200 my-3">${s.desc}</p>
+    </div>
+    <div class="flex justify-between items-center border-t border-teal-500/30 pt-3 flex-wrap gap-2">
+      <span class="chip">${s.price}</span>
+      ${s.altra
+        ? `<a href="altraai.html" class="btn2 !py-2 !px-4">Explore AltraAI →</a>`
+        : `<button class="btn !py-2 !px-4" onclick="openPay('${s.key}','${s.name.replace(/'/g, "\\'")}',${s.usd},${s.ngn})">Pay →</button>`
+      }
+    </div>
+  </div>
+`).join('');
+
+let curPay = { key: '', service: '', usd: 0, ngn: 0, cur: 'NGN' };
+
+function openPay(key, service, usd, ngn) {
+  curPay = { key, service, usd, ngn, cur: 'NGN' };
+  document.getElementById('payTitle').textContent = 'Pay — ' + service;
+  document.getElementById('payStatus').textContent = 'Select Paystack or Flutterwave to complete secure payment.';
+  setPayCur('NGN');
+  document.getElementById('payModal').classList.add('open');
 }
 
-// Detect language from text for voice selection
-function detectLangFromText(text){
-  if (/[\u0900-\u097F]/.test(text)) return 'hi-IN'; // Hindi Devanagari
-  // Common Hindi/Hinglish roman words
-  if (/\b(kya|kaise|kitna|chahiye|batao|price kya|kab|kahan)\b/i.test(text)) return 'hi-IN';
-  // French
-  if (/\b(bonjour|merci|combien|prix|s'il vous)\b/i.test(text)) return 'fr-FR';
-  // Yoruba common words
-  if (/\b(bawo|e nle|elo|owo|jowo)\b/i.test(text)) return 'en-NG';
-  return 'en-NG';
+function closePay() {
+  document.getElementById('payModal').classList.remove('open');
 }
 
-function speakAI(text){
-  window.speechSynthesis.cancel();
-  const detected = detectLangFromText(text);
-  currentLang = detected;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = currentLang;
-  u.rate = 1;
-  u.pitch = 1;
+function setPayCur(c) {
+  curPay.cur = c;
+  const ngnBtn = document.getElementById('payNgn');
+  const usdBtn = document.getElementById('payUsd');
+  if (c === 'NGN') {
+    ngnBtn.className = 'text-xs bg-[#00B894] text-black px-4 py-2 rounded-full font-bold';
+    usdBtn.className = 'text-xs border border-teal-300 text-white px-4 py-2 rounded-full font-bold';
+    document.getElementById('payDesc').textContent = `Amount: ₦${curPay.ngn.toLocaleString()} (NGN)`;
+  } else {
+    usdBtn.className = 'text-xs bg-[#00B894] text-black px-4 py-2 rounded-full font-bold';
+    ngnBtn.className = 'text-xs border border-teal-300 text-white px-4 py-2 rounded-full font-bold';
+    document.getElementById('payDesc').textContent = `Amount: $${curPay.usd} (USD)`;
+  }
+}
 
-  const voices = window.speechSynthesis.getVoices();
-  if (voices.length){
-    const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(currentLang.split('-')[0].toLowerCase()));
-    if (match) u.voice = match;
+async function startCheckout(gateway) {
+  const name = document.getElementById('payName').value.trim();
+  const email = document.getElementById('payEmail').value.trim();
+  const phone = document.getElementById('payPhone').value.trim();
+  const statusEl = document.getElementById('payStatus');
+
+  if (!name || !email || !phone) {
+    statusEl.innerHTML = '<span class="text-amber-300">Please enter your Full Name, Email, and WhatsApp Phone first.</span>';
+    return;
   }
 
-  u.onstart = ()=>{
-    vaSpeaking = true;
-    vaSetStatus('🔊 AI Speaking...');
-  };
-  u.onend = ()=>{
-    vaSpeaking = false;
-    vaSetStatus('🎙️ Listening... Please speak');
-    if (vaListening && vaRec){
-      try{ vaRec.start(); }catch(e){}
+  statusEl.textContent = `Connecting to ${gateway === 'paystack' ? 'Paystack' : 'Flutterwave'}...`;
+  const endpoint = gateway === 'paystack' ? '/api/paystack/init' : '/api/pay';
+  const amount = curPay.cur === 'USD' ? curPay.usd : curPay.ngn;
+
+  try {
+    const r = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        plan: curPay.key,
+        service: curPay.service,
+        amount,
+        currency: curPay.cur,
+        name,
+        email,
+        phone,
+        redirectPage: 'altraai.html'
+      })
+    });
+    const d = await r.json();
+    if (d.success && d.link) {
+      window.location.href = d.link;
+    } else {
+      statusEl.innerHTML = `<span class="text-red-300">${d.error || 'Gateway error. Try the other gateway or WhatsApp +2349067862223.'}</span>`;
     }
+  } catch (e) {
+    statusEl.innerHTML = '<span class="text-red-300">Network error. Please retry or WhatsApp +2349067862223.</span>';
+  }
+}
+
+async function submitRegistration(e) {
+  e.preventDefault();
+  const name = document.getElementById('custName').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const phone = document.getElementById('countryCode').value + document.getElementById('custPhone').value.trim();
+  const service = document.getElementById('custService').value;
+  try {
+    await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, plan: service, service })
+    });
+  } catch (err) {}
+  document.getElementById('regForm').reset();
+  document.getElementById('successMsg').classList.remove('hidden');
+}
+
+async function submitCareer(e) {
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('cName').value,
+    phone: document.getElementById('cPhone').value,
+    email: document.getElementById('cEmail').value,
+    role: document.getElementById('cRole').value,
+    experience: document.getElementById('cExp').value,
+    portfolio: document.getElementById('cLink').value,
+    message: document.getElementById('cMsg').value
   };
-  u.onerror = ()=>{
+  try {
+    await fetch('/api/career', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+  } catch (err) {}
+  document.getElementById('careerOk').classList.remove('hidden');
+  document.getElementById('careerForm').reset();
+}
+
+const pops = ['Zenova Peak', 'Divine Stores', 'Royal Nest', 'Bright Path'];
+document.getElementById('popNames').innerHTML = pops.map(p => `<button class="qchip" onclick="document.getElementById('checkInput').value='${p}';checkName()">${p}</button>`).join('');
+
+function checkName() {
+  const raw = document.getElementById('checkInput').value.trim();
+  const type = document.getElementById('checkType').value;
+  const el = document.getElementById('checkResult');
+  if (raw.length < 3) {
+    el.innerHTML = '<p class="text-amber-300">Please type at least 3 characters.</p>';
+    return;
+  }
+  const low = raw.toLowerCase();
+  const banned = ['federal', 'national', 'government', 'bank', 'university', 'police', 'army'];
+  const hasBanned = banned.find(w => low.includes(w));
+  const words = raw.split(/\s+/).length;
+  const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, '').replace(/(bn|ltd|limited|ngo)$/, '');
+  let status, cls, msg;
+  if (hasBanned) {
+    status = 'Needs a Change — Restricted Word';
+    cls = 'text-amber-300';
+    msg = `Contains restricted word "${hasBanned}". CAC usually rejects this.`;
+  } else if (words < 2) {
+    status = 'Needs a Change — Too Generic';
+    cls = 'text-amber-300';
+    msg = `Single-word names are difficult to approve. Try "${raw} Global" or "${raw} Concepts".`;
+  } else {
+    status = 'Strong Candidate — Good to Register';
+    cls = 'text-green-300';
+    msg = 'Distinctive and clean format. Final approval is subject to CAC Nigeria search.';
+  }
+  el.innerHTML = `
+    <p class="${cls} font-bold">${status}</p>
+    <p class="text-xs text-gray-200 mt-1">${msg}</p>
+    <ul class="text-xs mt-2 space-y-1">
+      <li>✓ Words: ${words} • Entity Type: ${type}</li>
+      <li>✓ Domain style: ${slug}.com / ${slug}.ng</li>
+      <li>✓ Social handle: @${slug}</li>
+    </ul>
+    <div class="flex gap-2 flex-wrap mt-3">
+      <button class="btn !py-2" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Register With CAC →</button>
+      <a href="https://pre.cac.gov.ng" target="_blank" class="btn3 !py-2">CAC Portal →</a>
+    </div>`;
+}
+
+// ===== ALTRAAI CHAT =====
+function toggleAltra() {
+  const w = document.getElementById('altraWin');
+  const open = w.style.display === 'flex';
+  w.style.display = open ? 'none' : 'flex';
+  if (!open && !document.getElementById('altraMsgs').children.length) {
+    altraAdd('Good day! I am <b>AltraAI</b> — Krishnyansh Zenova Peaks Ltd (RC-9810296).<br><br>I assist with CAC, Branding, Website, and 24/7 AI Automation in any language.<br><br>What is your name and business name?', 'bot');
+  }
+}
+function altraAdd(txt, who) {
+  const m = document.getElementById('altraMsgs');
+  const d = document.createElement('div');
+  d.className = 'msg ' + (who === 'user' ? 'u' : 'b');
+  d.innerHTML = txt;
+  m.appendChild(d);
+  m.scrollTop = m.scrollHeight;
+}
+function askAltra(q) {
+  if (document.getElementById('altraWin').style.display !== 'flex') toggleAltra();
+  handleAltra(q);
+}
+function sendAltra() {
+  const i = document.getElementById('altraInp');
+  if (i.value.trim()) {
+    handleAltra(i.value.trim());
+    i.value = '';
+  }
+}
+document.getElementById('altraInp').addEventListener('keypress', e => { if (e.key === 'Enter') sendAltra(); });
+
+function handleAltra(t) {
+  altraAdd(t, 'user');
+  altraAdd('AltraAI is thinking...', 'bot');
+  fetch('/api/altra-ai-chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: t })
+  })
+    .then(r => r.json())
+    .then(d => {
+      const msgs = document.getElementById('altraMsgs');
+      msgs.lastChild.remove();
+      const reply = d.reply || 'Please share your business name and WhatsApp number so we can assist you.';
+      altraAdd(`${reply}<br><br><a href="https://wa.me/2349067862223" target="_blank" style="display:inline-block;background:#25D366;color:#000;padding:6px 12px;border-radius:20px;text-decoration:none;font-weight:800;font-size:11px">Chat on WhatsApp</a>`, 'bot');
+    })
+    .catch(() => {
+      const msgs = document.getElementById('altraMsgs');
+      msgs.lastChild.remove();
+      altraAdd('Connection issue. WhatsApp us directly: +2349067862223', 'bot');
+    });
+
+  fetch('/api/zenova-lead', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ service: 'AltraAI Website Chat', raw: t })
+  }).catch(() => {});
+}
+
+// ===== LIVE VOICE CARE =====
+let vaRec = null, vaListening = false, vaSpeaking = false;
+function vaSetStatus(t) { const el = document.getElementById('voiceStatus'); if (el) el.innerText = t; }
+function vaAddToTranscript(who, text) {
+  const el = document.getElementById('voiceTranscript');
+  if (el) { el.innerHTML += `<br><b>${who}:</b> ${text}`; el.scrollTop = el.scrollHeight; }
+}
+function speakAI(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = /[\u0900-\u097F]|\b(kya|kaise|kitna|chahiye)\b/i.test(text) ? 'hi-IN' : 'en-NG';
+  u.onstart = () => { vaSpeaking = true; vaSetStatus('🔊 AI Speaking...'); };
+  u.onend = () => {
     vaSpeaking = false;
-    if (vaListening && vaRec){ try{ vaRec.start(); }catch(e){} }
+    vaSetStatus('🎙️ Listening... Speak now');
+    if (vaListening && vaRec) { try { vaRec.start(); } catch (e) {} }
   };
   window.speechSynthesis.speak(u);
 }
-
-async function askAltraAIReal(text){
-  vaSetStatus('🤔 AI Thinking...');
-  vaAddToTranscript('You', text);
-  try{
-    const res = await fetch('/api/altra-ai-chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: text,
-        lang: 'auto',
-        instruction: 'You are AltraAI Customer Care for Krishnyansh Zenova Peaks Ltd. Detect the language the customer is speaking in. Reply in the EXACT same language. If customer speaks English, reply in English. If Hindi, reply in Hindi. If Hinglish, reply in Hinglish. If Yoruba, Pidgin, French, Igbo, Hausa, reply in same language. Be polite, short, helpful like a real customer care agent. Services: CAC Business Name, Ltd Registration, NGO, Branding, Website, AltraAI. If you do not know price, say you will connect to Ruby Garg on WhatsApp +2349067862223.'
-      })
-    });
-    const data = await res.json();
-    const reply = data.reply || data.response || data.answer || "Sorry, please say again.";
-    vaAddToTranscript('AI', reply);
-    return reply;
-  }catch(e){
-    const fallback = "Sorry, network problem. Please speak again.";
-    vaAddToTranscript('AI', fallback);
-    return fallback;
-  }
-}
-
-function toggleVoiceAgent(){
+function toggleVoiceAgent() {
   const box = document.getElementById('voiceAgentBox');
   const btn = document.getElementById('voiceAgentBtn');
-  if (vaListening){
-    stopVoiceAgent();
-    if(box) box.style.display = 'none';
-    if(btn){ btn.classList.remove('listening'); btn.innerText = '🎙️'; }
+  if (vaListening) {
+    vaListening = false;
+    vaSpeaking = false;
+    if (vaRec) { try { vaRec.stop(); } catch (e) {} }
+    window.speechSynthesis?.cancel();
+    box.style.display = 'none';
+    btn.classList.remove('listening');
+    btn.innerText = '🎙️';
     return;
   }
-  if(box) box.style.display = 'block';
-  startVoiceAgent();
-}
-
-function startVoiceAgent(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR){ alert('Please use Google Chrome for Voice Agent'); return; }
-
+  if (!SR) { alert('Please use Google Chrome or Safari for Voice Care.'); return; }
+  box.style.display = 'block';
   vaRec = new SR();
-  vaRec.lang = ''; // Auto-detect any language
   vaRec.continuous = false;
   vaRec.interimResults = false;
-  vaRec.maxAlternatives = 1;
-
-  vaRec.onstart = ()=>{
+  vaRec.onstart = () => {
     vaListening = true;
-    const btn = document.getElementById('voiceAgentBtn');
-    if(btn){ btn.classList.add('listening'); btn.innerText = '🔴'; }
-    vaSetStatus('🎙️ Listening... Please speak');
+    btn.classList.add('listening');
+    btn.innerText = '🔴';
+    vaSetStatus('🎙️ Listening... Speak now');
   };
-
-  vaRec.onresult = async (event)=>{
+  vaRec.onresult = async event => {
     const text = event.results[0][0].transcript;
-    try{ vaRec.stop(); }catch(err){}
-    const reply = await askAltraAIReal(text);
-    speakAI(reply);
-  };
-
-  vaRec.onerror = (event)=>{
-    if (event.error === 'not-allowed' || event.error === 'service-not-allowed'){
-      alert('Mic is Blocked! Click Lock icon in address bar > Microphone > Allow, then Refresh page and try again.');
-      stopVoiceAgent();
-      const box = document.getElementById('voiceAgentBox'); if(box) box.style.display='none';
-      const btn = document.getElementById('voiceAgentBtn'); if(btn){ btn.classList.remove('listening'); btn.innerText='🎙️'; }
+    try { vaRec.stop(); } catch (e) {}
+    vaSetStatus('🤔 Thinking...');
+    vaAddToTranscript('You', text);
+    try {
+      const res = await fetch('/api/altra-ai-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      const reply = data.reply || 'How can we help your business today?';
+      vaAddToTranscript('AltraAI', reply);
+      speakAI(reply);
+    } catch (e) {
+      speakAI('Sorry, please repeat that.');
     }
   };
-
-  vaRec.onend = ()=>{
-    // Auto restart listening if call is still on and AI is not speaking
-    if (vaListening && !vaSpeaking){
-      setTimeout(()=>{ try{ vaRec.start(); }catch(e){} }, 300);
-    }
+  vaRec.onend = () => {
+    if (vaListening && !vaSpeaking) setTimeout(() => { try { vaRec.start(); } catch (e) {} }, 300);
   };
-
-  try{ vaRec.start(); }catch(e){}
-  // First greeting in English, then AI will follow customer's language
-  setTimeout(()=>{
-    speakAI('Hello, welcome to Krishnyansh Zenova Peaks Customer Care. I am AltraAI. How can I help you? Aap Hindi, English, Yoruba, Pidgin kisi bhi bhasha me baat kar sakte hain.');
-  }, 600);
+  try { vaRec.start(); } catch (e) {}
+  setTimeout(() => speakAI('Welcome to Krishnyansh Zenova Peaks Customer Care. I am AltraAI. How may I assist you?'), 400);
 }
-
-function stopVoiceAgent(){
-  vaListening = false;
-  vaSpeaking = false;
-  if (vaRec) try{ vaRec.stop(); }catch(e){}
-  window.speechSynthesis.cancel();
-  vaSetStatus('Call Ended. Tap mic to start again.');
-}
-
-// Load voices for better language support
-if ('speechSynthesis' in window){
-  window.speechSynthesis.onvoiceschanged = ()=>{ window.speechSynthesis.getVoices(); };
-}
- </script> 
- <script>
-// ===== HEXA - PAY BUTTON WIRED TO BACKEND =====
-let selectedService = { name: 'Google Ads Management - Starter', ngn: 75000, usd: 50 };
-
-function openPay(serviceName, amountNGN, amountUSD) {
-  selectedService = { name: serviceName, ngn: amountNGN, usd: amountUSD };
-  document.getElementById('payModal').style.display = 'block';
-}
-
-async function zenovaPay() {
-  const btn = document.getElementById('payBtn');
-  if(btn) btn.innerText = 'Creating Secure Link...';
-  
-  // Get name / email / phone from your form - if empty, use default
-  const name = document.querySelector('input[name="name"]')?.value || document.getElementById('custName')?.value || 'Zenova Customer';
-  const email = document.querySelector('input[name="email"]')?.value || document.getElementById('custEmail')?.value || 'Krishnyanshzenovapeaksltd@gmail.com';
-  const phone = document.querySelector('input[name="phone"]')?.value || document.getElementById('custPhone')?.value || '2349067862223';
-  const isUSD = document.querySelector('#currencyToggle')?.checked || false;
-
-  try {
-    const res = await fetch('/api/pay', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name, email, phone,
-        service: selectedService.name,
-        amount: isUSD ? selectedService.usd : selectedService.ngn,
-        currency: isUSD ? 'USD' : 'NGN',
-        site: 'site1'
-      })
-    });
-    const data = await res.json();
-    console.log('PAY RESPONSE:', data);
-    if (data.success && data.link) {
-      window.location.href = data.link;
-    } else {
-      document.getElementById('payStatus').innerText = 'Link issue: ' + (data.error || 'Try again') + ' | WhatsApp +2349067862223';
-      if(btn) btn.innerText = 'Pay Securely';
-    }
-  } catch(e) {
-    document.getElementById('payStatus').innerText = 'Network issue, please try again. WhatsApp +2349067862223';
-    if(btn) btn.innerText = 'Pay Securely';
-  }
-}
-</script> 
 </script>
 </body>
 </html>
