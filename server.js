@@ -8,22 +8,22 @@ require('dotenv').config();
 
 // ===== ENVIRONMENT NORMALIZATION =====
 const ENV = process.env;
-ENV.META_API_KEY = ENV.META_API_KEY || ENV.MODEL_API_KEY || '';
-ENV.MODEL_API_KEY = ENV.MODEL_API_KEY || ENV.META_API_KEY || '';
-ENV.GEMINI_API_KEY = ENV.GEMINI_API_KEY || ENV.GEMINI_KEY || '';
-ENV.SUPABASE_URL = ENV.SUPABASE_URL || ENV.SUPA_BASE_URL || '';
-ENV.SUPABASE_KEY = ENV.SUPABASE_KEY || ENV.SUPA_BASE_KEY || ENV.SUPABASE_ANON_KEY || '';
-ENV.SITE_URL = ENV.SITE_URL || 'https://www.krishnyanshzenovapeaks.com';
-ENV.FLUTTERWAVE_SECRET_KEY = ENV.FLUTTERWAVE_SECRET_KEY || ENV.FLW_SECRET || '';
-ENV.FLUTTERWAVE_PUBLIC_KEY = ENV.FLUTTERWAVE_PUBLIC_KEY || ENV.FLW_PUBLIC_KEY || '';
-ENV.PAYSTACK_SECRET_KEY = ENV.PAYSTACK_SECRET_KEY || ENV.PAYSTACK_SECRET || '';
-ENV.PAYSTACK_PUBLIC_KEY = ENV.PAYSTACK_PUBLIC_KEY || ENV.PAYSTACK_PUBLIC || '';
-ENV.ADMIN_PASSWORD = ENV.ADMIN_PASS || ENV.ADMIN_PASSWORD || '';
+ENV.META_API_KEY = (ENV.META_API_KEY || ENV.MODEL_API_KEY || '').trim();
+ENV.MODEL_API_KEY = (ENV.MODEL_API_KEY || ENV.META_API_KEY || '').trim();
+ENV.GEMINI_API_KEY = (ENV.GEMINI_API_KEY || ENV.GEMINI_KEY || '').trim();
+ENV.SUPABASE_URL = (ENV.SUPABASE_URL || ENV.SUPA_BASE_URL || '').trim();
+ENV.SUPABASE_KEY = (ENV.SUPABASE_KEY || ENV.SUPA_BASE_KEY || ENV.SUPABASE_ANON_KEY || '').trim();
+ENV.SITE_URL = (ENV.SITE_URL || 'https://www.krishnyanshzenovapeaks.com').trim();
+ENV.FLUTTERWAVE_SECRET_KEY = (ENV.FLUTTERWAVE_SECRET_KEY || ENV.FLW_SECRET || '').trim();
+ENV.FLUTTERWAVE_PUBLIC_KEY = (ENV.FLUTTERWAVE_PUBLIC_KEY || ENV.FLW_PUBLIC_KEY || '').trim();
+ENV.PAYSTACK_SECRET_KEY = (ENV.PAYSTACK_SECRET_KEY || ENV.PAYSTACK_SECRET || '').trim();
+ENV.PAYSTACK_PUBLIC_KEY = (ENV.PAYSTACK_PUBLIC_KEY || ENV.PAYSTACK_PUBLIC || '').trim();
+ENV.ADMIN_PASSWORD = (ENV.ADMIN_PASS || ENV.ADMIN_PASSWORD || '').trim();
 
 // Optional Telephony (Twilio / SIP Voice) for Outbound & Inbound Phone Calls
-ENV.TWILIO_ACCOUNT_SID = ENV.TWILIO_ACCOUNT_SID || '';
-ENV.TWILIO_AUTH_TOKEN = ENV.TWILIO_AUTH_TOKEN || '';
-ENV.TWILIO_PHONE_NUMBER = ENV.TWILIO_PHONE_NUMBER || '';
+ENV.TWILIO_ACCOUNT_SID = (ENV.TWILIO_ACCOUNT_SID || '').trim();
+ENV.TWILIO_AUTH_TOKEN = (ENV.TWILIO_AUTH_TOKEN || '').trim();
+ENV.TWILIO_PHONE_NUMBER = (ENV.TWILIO_PHONE_NUMBER || '').trim();
 
 try {
   const WebSocket = require('ws');
@@ -111,7 +111,7 @@ Rules:
 
 // ===== SHARED GEMINI AI GENERATOR =====
 async function generateAIReply({ message, brand = 'zenova_peaks', customInstruction = '', maxTokens = 650 }) {
-  const apiKey = ENV.GEMINI_API_KEY.trim();
+  const apiKey = ENV.GEMINI_API_KEY;
   if (!apiKey) {
     return {
       reply: 'AI Customer Care is online, but GEMINI_API_KEY is not configured yet. Please contact +2349067862223.',
@@ -253,7 +253,7 @@ if (frontendPath) app.use(express.static(frontendPath));
 app.use(express.static(__dirname));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ===== SUPABASE CONNECTION =====
+// ===== SUPABASE CONNECTION & SAFE QUERY HELPER =====
 let sb = null;
 if (ENV.SUPABASE_URL && ENV.SUPABASE_KEY) {
   try {
@@ -272,19 +272,33 @@ if (ENV.SUPABASE_URL && ENV.SUPABASE_KEY) {
   }
 }
 
-const ADMIN_WA = ENV.ADMIN_WHATSAPP || '2349067862223';
-const WA_TOKEN = ENV.WHATSAPP_TOKEN || '';
-const WA_PHONE_ID = ENV.WHATSAPP_PHONE_ID || '';
-const FB_PAGE_TOKEN = ENV.FB_PAGE_TOKEN || '';
-const IG_USER_ID = ENV.IG_USER_ID || '';
-const VERIFY_TOKEN = ENV.VERIFY_TOKEN || 'ZENOVA_VERIFY_2026';
+async function safeDb(queryBuilder) {
+  if (!sb || !queryBuilder) return null;
+  try {
+    const res = await queryBuilder;
+    if (res && res.error) {
+      console.error('Supabase query warning:', res.error.message);
+    }
+    return res;
+  } catch (e) {
+    console.error('Supabase exception:', e.message);
+    return null;
+  }
+}
+
+const ADMIN_WA = (ENV.ADMIN_WHATSAPP || '2349067862223').trim();
+const WA_TOKEN = (ENV.WHATSAPP_TOKEN || '').trim();
+const WA_PHONE_ID = (ENV.WHATSAPP_PHONE_ID || '').trim();
+const FB_PAGE_TOKEN = (ENV.FB_PAGE_TOKEN || '').trim();
+const IG_USER_ID = (ENV.IG_USER_ID || '').trim();
+const VERIFY_TOKEN = (ENV.VERIFY_TOKEN || 'ZENOVA_VERIFY_2026').trim();
 const SITE_URL = ENV.SITE_URL;
 
 // ===== AUTOMATION HELPER (GOOGLE SHEETS + WHATSAPP) =====
 async function triggerAutomation({ type, name, email, phone, service, amount, currency = 'NGN', txRef }) {
   try {
     if (ENV.GOOGLE_SHEET_URL) {
-      fetchFn(ENV.GOOGLE_SHEET_URL, {
+      fetchFn(ENV.GOOGLE_SHEET_URL.trim(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -335,13 +349,7 @@ async function markTransactionPaid(txRef, gateway, paidAmount, currency, custome
   const o = MEMORY_ORDERS.find(x => x.txRef === txRef);
   if (o) o.status = 'paid';
 
-  if (sb) {
-    try {
-      await sb.from('orders').update({ status: 'paid' }).eq('tx_ref', txRef);
-    } catch (e) {
-      console.error('Supabase order update error:', e.message);
-    }
-  }
+  await safeDb(sb?.from('orders').update({ status: 'paid' }).eq('tx_ref', txRef));
 
   if (!PROCESSED_WEBHOOK_REFS.has(txRef)) {
     PROCESSED_WEBHOOK_REFS.add(txRef);
@@ -368,7 +376,9 @@ app.get('/api/health', (_req, res) => {
     gemini_configured: !!ENV.GEMINI_API_KEY,
     supabase_configured: !!sb,
     flutterwave_configured: !!ENV.FLUTTERWAVE_SECRET_KEY,
+    flutterwave_live: ENV.FLUTTERWAVE_PUBLIC_KEY.includes('LIVE'),
     paystack_configured: !!ENV.PAYSTACK_SECRET_KEY,
+    paystack_live: ENV.PAYSTACK_PUBLIC_KEY.startsWith('pk_live_'),
     whatsapp_configured: !!WA_TOKEN,
     voice_calling_configured: !!(ENV.TWILIO_ACCOUNT_SID && ENV.TWILIO_AUTH_TOKEN && ENV.TWILIO_PHONE_NUMBER),
     timestamp: new Date().toISOString()
@@ -399,7 +409,7 @@ app.get('/api/config', (_req, res) => {
   });
 });
 
-// ===== MULTI-BRAND AI CUSTOMER CARE CHAT (ZENOVA PEAKS, ZENOVA FRESH, CLICKPEQR, ALTRAAI) =====
+// ===== MULTI-BRAND AI CUSTOMER CARE CHAT =====
 app.post('/api/altra-ai-chat', async (req, res) => {
   const userMessage = (req.body.message || '').toString().trim().slice(0, 3000);
   const brand = (req.body.brand || 'zenova_peaks').toString().trim();
@@ -434,7 +444,6 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
-// Trigger an Outbound AI Customer Care Call (Zenova Fresh, ClickPeQR, Zenova Peaks, AltraAI)
 app.post('/api/outbound-call', async (req, res) => {
   try {
     const { to, customerName, brand = 'zenova_fresh', purpose = 'customer care follow-up' } = req.body || {};
@@ -491,7 +500,6 @@ app.post('/api/outbound-call', async (req, res) => {
   }
 });
 
-// TwiML Greeting & Speech Listener (Works for both Inbound & Outbound Calls)
 app.all('/api/voice-twiml', (req, res) => {
   const brand = (req.query.brand || req.body?.brand || 'zenova_peaks').toString();
   const name = (req.query.name || 'there').toString();
@@ -520,7 +528,6 @@ app.all('/api/voice-twiml', (req, res) => {
   res.type('text/xml').send(twiml);
 });
 
-// Multi-Turn AI Speech Response Handler
 app.post('/api/voice-gather', async (req, res) => {
   const brand = (req.query.brand || 'zenova_peaks').toString();
   const speechResult = (req.body?.SpeechResult || '').toString().trim();
@@ -540,7 +547,6 @@ app.post('/api/voice-gather', async (req, res) => {
     maxTokens: 160
   });
 
-  // Log call interaction to Leads
   MEMORY_LEADS.unshift({
     id: 'VOX-' + Date.now(),
     name: callerPhone || 'Phone Caller',
@@ -586,16 +592,14 @@ app.post('/api/zenova-lead', async (req, res) => {
     };
     MEMORY_LEADS.unshift(lead);
 
-    if (sb) {
-      await sb.from('contacts').insert([{
-        name: leadName,
-        email: email || `${leadName.toLowerCase().replace(/\s+/g, '')}@lead.zenova`,
-        phone: phone || '',
-        message: `${lead.service} | ${leadMsg}`,
-        service: lead.service,
-        created_at: new Date().toISOString()
-      }]).catch(() => {});
-    }
+    await safeDb(sb?.from('contacts').insert([{
+      name: leadName,
+      email: email || `${leadName.toLowerCase().replace(/\s+/g, '')}@lead.zenova`,
+      phone: phone || '',
+      message: `${lead.service} | ${leadMsg}`,
+      service: lead.service,
+      created_at: new Date().toISOString()
+    }]));
 
     await triggerAutomation({
       type: 'NEW-LEAD',
@@ -629,16 +633,14 @@ app.post('/api/career', async (req, res) => {
     };
     MEMORY_LEADS.unshift(lead);
 
-    if (sb) {
-      await sb.from('contacts').insert([{
-        name: lead.name,
-        email: lead.email,
-        phone: lead.phone,
-        message: lead.message,
-        service: lead.service,
-        created_at: new Date().toISOString()
-      }]).catch(() => {});
-    }
+    await safeDb(sb?.from('contacts').insert([{
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      message: lead.message,
+      service: lead.service,
+      created_at: new Date().toISOString()
+    }]));
 
     await triggerAutomation({
       type: 'CAREER-APPLICATION',
@@ -695,29 +697,27 @@ app.post('/api/register', async (req, res) => {
     };
     MEMORY_CLIENTS.unshift(client);
 
-    if (sb) {
-      await sb.from('orders').insert([{
-        name: clientName,
-        business: bizName,
-        email: clientEmail,
-        phone: clientPhone,
-        service: planInfo.name,
-        amountNGN: planInfo.ngn,
-        amountUSD: planInfo.usd,
-        tx_ref: txRef,
-        status: 'pending',
-        created_at: new Date().toISOString()
-      }]).catch(() => {});
+    await safeDb(sb?.from('orders').insert([{
+      name: clientName,
+      business: bizName,
+      email: clientEmail,
+      phone: clientPhone,
+      service: planInfo.name,
+      amountNGN: planInfo.ngn,
+      amountUSD: planInfo.usd,
+      tx_ref: txRef,
+      status: 'pending',
+      created_at: new Date().toISOString()
+    }]));
 
-      await sb.from('contacts').insert([{
-        name: clientName,
-        email: clientEmail,
-        phone: clientPhone,
-        message: 'Service Registration: ' + planInfo.name,
-        service: planInfo.name,
-        created_at: new Date().toISOString()
-      }]).catch(() => {});
-    }
+    await safeDb(sb?.from('contacts').insert([{
+      name: clientName,
+      email: clientEmail,
+      phone: clientPhone,
+      message: 'Service Registration: ' + planInfo.name,
+      service: planInfo.name,
+      created_at: new Date().toISOString()
+    }]));
 
     await triggerAutomation({
       type: 'NEW-REGISTRATION',
@@ -791,19 +791,17 @@ app.post('/api/paystack/init', async (req, res) => {
         created_at: new Date().toISOString()
       });
 
-      if (sb) {
-        await sb.from('orders').insert([{
-          name: name || 'Zenova Client',
-          email: email || '',
-          phone: phone || '',
-          service: planInfo.name,
-          amountNGN: cur === 'NGN' ? chosenAmount : planInfo.ngn,
-          amountUSD: cur === 'USD' ? chosenAmount : planInfo.usd,
-          tx_ref: txRef,
-          status: 'pending',
-          created_at: new Date().toISOString()
-        }]).catch(() => {});
-      }
+      await safeDb(sb?.from('orders').insert([{
+        name: name || 'Zenova Client',
+        email: email || '',
+        phone: phone || '',
+        service: planInfo.name,
+        amountNGN: cur === 'NGN' ? chosenAmount : planInfo.ngn,
+        amountUSD: cur === 'USD' ? chosenAmount : planInfo.usd,
+        tx_ref: txRef,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      }]));
 
       return res.json({
         success: true,
@@ -928,19 +926,17 @@ app.post('/api/pay', async (req, res) => {
         created_at: new Date().toISOString()
       });
 
-      if (sb) {
-        await sb.from('orders').insert([{
-          name: name || 'Zenova Customer',
-          email: email || '',
-          phone: phone || '',
-          service: planInfo.name,
-          amountNGN: cur === 'NGN' ? finalAmount : planInfo.ngn,
-          amountUSD: cur === 'USD' ? finalAmount : planInfo.usd,
-          tx_ref: finalTxRef,
-          status: 'pending',
-          created_at: new Date().toISOString()
-        }]).catch(() => {});
-      }
+      await safeDb(sb?.from('orders').insert([{
+        name: name || 'Zenova Customer',
+        email: email || '',
+        phone: phone || '',
+        service: planInfo.name,
+        amountNGN: cur === 'NGN' ? finalAmount : planInfo.ngn,
+        amountUSD: cur === 'USD' ? finalAmount : planInfo.usd,
+        tx_ref: finalTxRef,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      }]));
 
       return res.json({ success: true, gateway: 'flutterwave', link: data.data.link, txRef: finalTxRef });
     }
@@ -1028,39 +1024,38 @@ app.post('/api/admin/login', (req, res) => {
 
 app.get('/api/admin/clients', checkAdmin, async (_req, res) => {
   try {
-    if (sb) {
-      const { data } = await sb.from('orders').select('*').order('created_at', { ascending: false }).limit(150);
-      if (data && data.length) {
-        const mapped = data.map((o, i) => {
-          const pkgName = o.service || o.package || o.plan || 'Altra AI Starter';
-          const pInfo = findPlan(pkgName, pkgName, 0);
-          const isPaid = String(o.status).toLowerCase() === 'paid';
-          return {
-            id: o.tx_ref || 'CLI-' + (i + 1),
-            name: o.name || 'Client',
-            biz: o.business || o.biz || o.name || 'Business',
-            email: o.email || '',
-            mobile: o.phone || o.mobile || '',
-            pkg: pkgName,
-            field: o.field || 'Other',
-            paymentStatus: isPaid ? 'Paid' : 'Pending',
-            lastPayment: (o.created_at && o.created_at.slice(0, 10)) || '-',
-            amountNGN: o.amountNGN || o.amount || pInfo.ngn,
-            amountUSD: o.amountUSD || pInfo.usd,
-            nextDue: '-',
-            txRef: o.tx_ref || '',
-            status: isPaid,
-            channels: {
-              website: { on: isPaid, type: 'one-time', priceNGN: 120000, priceUSD: 80, status: isPaid ? 'active' : 'paused' },
-              whatsapp: { on: isPaid, type: 'monthly', priceNGN: pInfo.ngn, priceUSD: pInfo.usd, status: isPaid ? 'active' : 'paused' },
-              gbp: { on: false, type: 'one-time', priceNGN: 55000, priceUSD: 36, status: 'paused' },
-              googleAds: { on: false, type: 'monthly', priceNGN: 75000, priceUSD: 50, status: 'paused' },
-              aiVideo: { on: false, type: 'monthly', priceNGN: 50000, priceUSD: 33, status: 'paused' }
-            }
-          };
-        });
-        return res.json({ success: true, clients: mapped });
-      }
+    const dbRes = await safeDb(sb?.from('orders').select('*').order('created_at', { ascending: false }).limit(150));
+    const data = dbRes && dbRes.data;
+    if (data && data.length) {
+      const mapped = data.map((o, i) => {
+        const pkgName = o.service || o.package || o.plan || 'Altra AI Starter';
+        const pInfo = findPlan(pkgName, pkgName, 0);
+        const isPaid = String(o.status).toLowerCase() === 'paid';
+        return {
+          id: o.tx_ref || 'CLI-' + (i + 1),
+          name: o.name || 'Client',
+          biz: o.business || o.biz || o.name || 'Business',
+          email: o.email || '',
+          mobile: o.phone || o.mobile || '',
+          pkg: pkgName,
+          field: o.field || 'Other',
+          paymentStatus: isPaid ? 'Paid' : 'Pending',
+          lastPayment: (o.created_at && o.created_at.slice(0, 10)) || '-',
+          amountNGN: o.amountNGN || o.amount || pInfo.ngn,
+          amountUSD: o.amountUSD || pInfo.usd,
+          nextDue: '-',
+          txRef: o.tx_ref || '',
+          status: isPaid,
+          channels: {
+            website: { on: isPaid, type: 'one-time', priceNGN: 120000, priceUSD: 80, status: isPaid ? 'active' : 'paused' },
+            whatsapp: { on: isPaid, type: 'monthly', priceNGN: pInfo.ngn, priceUSD: pInfo.usd, status: isPaid ? 'active' : 'paused' },
+            gbp: { on: false, type: 'one-time', priceNGN: 55000, priceUSD: 36, status: 'paused' },
+            googleAds: { on: false, type: 'monthly', priceNGN: 75000, priceUSD: 50, status: 'paused' },
+            aiVideo: { on: false, type: 'monthly', priceNGN: 50000, priceUSD: 33, status: 'paused' }
+          }
+        };
+      });
+      return res.json({ success: true, clients: mapped });
     }
     return res.json({ success: true, clients: MEMORY_CLIENTS });
   } catch (e) {
@@ -1070,22 +1065,21 @@ app.get('/api/admin/clients', checkAdmin, async (_req, res) => {
 
 app.get('/api/admin/leads', checkAdmin, async (_req, res) => {
   try {
-    if (sb) {
-      const { data } = await sb.from('contacts').select('*').order('created_at', { ascending: false }).limit(150);
-      if (data && data.length) {
-        const mapped = data.map((c, i) => ({
-          id: c.id || 'LEAD-' + i,
-          name: c.name || 'Lead',
-          phone: c.phone || '',
-          email: c.email || '',
-          service: c.service || 'General',
-          message: c.message || '',
-          source: 'Website / Bot / Call',
-          date: (c.created_at && c.created_at.slice(0, 10)) || '-',
-          status: 'New'
-        }));
-        return res.json({ success: true, leads: mapped });
-      }
+    const dbRes = await safeDb(sb?.from('contacts').select('*').order('created_at', { ascending: false }).limit(150));
+    const data = dbRes && dbRes.data;
+    if (data && data.length) {
+      const mapped = data.map((c, i) => ({
+        id: c.id || 'LEAD-' + i,
+        name: c.name || 'Lead',
+        phone: c.phone || '',
+        email: c.email || '',
+        service: c.service || 'General',
+        message: c.message || '',
+        source: 'Website / Bot / Call',
+        date: (c.created_at && c.created_at.slice(0, 10)) || '-',
+        status: 'New'
+      }));
+      return res.json({ success: true, leads: mapped });
     }
     return res.json({ success: true, leads: MEMORY_LEADS });
   } catch (e) {
@@ -1101,20 +1095,19 @@ app.post('/api/admin/add-client', checkAdmin, async (req, res) => {
     const client = { ...c, id, txRef };
     MEMORY_CLIENTS.unshift(client);
 
-    if (sb) {
-      await sb.from('orders').insert([{
-        name: c.name,
-        business: c.biz,
-        email: c.email,
-        phone: c.mobile,
-        service: c.pkg,
-        amountNGN: c.amountNGN,
-        amountUSD: c.amountUSD,
-        tx_ref: txRef,
-        status: (c.paymentStatus || 'Pending').toLowerCase(),
-        created_at: new Date().toISOString()
-      }]).catch(() => {});
-    }
+    await safeDb(sb?.from('orders').insert([{
+      name: c.name,
+      business: c.biz,
+      email: c.email,
+      phone: c.mobile,
+      service: c.pkg,
+      amountNGN: c.amountNGN,
+      amountUSD: c.amountUSD,
+      tx_ref: txRef,
+      status: (c.paymentStatus || 'Pending').toLowerCase(),
+      created_at: new Date().toISOString()
+    }]));
+
     res.json({ success: true, client });
   } catch (e) {
     res.json({ success: false, error: e.message });
@@ -1133,8 +1126,8 @@ app.post('/api/admin/approve', checkAdmin, async (req, res) => {
       c.paymentStatus = 'Paid';
       c.lastPayment = new Date().toISOString().slice(0, 10);
     }
-    if (sb && refToUpdate) {
-      await sb.from('orders').update({ status: 'paid' }).eq('tx_ref', refToUpdate).catch(() => {});
+    if (refToUpdate) {
+      await safeDb(sb?.from('orders').update({ status: 'paid' }).eq('tx_ref', refToUpdate));
     }
     res.json({ success: true, client: c || null });
   } catch (e) {
@@ -1179,7 +1172,6 @@ app.get(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], (req, re
 });
 
 app.post(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], async (req, res) => {
-  // Acknowledge Meta immediately to prevent webhook retries
   res.sendStatus(200);
 
   try {
@@ -1187,7 +1179,6 @@ app.post(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], async (
     if (!body.entry || !Array.isArray(body.entry)) return;
 
     for (const entry of body.entry) {
-      // 1. WhatsApp Cloud API Incoming Messages
       if (entry.changes && Array.isArray(entry.changes)) {
         for (const change of entry.changes) {
           const val = change.value || {};
@@ -1229,7 +1220,6 @@ app.post(['/webhook', '/api/whatsapp/webhook', '/api/facebook/webhook'], async (
         }
       }
 
-      // 2. Facebook Messenger & Instagram DM Incoming Messages
       if (entry.messaging && Array.isArray(entry.messaging) && FB_PAGE_TOKEN) {
         for (const event of entry.messaging) {
           if (event.message && event.message.text && !event.message.is_echo && event.sender?.id) {
