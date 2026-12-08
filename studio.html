@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AltraAI — AI Video & Image Studio | Krishnyansh Zenova Peaks Ltd</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #0f293a 0%, #07131d 55%, #040b11 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(13, 34, 48, 0.85);
+      border: 1px solid rgba(45, 212, 191, 0.24);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- TOP NAVIGATION -->
+  <header class="border-b border-teal-500/20 bg-slate-950/70 sticky top-0 z-40 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center font-bold text-slate-950">Z</div>
+        <div>
+          <div class="font-bold text-base tracking-tight text-white">AltraAI Studio</div>
+          <div class="text-xs text-teal-400">Krishnyansh Zenova Peaks Ltd (RC-9810296)</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/altraai.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">← Back to AltraAI</a>
+        <a href="/" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/30 transition">Main Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- HERO & SUBSCRIPTION GATE -->
+    <section class="glass-card rounded-2xl p-6 md:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30 mb-2">
+            AI Video &amp; Image Studio
+          </span>
+          <h1 class="text-2xl md:text-3xl font-bold text-white">Create Commercial Visuals &amp; Videos in Seconds</h1>
+          <p class="text-slate-300 text-sm mt-1 max-w-2xl">
+            Generate brand posters, social media banners, product mockups, and promotional videos powered by AltraAI.
+          </p>
+        </div>
+        <div id="studioBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">
+          Locked — Subscription Required
+        </div>
+      </div>
+
+      <!-- UNLOCK BAR -->
+      <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 md:p-5">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+          Already Subscribed? Unlock with Your Checkout Email or Payment Reference (PSK-... / ZENOVA-...)
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="studioCredentialInput"
+            type="text"
+            placeholder="Enter checkout email (e.g. client@company.com) or payment ref..."
+            class="flex-1 bg-slate-900 border border-slate-700 focus:border-teal-400 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-white"
+          />
+          <button
+            onclick="unlockStudioWorkspace()"
+            class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 transition cursor-pointer"
+          >
+            Unlock Studio
+          </button>
+          <a
+            href="#studio-plans"
+            class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-sky-600 hover:bg-sky-500 text-white text-center transition"
+          >
+            Subscribe Now
+          </a>
+        </div>
+        <p id="studioGateMsg" class="text-xs mt-2.5 text-slate-400"></p>
+      </div>
+    </section>
+
+    <!-- STUDIO WORKSPACE (UNLOCKED UPON SUBSCRIPTION) -->
+    <section id="studioWorkspace" class="grid grid-cols-1 lg:grid-cols-2 gap-6 opacity-50 pointer-events-none transition-opacity duration-300">
+
+      <!-- 1. IMAGE GENERATOR -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-sky-400">1. AI Image Generator</h2>
+            <span class="text-xs text-slate-400">PNG High-Res</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Ideal for logos, flyers, Instagram posts, YouTube thumbnails, and product ads.
+          </p>
+
+          <textarea
+            id="imgPrompt"
+            rows="4"
+            placeholder="Describe your image in detail (e.g., Luxury Nigerian skincare bottle on dark marble with golden sunlight, studio product photography)..."
+            class="w-full bg-slate-950/90 border border-slate-700 focus:border-sky-400 focus:outline-none rounded-xl p-3.5 text-sm text-white resize-y"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center gap-3 mt-4">
+            <select
+              id="imgRatio"
+              class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white"
+            >
+              <option value="1:1">1:1 Square (Instagram / Logo)</option>
+              <option value="16:9">16:9 Wide (YouTube / Banner)</option>
+              <option value="9:16">9:16 Vertical (Reels / Shorts)</option>
+              <option value="4:3">4:3 Presentation</option>
+            </select>
+
+            <button
+              id="imgGenBtn"
+              onclick="runStudioImage()"
+              class="flex-1 bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer"
+            >
+              Generate Image
+            </button>
+          </div>
+          <div id="imgStatus" class="text-xs text-slate-400 mt-3"></div>
+        </div>
+
+        <div id="imgPreview" class="mt-5 text-center"></div>
+      </div>
+
+      <!-- 2. VIDEO GENERATOR -->
+      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-emerald-400">2. AI Video Generator</h2>
+            <span class="text-xs text-slate-400">MP4 Motion + Audio</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">
+            Generate cinematic commercial clips, product showcases, and social media reels.
+          </p>
+
+          <textarea
+            id="vidPrompt"
+            rows="4"
+            placeholder="Describe your video scene and camera motion (e.g., Smooth drone shot over modern Lagos skyline at sunset, warm golden reflections, cinematic commercial)..."
+            class="w-full bg-slate-950/90 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl p-3.5 text-sm text-white resize-y"
+          ></textarea>
+
+          <div class="mt-4">
+            <button
+              id="vidGenBtn"
+              onclick="runStudioVideo()"
+              class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer"
+            >
+              Generate AI Video
+            </button>
+          </div>
+          <div id="vidStatus" class="text-xs text-slate-400 mt-3"></div>
+        </div>
+
+        <div id="vidPreview" class="mt-5 text-center"></div>
+      </div>
+
+    </section>
+
+    <!-- SUBSCRIPTION PLANS SECTION -->
+    <section id="studio-plans" class="glass-card rounded-2xl p-6 md:p-8">
+      <div class="mb-6">
+        <h2 class="text-xl font-bold text-white">AI Video &amp; Image Studio Subscriptions</h2>
+        <p class="text-sm text-slate-400 mt-1">Subscribe below via Paystack or Flutterwave to unlock instant Studio access.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Starter -->
+        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase text-teal-400">Starter Studio</div>
+            <div class="text-2xl font-extrabold text-white mt-1">₦50,000 <span class="text-sm font-normal text-slate-400">/ $33 mo</span></div>
+            <ul class="text-xs text-slate-300 space-y-2 mt-4">
+              <li>• AI Brand Image Generation (1:1, 16:9, 9:16)</li>
+              <li>• Starter AI Video Clips</li>
+              <li>• Commercial Usage Rights</li>
+            </ul>
+          </div>
+          <button onclick="openStudioCheckout('ai-video-starter', 'AI Video & Image Studio - Starter', 50000)" class="mt-6 w-full py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 font-semibold text-sm cursor-pointer">
+            Subscribe Starter
+          </button>
+        </div>
+
+        <!-- Growth -->
+        <div class="bg-slate-950/90 border-2 border-teal-400 rounded-xl p-5 flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-4 bg-teal-400 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">MOST POPULAR</span>
+          <div>
+            <div class="text-xs font-bold uppercase text-teal-400">Growth Studio</div>
+            <div class="text-2xl font-extrabold text-white mt-1">₦75,000 <span class="text-sm font-normal text-slate-400">/ $50 mo</span></div>
+            <ul class="text-xs text-slate-300 space-y-2 mt-4">
+              <li>• Unlimited High-Res AI Images</li>
+              <li>• Priority AI Video Rendering</li>
+              <li>• Social &amp; Ad Campaign Formats</li>
+            </ul>
+          </div>
+          <button onclick="openStudioCheckout('ai-video-growth', 'AI Video & Image Studio - Growth', 75000)" class="mt-6 w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold text-sm cursor-pointer">
+            Subscribe Growth
+          </button>
+        </div>
+
+        <!-- Pro -->
+        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase text-sky-400">Pro Agency Studio</div>
+            <div class="text-2xl font-extrabold text-white mt-1">₦120,000 <span class="text-sm font-normal text-slate-400">/ $80 mo</span></div>
+            <ul class="text-xs text-slate-300 space-y-2 mt-4">
+              <li>• High-Volume Agency Image &amp; Video</li>
+              <li>• Multi-Client Brand Campaigns</li>
+              <li>• Priority WhatsApp &amp; Voice Support</li>
+            </ul>
+          </div>
+          <button onclick="openStudioCheckout('ai-video-pro', 'AI Video & Image Studio - Pro', 120000)" class="mt-6 w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-semibold text-sm cursor-pointer">
+            Subscribe Pro
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QUICK CHECKOUT MODAL -->
+  <div id="studioPayModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-teal-500/30 rounded-2xl max-w-md w-full p-6 relative">
+      <button onclick="closeStudioCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
+      <h3 id="modalPlanTitle" class="text-lg font-bold text-white">Subscribe to AI Studio</h3>
+      <p id="modalPlanAmount" class="text-sm text-teal-400 mb-4"></p>
+
+      <div class="space-y-3">
+        <input id="payCustName" type="text" placeholder="Your Full Name / Business Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <input id="payCustEmail" type="email" placeholder="Your Email Address (used to unlock Studio)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        <input id="payCustPhone" type="tel" placeholder="WhatsApp Phone Number (+234...)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5 mt-5">
+        <button onclick="startStudioPayment('paystack')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm cursor-pointer">
+          Pay with Paystack (Card / Bank / Transfer)
+        </button>
+        <button onclick="startStudioPayment('flutterwave')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm cursor-pointer">
+          Pay with Flutterwave (NGN / Global USD)
+        </button>
+      </div>
+      <p id="modalPayStatus" class="text-xs text-rose-400 mt-3 text-center"></p>
+    </div>
+  </div>
+
+  <script>
+    let ACTIVE_STUDIO_CRED = { email: '', txRef: '' };
+    let SELECTED_PLAN = { key: 'ai-video-starter', name: 'AI Video & Image Studio - Starter', amount: 50000 };
+
+    // Auto-unlock if returning from Paystack/Flutterwave redirect with reference
+    window.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('reference') || params.get('tx_ref');
+      if (ref) {
+        document.getElementById('studioCredentialInput').value = ref;
+        await fetch('/api/verify-payment/' + encodeURIComponent(ref)).catch(() => {});
+        unlockStudioWorkspace();
+      }
+    });
+
+    async function unlockStudioWorkspace() {
+      const val = document.getElementById('studioCredentialInput').value.trim();
+      const msg = document.getElementById('studioGateMsg');
+      if (!val) {
+        msg.className = 'text-xs mt-2.5 text-rose-400';
+        msg.textContent = 'Please enter your subscribed email address or payment reference.';
+        return;
+      }
+
+      const payload = val.includes('@') ? { email: val } : { txRef: val };
+      msg.className = 'text-xs mt-2.5 text-slate-300';
+      msg.textContent = 'Verifying active Studio subscription...';
+
+      try {
+        const res = await fetch('/api/studio/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          ACTIVE_STUDIO_CRED = payload;
+          const badge = document.getElementById('studioBadge');
+          badge.textContent = 'Active — ' + (data.tier || 'Unlocked');
+          badge.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+
+          const ws = document.getElementById('studioWorkspace');
+          ws.classList.remove('opacity-50', 'pointer-events-none');
+
+          msg.className = 'text-xs mt-2.5 text-emerald-400';
+          msg.textContent = 'Subscription verified! Your AI Image & Video Studio is ready.';
+        } else {
+          msg.className = 'text-xs mt-2.5 text-rose-400';
+          msg.textContent = data.error || 'No paid subscription found for that email or reference.';
+        }
+      } catch (e) {
+        msg.className = 'text-xs mt-2.5 text-rose-400';
+        msg.textContent = 'Connection error: ' + e.message;
+      }
+    }
+
+    async function runStudioImage() {
+      const prompt = document.getElementById('imgPrompt').value.trim();
+      const aspectRatio = document.getElementById('imgRatio').value;
+      const status = document.getElementById('imgStatus');
+      const preview = document.getElementById('imgPreview');
+      const btn = document.getElementById('imgGenBtn');
+      if (!prompt) { status.textContent = 'Please describe the image you want to create.'; return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      status.textContent = 'Creating your visual...';
+      preview.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/generate-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...ACTIVE_STUDIO_CRED, prompt, aspectRatio })
+        });
+        const data = await res.json();
+        if (data.success && data.imageUrl) {
+          status.textContent = 'Image generated successfully!';
+          preview.innerHTML = `
+            <img src="${data.imageUrl}" alt="AI Generated Image" class="max-w-full rounded-xl border border-slate-700 mx-auto mb-3" />
+            <a href="${data.imageUrl}" download="altraai-studio-${Date.now()}.png" class="inline-block px-4 py-2 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-semibold">
+              Download PNG Image
+            </a>
+          `;
+        } else {
+          status.textContent = data.error || 'Could not generate image.';
+        }
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate Image';
+      }
+    }
+
+    async function runStudioVideo() {
+      const prompt = document.getElementById('vidPrompt').value.trim();
+      const status = document.getElementById('vidStatus');
+      const preview = document.getElementById('vidPreview');
+      const btn = document.getElementById('vidGenBtn');
+      if (!prompt) { status.textContent = 'Please describe the video scene you want to create.'; return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Starting Video...';
+      status.textContent = 'Submitting video render job...';
+      preview.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/generate-video', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...ACTIVE_STUDIO_CRED, prompt })
+        });
+        const data = await res.json();
+        if (!data.success || !data.interactionId) {
+          status.textContent = data.error || 'Could not start video generation.';
+          btn.disabled = false;
+          btn.textContent = 'Generate AI Video';
+          return;
+        }
+
+        status.textContent = 'Rendering AI video (typically 20–45 seconds)...';
+        let attempts = 0;
+        const poll = setInterval(async () => {
+          attempts++;
+          try {
+            const sRes = await fetch('/api/generate-video/status/' + encodeURIComponent(data.interactionId));
+            const sData = await sRes.json();
+            if (sData.status === 'completed' && sData.videoUrl) {
+              clearInterval(poll);
+              status.textContent = 'Video ready!';
+              preview.innerHTML = `
+                <video src="${sData.videoUrl}" controls autoplay loop class="max-w-full rounded-xl border border-slate-700 mx-auto mb-3"></video>
+                <a href="${sData.videoUrl}" target="_blank" download="altraai-video-${Date.now()}.mp4" class="inline-block px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold">
+                  Open / Download MP4
+                </a>
+              `;
+              btn.disabled = false;
+              btn.textContent = 'Generate AI Video';
+            } else if (sData.status === 'failed' || attempts >= 24) {
+              clearInterval(poll);
+              status.textContent = sData.status === 'failed' ? 'Video generation failed.' : 'Render is taking longer than expected. Please try again.';
+              btn.disabled = false;
+              btn.textContent = 'Generate AI Video';
+            }
+          } catch (_e) {}
+        }, 5000);
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+        btn.disabled = false;
+        btn.textContent = 'Generate AI Video';
+      }
+    }
+
+    function openStudioCheckout(key, name, amount) {
+      SELECTED_PLAN = { key, name, amount };
+      document.getElementById('modalPlanTitle').textContent = name;
+      document.getElementById('modalPlanAmount').textContent = 'Amount: ₦' + amount.toLocaleString() + ' (NGN)';
+      document.getElementById('modalPayStatus').textContent = '';
+      const m = document.getElementById('studioPayModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStudioCheckout() {
+      const m = document.getElementById('studioPayModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function startStudioPayment(gateway) {
+      const name = document.getElementById('payCustName').value.trim();
+      const email = document.getElementById('payCustEmail').value.trim();
+      const phone = document.getElementById('payCustPhone').value.trim();
+      const status = document.getElementById('modalPayStatus');
+
+      if (!email) {
+        status.textContent = 'Please enter your email address so your Studio unlocks automatically after payment.';
+        return;
+      }
+
+      status.textContent = 'Connecting to ' + gateway + '...';
+      const endpoint = gateway === 'paystack' ? '/api/paystack/init' : '/api/pay';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name || 'AltraAI Studio Subscriber',
+            email,
+            phone,
+            package: SELECTED_PLAN.key,
+            service: SELECTED_PLAN.name,
+            amount: SELECTED_PLAN.amount,
+            currency: 'NGN',
+            redirectPage: 'studio.html'
+          })
+        });
+        const data = await res.json();
+        if (data.success && data.link) {
+          window.location.href = data.link;
+        } else {
+          status.textContent = data.error || 'Could not initialize payment.';
+        }
+      } catch (e) {
+        status.textContent = 'Payment error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
