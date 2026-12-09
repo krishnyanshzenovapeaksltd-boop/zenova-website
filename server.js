@@ -435,47 +435,116 @@ app.post('/api/altra-ai-chat', async (req, res) => {
   return res.json({ success: true, brand, model: result.model, reply: result.reply });
 });
 
-// ===== PAID STUDIO SUBSCRIBER VERIFICATION =====
+// ===== STUDIO PLAN QUOTA RULES =====
+function getStudioTierLimits(serviceName = '') {
+  const s = String(serviceName).toLowerCase();
+  if (s.includes('pro') || s.includes('whitelabel') || s.includes('reseller')) {
+    return { tierName: 'Studio Pro', maxVideos: 40, maxImages: 300, maxDurationSec: 15 };
+  }
+  if (s.includes('growth') || s.includes('premium')) {
+    return { tierName: 'Studio Growth', maxVideos: 25, maxImages: 150, maxDurationSec: 10 };
+  }
+  return { tierName: 'Studio Starter', maxVideos: 15, maxImages: 60, maxDurationSec: 5 };
+}
+
+// ===== PAID STUDIO SUBSCRIBER VERIFICATION + USAGE CHECK =====
 async function verifyStudioAccess(req) {
   const adminPass = ENV.ADMIN_PASSWORD;
   const sentAdmin = req.headers['x-admin-password'] || req.body?.admin_key;
   if (adminPass && sentAdmin === adminPass) {
-    return { allowed: true, tier: 'Admin Studio Access' };
+    return {
+      allowed: true,
+      isAdmin: true,
+      tier: 'Admin Unlimited',
+      limits: { maxVideos: 9999, maxImages: 9999, maxDurationSec: 15 },
+      usage: { videosUsed: 0, imagesUsed: 0 }
+    };
   }
 
   const email = (req.body?.email || '').toString().trim().toLowerCase();
   const txRef = (req.body?.txRef || '').toString().trim();
   if (!email && !txRef) return { allowed: false };
 
-  const memMatch = MEMORY_ORDERS.find(o =>
-    String(o.status).toLowerCase() === 'paid' &&
-    ((email && String(o.email).toLowerCase() === email) || (txRef && o.txRef === txRef))
-  );
-  if (memMatch) return { allowed: true, tier: memMatch.service || 'Studio Subscriber' };
-
   if (sb) {
-    let query = sb.from('orders').select('*').eq('status', 'paid');
+    let query = sb.from('orders').select('*').eq('status', 'paid').order('created_at', { ascending: false });
     if (txRef) {
       query = query.eq('tx_ref', txRef);
     } else {
       query = query.ilike('email', email);
     }
-    const dbRes = await safeDb(query.limit(5));
+    const dbRes = await safeDb(query.limit(1));
     if (dbRes && dbRes.data && dbRes.data.length > 0) {
+      const order = dbRes.data[0];
+      const svc = order.service || order.service_name || 'Studio Starter';
+      const limits = getStudioTierLimits(svc);
+      const videosUsed = Number(order.videos_used || 0);
+      const imagesUsed = Number(order.images_used || 0);
       return {
         allowed: true,
-        tier: dbRes.data[0].service || dbRes.data[0].service_name || 'Studio Subscriber'
+        isAdmin: false,
+        orderId: order.id,
+        txRef: order.tx_ref,
+        tier: svc,
+        limits,
+        usage: {
+          videosUsed,
+          imagesUsed,
+          videosLeft: Math.max(0, limits.maxVideos - videosUsed),
+          imagesLeft: Math.max(0, limits.maxImages - imagesUsed)
+        }
       };
     }
+  }
+
+  const memMatch = MEMORY_ORDERS.find(o =>
+    String(o.status).toLowerCase() === 'paid' &&
+    ((email && String(o.email).toLowerCase() === email) || (txRef && o.txRef === txRef))
+  );
+  if (memMatch) {
+    const limits = getStudioTierLimits(memMatch.service);
+    const videosUsed = Number(memMatch.videos_used || 0);
+    const imagesUsed = Number(memMatch.images_used || 0);
+    return {
+      allowed: true,
+      isAdmin: false,
+      txRef: memMatch.txRef,
+      tier: memMatch.service || 'Studio Starter',
+      limits,
+      usage: {
+        videosUsed,
+        imagesUsed,
+        videosLeft: Math.max(0, limits.maxVideos - videosUsed),
+        imagesLeft: Math.max(0, limits.maxImages - imagesUsed)
+      }
+    };
   }
 
   return { allowed: false };
 }
 
+async function incrementStudioUsage(access, field) {
+  if (!access || access.isAdmin) return;
+  const nextVal = (field === 'videos_used' ? access.usage.videosUsed : access.usage.imagesUsed) + 1;
+
+  const mem = MEMORY_ORDERS.find(o => o.txRef === access.txRef);
+  if (mem) mem[field] = nextVal;
+
+  if (sb && access.txRef) {
+    await safeDb(sb.from('orders').update({ [field]: nextVal }).eq('tx_ref', access.txRef));
+  } else if (sb && access.orderId) {
+    await safeDb(sb.from('orders').update({ [field]: nextVal }).eq('id', access.orderId));
+  }
+}
+
 app.post('/api/studio/unlock', async (req, res) => {
   const access = await verifyStudioAccess(req);
   if (access.allowed) {
-    return res.json({ success: true, tier: access.tier });
+    return res.json({
+      success: true,
+      tier: access.tier,
+      limits: access.limits,
+      usage: access.usage
+    });
   }
   return res.json({
     success: false,
@@ -489,6 +558,13 @@ app.post('/api/generate-image', async (req, res) => {
     const access = await verifyStudioAccess(req);
     if (!access.allowed) {
       return res.status(403).json({ success: false, error: 'Active paid AI Studio subscription required.' });
+    }
+    if (!access.isAdmin && access.usage.imagesUsed >= access.limits.maxImages) {
+      return res.status(429).json({
+        success: false,
+        limitReached: true,
+        error: `Monthly image limit reached (${access.usage.imagesUsed}/${access.limits.maxImages} images used). Please upgrade your Studio plan.`
+      });
     }
 
     const { prompt, aspectRatio = '1:1' } = req.body || {};
@@ -504,10 +580,7 @@ app.post('/api/generate-image', async (req, res) => {
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent',
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: prompt.trim() }] }],
           generationConfig: {
@@ -519,33 +592,44 @@ app.post('/api/generate-image', async (req, res) => {
     );
 
     const data = await response.json();
-    if (data.error) {
-      return res.json({ success: false, error: data.error.message });
-    }
+    if (data.error) return res.json({ success: false, error: data.error.message });
 
     const parts = data.candidates?.[0]?.content?.parts || [];
     const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
-    if (!imgPart) {
-      return res.json({ success: false, error: 'No image returned by model' });
-    }
+    if (!imgPart) return res.json({ success: false, error: 'No image returned by model' });
 
+    await incrementStudioUsage(access, 'images_used');
+    const newImagesUsed = access.usage.imagesUsed + 1;
     const mimeType = imgPart.inlineData.mimeType || 'image/png';
+
     return res.json({
       success: true,
       mimeType,
-      imageUrl: `data:${mimeType};base64,${imgPart.inlineData.data}`
+      imageUrl: `data:${mimeType};base64,${imgPart.inlineData.data}`,
+      usage: {
+        imagesUsed: newImagesUsed,
+        imagesLeft: Math.max(0, access.limits.maxImages - newImagesUsed),
+        maxImages: access.limits.maxImages
+      }
     });
   } catch (e) {
     return res.json({ success: false, error: e.message });
   }
 });
 
-// ===== AI VIDEO GENERATION STUDIO (GEMINI OMNI FLASH: 3s-15s, 10s DEFAULT) =====
+// ===== AI VIDEO GENERATION STUDIO (QUOTA & DURATION ENFORCED) =====
 app.post('/api/generate-video', async (req, res) => {
   try {
     const access = await verifyStudioAccess(req);
     if (!access.allowed) {
       return res.status(403).json({ success: false, error: 'Active paid AI Studio subscription required.' });
+    }
+    if (!access.isAdmin && access.usage.videosUsed >= access.limits.maxVideos) {
+      return res.status(429).json({
+        success: false,
+        limitReached: true,
+        error: `Monthly video limit reached (${access.usage.videosUsed}/${access.limits.maxVideos} videos used). Please upgrade your Studio plan.`
+      });
     }
 
     const { prompt, duration = '10s', aspectRatio = '16:9' } = req.body || {};
@@ -557,17 +641,16 @@ app.post('/api/generate-video', async (req, res) => {
       return res.json({ success: false, error: 'GEMINI_API_KEY missing in Render Environment' });
     }
 
-    const allowedDurations = ['5s', '10s', '15s'];
-    const safeDuration = allowedDurations.includes(String(duration)) ? String(duration) : '10s';
+    // Clamp requested video duration to the subscriber's plan maximum (5s, 10s, or 15s)
+    const reqSec = parseInt(String(duration).replace(/\D/g, ''), 10) || 5;
+    const clampedSec = Math.min(reqSec, access.limits.maxDurationSec);
+    const safeDuration = `${clampedSec}s`;
 
     const response = await fetchFn(
       'https://generativelanguage.googleapis.com/v1beta/interactions',
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           model: 'gemini-omni-1.2-flash',
           input: prompt.trim(),
@@ -584,21 +667,26 @@ app.post('/api/generate-video', async (req, res) => {
     );
 
     const data = await response.json();
-    if (data.error) {
-      return res.json({ success: false, error: data.error.message });
-    }
+    if (data.error) return res.json({ success: false, error: data.error.message });
+
+    await incrementStudioUsage(access, 'videos_used');
+    const newVideosUsed = access.usage.videosUsed + 1;
 
     return res.json({
       success: true,
       interactionId: data.id,
       duration: safeDuration,
-      status: data.status || 'in_progress'
+      status: data.status || 'in_progress',
+      usage: {
+        videosUsed: newVideosUsed,
+        videosLeft: Math.max(0, access.limits.maxVideos - newVideosUsed),
+        maxVideos: access.limits.maxVideos
+      }
     });
   } catch (e) {
     return res.json({ success: false, error: e.message });
   }
 });
-
 app.get('/api/generate-video/status/:id', async (req, res) => {
   try {
     const apiKey = ENV.GEMINI_API_KEY;
