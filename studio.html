@@ -1,468 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AltraAI — AI Video & Image Studio | Krishnyansh Zenova Peaks Ltd</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <style>
-    body {
-      background: radial-gradient(circle at top right, #0f293a 0%, #07131d 55%, #040b11 100%);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
-      min-height: 100vh;
-    }
-    .glass-card {
-      background: rgba(13, 34, 48, 0.85);
-      border: 1px solid rgba(45, 212, 191, 0.24);
-      backdrop-filter: blur(12px);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video &amp; Image Studio | Create Ads &amp; Posters with AI | AltraAI</title>
+<meta name="description" content="Create commercial posters, product images and short promo videos from a text description. Plans from $33 / ₦50,000 per month.">
+<link rel="canonical" href="https://www.krishnyanshzenovapeaks.com/studio.html">
+<meta name="theme-color" content="#04222B">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishnyansh Zenova Peaks Ltd">
+<meta property="og:title" content="AI Video &amp; Image Studio | Create Ads &amp; Posters with AI | AltraAI">
+<meta property="og:description" content="Create commercial posters, product images and short promo videos from a text description. Plans from $33 / ₦50,000 per month.">
+<meta property="og:url" content="https://www.krishnyanshzenovapeaks.com/studio.html">
+<meta property="og:image" content="https://www.krishnyanshzenovapeaks.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AltraAI Video & Image Studio", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "description": "Create commercial posters, product images and short promotional videos from a text description.", "publisher": {"@type": "Organization", "name": "Krishnyansh Zenova Peaks Ltd"}, "offers": [{"@type": "Offer", "name": "Studio Starter", "price": "33", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Studio Growth", "price": "50", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Studio Pro", "price": "80", "priceCurrency": "USD"}]}</script>
+<style>.locked{opacity:.5;pointer-events:none}</style>
 </head>
-<body class="antialiased">
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/logo.png" alt="Krishnyansh Zenova Peaks Ltd logo" width="40" height="40"><span><b>KRISHNYANSH ZENOVA PEAKS LTD</b><small>Zenova Peak Tech Hub &bull; RC 9810296</small></span></a>
+<nav class="main" aria-label="Main"><a href="/index.html">Home</a><a href="/service.html">Services</a><a href="/altraai.html">AltraAI</a><a href="/about.html">About</a><a href="/career.html">Careers</a><a href="/app.html">Log in</a><a class="btn" href="/register.html">Order Now</a></nav>
+</div></header>
+<div class="wrap"><div class="crumbs"><a href="/">Home</a> &rsaquo; AI Studio</div></div><main>
+<section class="hero"><div class="wrap"><span class="tag">AI Video &amp; Image Studio</span><h1>Create Ads, Posters and Videos with AI</h1>
+<p>Describe what you want and get commercial posters, product images and short promotional videos in seconds. Log in, subscribe to a plan, and start creating.</p>
+<p><span id="badge" class="tag" style="background:#fbbf24">Checking your account...</span></p></div></section>
 
-  <!-- TOP NAVIGATION -->
-  <header class="border-b border-teal-500/20 bg-slate-950/70 sticky top-0 z-40 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center font-bold text-slate-950">Z</div>
-        <div>
-          <div class="font-bold text-base tracking-tight text-white">AltraAI Studio</div>
-          <div class="text-xs text-teal-400">Krishnyansh Zenova Peaks Ltd (RC-9810296)</div>
-        </div>
-      </div>
+<section class="block"><div class="wrap"><div class="card">
+<p id="gateMsg" class="note" role="status"></p><p id="credits" class="tag" hidden></p>
+<div id="loginBox" class="cta-row" hidden><a class="btn" href="/app.html?next=studio">Log in or create a free account</a></div>
+</div></div></section>
 
-      <div class="flex items-center gap-2.5">
-        <a href="/altraai.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">← Back to AltraAI</a>
-        <a href="/" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/30 transition">Main Website</a>
-      </div>
-    </div>
-  </header>
+<section class="block"><div class="wrap"><div id="workspace" class="grid locked">
+<div class="card"><h2>1. AI Image Generator</h2><p class="muted">Logos, flyers, Instagram posts, YouTube thumbnails and product ads.</p>
+<form class="f" onsubmit="return false"><label for="imgPrompt">Describe your image</label><textarea id="imgPrompt" rows="4" maxlength="1500" placeholder="e.g. Fresh fruit and vegetable basket on a bright Lagos kitchen counter, commercial product photo"></textarea>
+<label for="imgRatio">Shape</label><select id="imgRatio"><option value="1:1">1:1 Square (Instagram, logo)</option><option value="16:9">16:9 Wide (YouTube, banner)</option><option value="9:16">9:16 Vertical (Reels, Shorts)</option><option value="4:3">4:3 Presentation</option></select>
+<button class="btn" type="button" id="imgBtn">Generate image</button></form><p id="imgStatus" class="note" role="status"></p><div id="imgOut" style="text-align:center"></div></div>
+<div class="card"><h2>2. AI Video Generator</h2><p class="muted">Short promo clips and social media reels with motion and audio.</p>
+<form class="f" onsubmit="return false"><label for="vidPrompt">Describe your video scene</label><textarea id="vidPrompt" rows="4" maxlength="1500" placeholder="e.g. Smooth cinematic shot of a customer scanning a QR code at a modern Lagos cafe, warm golden light"></textarea>
+<label for="vidDur">Length</label><select id="vidDur"><option value="5s">5 seconds (all plans)</option><option value="10s" selected>10 seconds (Growth and Pro)</option><option value="15s">15 seconds (Pro)</option></select>
+<button class="btn" type="button" id="vidBtn">Generate video</button></form><p id="vidStatus" class="note" role="status"></p><div id="vidOut" style="text-align:center"></div></div>
+</div></div></section>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+<section class="block" id="plans-section"><div class="wrap"><h2>Studio plans</h2>
+<div class="cta-row" style="margin:0 0 14px"><button class="btn alt" type="button" data-cur="NGN">Naira &#8358;</button><button class="btn alt" type="button" data-cur="USD">US Dollar $</button></div>
+<div class="grid" id="plans"></div><p id="planStatus" class="note" role="status"></p>
+<p class="muted" style="font-size:13px;margin-top:12px">Each payment adds 30 days of access. Your credits reset every time you renew. Commercial use of what you create is included.</p></div></section>
+</main>
+<script>
+(function(){
+var PLANS=[{"k": "ai-video-starter", "n": "Starter", "u": 33, "g": 50000, "d": "15 AI videos per month (up to 5 seconds each) and 60 AI images per month"}, {"k": "ai-video-growth", "n": "Growth", "u": 50, "g": 75000, "d": "25 AI videos per month (up to 10 seconds each) and 150 AI images per month"}, {"k": "ai-video-pro", "n": "Pro", "u": 80, "g": 120000, "d": "40 AI videos per month (up to 15 seconds each) and 300 AI images per month"}];
+var cur='NGN',TOKEN='',limits=null,used=null;
+try{TOKEN=localStorage.getItem('zp_token')||'';}catch(e){}
+function $(id){return document.getElementById(id);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function say(id,t,c){var n=$(id);n.className='note '+(c||'');n.textContent=t;}
+function money(p){return cur==='USD'?'$'+p.u:'\u20a6'+p.g.toLocaleString('en-NG');}
+function auth(){return {'Content-Type':'application/json',Authorization:'Bearer '+TOKEN};}
 
-    <!-- HERO & SUBSCRIPTION GATE -->
-    <section class="glass-card rounded-2xl p-6 md:p-8 shadow-2xl">
-      <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30 mb-2">
-            AI Video &amp; Image Studio
-          </span>
-          <h1 class="text-2xl md:text-3xl font-bold text-white">Create Commercial Visuals &amp; Videos in Seconds</h1>
-          <p class="text-slate-300 text-sm mt-1 max-w-2xl">
-            Generate brand posters, social media banners, product mockups, and promotional videos powered by AltraAI.
-          </p>
-        </div>
-        <div id="studioBadge" class="px-4 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40">
-          Locked — Subscription Required
-        </div>
-      </div>
-
-      <!-- UNLOCK BAR -->
-      <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 md:p-5">
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
-          Already Subscribed? Unlock with Your Checkout Email or Payment Reference (PSK-... / ZENOVA-...)
-        </label>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input
-            id="studioCredentialInput"
-            type="text"
-            placeholder="Enter checkout email (e.g. client@company.com) or payment ref..."
-            class="flex-1 bg-slate-900 border border-slate-700 focus:border-teal-400 focus:outline-none rounded-xl px-4 py-2.5 text-sm text-white"
-          />
-          <button
-            onclick="unlockStudioWorkspace()"
-            class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 transition cursor-pointer"
-          >
-            Unlock Studio
-          </button>
-          <a
-            href="#studio-plans"
-            class="px-5 py-2.5 rounded-xl font-semibold text-sm bg-sky-600 hover:bg-sky-500 text-white text-center transition"
-          >
-            Subscribe Now
-          </a>
-        </div>
-        <p id="studioGateMsg" class="text-xs mt-2.5 text-slate-400"></p>
-      </div>
-    </section>
-
-    <!-- STUDIO WORKSPACE (UNLOCKED UPON SUBSCRIPTION) -->
-    <section id="studioWorkspace" class="grid grid-cols-1 lg:grid-cols-2 gap-6 opacity-50 pointer-events-none transition-opacity duration-300">
-
-      <!-- 1. IMAGE GENERATOR -->
-      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-lg font-bold text-sky-400">1. AI Image Generator</h2>
-            <span class="text-xs text-slate-400">PNG High-Res</span>
-          </div>
-          <p class="text-xs text-slate-400 mb-4">
-            Ideal for logos, flyers, Instagram posts, YouTube thumbnails, and product ads.
-          </p>
-
-          <textarea
-            id="imgPrompt"
-            rows="4"
-            placeholder="Describe your image in detail (e.g., Luxury Nigerian skincare bottle on dark marble with golden sunlight, studio product photography)..."
-            class="w-full bg-slate-950/90 border border-slate-700 focus:border-sky-400 focus:outline-none rounded-xl p-3.5 text-sm text-white resize-y"
-          ></textarea>
-
-          <div class="flex flex-wrap items-center gap-3 mt-4">
-            <select
-              id="imgRatio"
-              class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white"
-            >
-              <option value="1:1">1:1 Square (Instagram / Logo)</option>
-              <option value="16:9">16:9 Wide (YouTube / Banner)</option>
-              <option value="9:16">9:16 Vertical (Reels / Shorts)</option>
-              <option value="4:3">4:3 Presentation</option>
-            </select>
-
-            <button
-              id="imgGenBtn"
-              onclick="runStudioImage()"
-              class="flex-1 bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 text-slate-950 font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer"
-            >
-              Generate Image
-            </button>
-          </div>
-          <div id="imgStatus" class="text-xs text-slate-400 mt-3"></div>
-        </div>
-
-        <div id="imgPreview" class="mt-5 text-center"></div>
-      </div>
-
-      <!-- 2. VIDEO GENERATOR -->
-      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-lg font-bold text-emerald-400">2. AI Video Generator</h2>
-            <span class="text-xs text-slate-400">MP4 Motion + Audio</span>
-          </div>
-          <p class="text-xs text-slate-400 mb-4">
-            Generate cinematic commercial clips, product showcases, and social media reels.
-          </p>
-
-          <textarea
-            id="vidPrompt"
-            rows="4"
-            placeholder="Describe your video scene and camera motion (e.g., Smooth drone shot over modern Lagos skyline at sunset, warm golden reflections, cinematic commercial)..."
-            class="w-full bg-slate-950/90 border border-slate-700 focus:border-emerald-400 focus:outline-none rounded-xl p-3.5 text-sm text-white resize-y"
-          ></textarea>
-
-          <div class="mt-4">
-            <button
-              id="vidGenBtn"
-              onclick="runStudioVideo()"
-              class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold py-2.5 px-5 rounded-xl text-sm transition cursor-pointer"
-            >
-              Generate AI Video
-            </button>
-          </div>
-          <div id="vidStatus" class="text-xs text-slate-400 mt-3"></div>
-        </div>
-
-        <div id="vidPreview" class="mt-5 text-center"></div>
-      </div>
-
-    </section>
-
-    <!-- SUBSCRIPTION PLANS SECTION -->
-    <section id="studio-plans" class="glass-card rounded-2xl p-6 md:p-8">
-      <div class="mb-6">
-        <h2 class="text-xl font-bold text-white">AI Video &amp; Image Studio Subscriptions</h2>
-        <p class="text-sm text-slate-400 mt-1">Subscribe below via Paystack or Flutterwave to unlock instant Studio access.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Starter -->
-        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold uppercase text-teal-400">Starter Studio</div>
-            <div class="text-2xl font-extrabold text-white mt-1">₦50,000 <span class="text-sm font-normal text-slate-400">/ $33 mo</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 mt-4">
-              <li>• AI Brand Image Generation (1:1, 16:9, 9:16)</li>
-              <li>• Starter AI Video Clips</li>
-              <li>• Commercial Usage Rights</li>
-            </ul>
-          </div>
-          <button onclick="openStudioCheckout('ai-video-starter', 'AI Video & Image Studio - Starter', 50000)" class="mt-6 w-full py-2.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 border border-teal-500/40 font-semibold text-sm cursor-pointer">
-            Subscribe Starter
-          </button>
-        </div>
-
-        <!-- Growth -->
-        <div class="bg-slate-950/90 border-2 border-teal-400 rounded-xl p-5 flex flex-col justify-between relative">
-          <span class="absolute -top-3 right-4 bg-teal-400 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-full">MOST POPULAR</span>
-          <div>
-            <div class="text-xs font-bold uppercase text-teal-400">Growth Studio</div>
-            <div class="text-2xl font-extrabold text-white mt-1">₦75,000 <span class="text-sm font-normal text-slate-400">/ $50 mo</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 mt-4">
-              <li>• Unlimited High-Res AI Images</li>
-              <li>• Priority AI Video Rendering</li>
-              <li>• Social &amp; Ad Campaign Formats</li>
-            </ul>
-          </div>
-          <button onclick="openStudioCheckout('ai-video-growth', 'AI Video & Image Studio - Growth', 75000)" class="mt-6 w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold text-sm cursor-pointer">
-            Subscribe Growth
-          </button>
-        </div>
-
-        <!-- Pro -->
-        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="text-xs font-bold uppercase text-sky-400">Pro Agency Studio</div>
-            <div class="text-2xl font-extrabold text-white mt-1">₦120,000 <span class="text-sm font-normal text-slate-400">/ $80 mo</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 mt-4">
-              <li>• High-Volume Agency Image &amp; Video</li>
-              <li>• Multi-Client Brand Campaigns</li>
-              <li>• Priority WhatsApp &amp; Voice Support</li>
-            </ul>
-          </div>
-          <button onclick="openStudioCheckout('ai-video-pro', 'AI Video & Image Studio - Pro', 120000)" class="mt-6 w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-semibold text-sm cursor-pointer">
-            Subscribe Pro
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- QUICK CHECKOUT MODAL -->
-  <div id="studioPayModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center p-4 z-50">
-    <div class="bg-slate-900 border border-teal-500/30 rounded-2xl max-w-md w-full p-6 relative">
-      <button onclick="closeStudioCheckout()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">✕</button>
-      <h3 id="modalPlanTitle" class="text-lg font-bold text-white">Subscribe to AI Studio</h3>
-      <p id="modalPlanAmount" class="text-sm text-teal-400 mb-4"></p>
-
-      <div class="space-y-3">
-        <input id="payCustName" type="text" placeholder="Your Full Name / Business Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <input id="payCustEmail" type="email" placeholder="Your Email Address (used to unlock Studio)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <input id="payCustPhone" type="tel" placeholder="WhatsApp Phone Number (+234...)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-      </div>
-
-      <div class="grid grid-cols-1 gap-2.5 mt-5">
-        <button onclick="startStudioPayment('paystack')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm cursor-pointer">
-          Pay with Paystack (Card / Bank / Transfer)
-        </button>
-        <button onclick="startStudioPayment('flutterwave')" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm cursor-pointer">
-          Pay with Flutterwave (NGN / Global USD)
-        </button>
-      </div>
-      <p id="modalPayStatus" class="text-xs text-rose-400 mt-3 text-center"></p>
-    </div>
-  </div>
-
-  <script>
-    let ACTIVE_STUDIO_CRED = { email: '', txRef: '' };
-    let SELECTED_PLAN = { key: 'ai-video-starter', name: 'AI Video & Image Studio - Starter', amount: 50000 };
-
-    // Auto-unlock if returning from Paystack/Flutterwave redirect with reference
-    window.addEventListener('DOMContentLoaded', async () => {
-      const params = new URLSearchParams(window.location.search);
-      const ref = params.get('reference') || params.get('tx_ref');
-      if (ref) {
-        document.getElementById('studioCredentialInput').value = ref;
-        await fetch('/api/verify-payment/' + encodeURIComponent(ref)).catch(() => {});
-        unlockStudioWorkspace();
-      }
+function renderPlans(){
+  var box=$('plans');box.textContent='';
+  PLANS.forEach(function(p){
+    var c=el('article','card');c.appendChild(el('h3',null,'Studio '+p.n));
+    var pr=el('p',null,money(p)+' per month');pr.style.cssText='font-size:24px;font-weight:800;color:var(--teal);margin:6px 0';c.appendChild(pr);
+    c.appendChild(el('p','muted',p.d));
+    var row=el('div','cta-row');
+    [['paystack','Pay with Paystack'],['flutterwave','Pay with Flutterwave']].forEach(function(g,i){
+      var b=el('button',i?'btn alt':'btn',g[1]);b.type='button';
+      b.addEventListener('click',function(){subscribe(p,g[0]);});row.appendChild(b);
     });
+    c.appendChild(row);box.appendChild(c);
+  });
+}
+document.querySelectorAll('[data-cur]').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-cur');renderPlans();});});
 
-    async function unlockStudioWorkspace() {
-      const val = document.getElementById('studioCredentialInput').value.trim();
-      const msg = document.getElementById('studioGateMsg');
-      if (!val) {
-        msg.className = 'text-xs mt-2.5 text-rose-400';
-        msg.textContent = 'Please enter your subscribed email address or payment reference.';
-        return;
-      }
+async function subscribe(p,gw){
+  if(!TOKEN){location.href='/app.html?next=studio';return;}
+  say('planStatus','Connecting to '+(gw==='paystack'?'Paystack':'Flutterwave')+'...');
+  try{
+    var r=await fetch('/api/billing/checkout',{method:'POST',headers:auth(),body:JSON.stringify({plan:p.k,currency:cur,gateway:gw})});
+    if(r.status===401){TOKEN='';try{localStorage.removeItem('zp_token');}catch(e){}location.href='/app.html?next=studio';return;}
+    var d=await r.json().catch(function(){return{};});
+    if(d.success&&d.link){location.href=d.link;}else{say('planStatus',d.error||'Could not start payment. Try the other option.','err');}
+  }catch(e){say('planStatus','Network error. Please try again.','err');}
+}
 
-      const payload = val.includes('@') ? { email: val } : { txRef: val };
-      msg.className = 'text-xs mt-2.5 text-slate-300';
-      msg.textContent = 'Verifying active Studio subscription...';
-
-      try {
-        const res = await fetch('/api/studio/unlock', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data.success) {
-          ACTIVE_STUDIO_CRED = payload;
-          const badge = document.getElementById('studioBadge');
-          badge.textContent = 'Active — ' + (data.tier || 'Unlocked');
-          badge.className = 'px-4 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-
-          const ws = document.getElementById('studioWorkspace');
-          ws.classList.remove('opacity-50', 'pointer-events-none');
-
-          msg.className = 'text-xs mt-2.5 text-emerald-400';
-          msg.textContent = 'Subscription verified! Your AI Image & Video Studio is ready.';
-        } else {
-          msg.className = 'text-xs mt-2.5 text-rose-400';
-          msg.textContent = data.error || 'No paid subscription found for that email or reference.';
-        }
-      } catch (e) {
-        msg.className = 'text-xs mt-2.5 text-rose-400';
-        msg.textContent = 'Connection error: ' + e.message;
-      }
+function refreshCredits(){
+  if(!limits)return;
+  var bar=$('credits');bar.hidden=false;
+  bar.textContent='Credits left: '+(limits.videos-used.videos)+' of '+limits.videos+' videos (up to '+limits.maxSec+'s each) and '+(limits.images-used.images)+' of '+limits.images+' images';
+  var sel=$('vidDur');Array.prototype.forEach.call(sel.options,function(o){o.disabled=(parseInt(o.value,10)>limits.maxSec);});
+  if(parseInt(sel.value,10)>limits.maxSec)sel.value=limits.maxSec+'s';
+}
+async function loadStatus(){
+  if(!TOKEN){
+    $('badge').textContent='Log in to use the Studio';
+    say('gateMsg','Create a free account or log in, then subscribe to a Studio plan below.');
+    $('loginBox').hidden=false;return;
+  }
+  try{
+    var r=await fetch('/api/studio/status',{headers:auth()});
+    var d=await r.json().catch(function(){return{};});
+    if(r.status===401){TOKEN='';try{localStorage.removeItem('zp_token');}catch(e){}$('loginBox').hidden=false;$('badge').textContent='Log in to use the Studio';return;}
+    if(d.success){
+      limits=d.limits;used=d.used;$('workspace').classList.remove('locked');$('loginBox').hidden=true;
+      $('badge').textContent='Active: '+d.plan+(d.endsAt?' (until '+new Date(d.endsAt).toLocaleDateString()+')':'');$('badge').className='tag';
+      say('gateMsg','Your Studio is ready.','ok');refreshCredits();
+    }else{
+      $('badge').textContent='No active Studio plan';say('gateMsg',d.error||'Subscribe to a Studio plan below.');
     }
+  }catch(e){say('gateMsg','Connection error. Please refresh.','err');}
+}
 
-    async function runStudioImage() {
-      const prompt = document.getElementById('imgPrompt').value.trim();
-      const aspectRatio = document.getElementById('imgRatio').value;
-      const status = document.getElementById('imgStatus');
-      const preview = document.getElementById('imgPreview');
-      const btn = document.getElementById('imgGenBtn');
-      if (!prompt) { status.textContent = 'Please describe the image you want to create.'; return; }
+async function genImage(){
+  var prompt=$('imgPrompt').value.trim();if(!prompt){say('imgStatus','Describe the image you want first.','err');return;}
+  var btn=$('imgBtn');btn.disabled=true;btn.textContent='Generating...';say('imgStatus','Creating your image...');$('imgOut').textContent='';
+  try{
+    var r=await fetch('/api/generate-image',{method:'POST',headers:auth(),body:JSON.stringify({prompt:prompt,aspectRatio:$('imgRatio').value})});
+    var d=await r.json().catch(function(){return{};});
+    if(d.success&&d.imageUrl){
+      used.images=limits.images-d.usage.imagesLeft;refreshCredits();say('imgStatus','Image ready.','ok');
+      var img=el('img');img.src=d.imageUrl;img.alt='AI generated image';img.style.cssText='border-radius:12px;margin-top:12px';
+      var a=el('a','btn alt','Download PNG');a.href=d.imageUrl;a.download='altraai-image-'+Date.now()+'.png';a.style.marginTop='10px';
+      $('imgOut').appendChild(img);$('imgOut').appendChild(el('br'));$('imgOut').appendChild(a);
+    }else{say('imgStatus',d.error||'Could not create the image.','err');}
+  }catch(e){say('imgStatus','Network error. Please try again.','err');}
+  btn.disabled=false;btn.textContent='Generate image';
+}
+$('imgBtn').addEventListener('click',genImage);
 
-      btn.disabled = true;
-      btn.textContent = 'Generating...';
-      status.textContent = 'Creating your visual...';
-      preview.innerHTML = '';
+async function genVideo(){
+  var prompt=$('vidPrompt').value.trim();if(!prompt){say('vidStatus','Describe the video scene first.','err');return;}
+  var btn=$('vidBtn');btn.disabled=true;btn.textContent='Starting...';say('vidStatus','Starting your video...');$('vidOut').textContent='';
+  function done(){btn.disabled=false;btn.textContent='Generate video';}
+  try{
+    var r=await fetch('/api/generate-video',{method:'POST',headers:auth(),body:JSON.stringify({prompt:prompt,duration:$('vidDur').value})});
+    var d=await r.json().catch(function(){return{};});
+    if(!d.success||!d.interactionId){say('vidStatus',d.error||'Could not start the video.','err');done();return;}
+    used.videos=limits.videos-d.usage.videosLeft;refreshCredits();say('vidStatus','Rendering your '+d.duration+' video. This usually takes 20 to 45 seconds...');
+    var tries=0,poll=setInterval(async function(){
+      tries++;
+      try{
+        var sr=await fetch('/api/generate-video/status/'+encodeURIComponent(d.interactionId));var s=await sr.json();
+        if(s.status==='completed'&&s.videoUrl){
+          clearInterval(poll);say('vidStatus','Video ready.','ok');
+          var v=el('video');v.src=s.videoUrl;v.controls=true;v.autoplay=true;v.loop=true;v.style.cssText='border-radius:12px;margin-top:12px;max-width:100%';
+          var a=el('a','btn alt','Open / download MP4');a.href=s.videoUrl;a.target='_blank';a.rel='noopener';a.style.marginTop='10px';
+          $('vidOut').appendChild(v);$('vidOut').appendChild(el('br'));$('vidOut').appendChild(a);done();
+        }else if(s.status==='failed'||tries>=24){clearInterval(poll);say('vidStatus','The video took too long or failed. Please try again.','err');done();}
+      }catch(e){}
+    },5000);
+  }catch(e){say('vidStatus','Network error. Please try again.','err');done();}
+}
+$('vidBtn').addEventListener('click',genVideo);
 
-      try {
-        const res = await fetch('/api/generate-image', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...ACTIVE_STUDIO_CRED, prompt, aspectRatio })
-        });
-        const data = await res.json();
-        if (data.success && data.imageUrl) {
-          status.textContent = 'Image generated successfully!';
-          preview.innerHTML = `
-            <img src="${data.imageUrl}" alt="AI Generated Image" class="max-w-full rounded-xl border border-slate-700 mx-auto mb-3" />
-            <a href="${data.imageUrl}" download="altraai-studio-${Date.now()}.png" class="inline-block px-4 py-2 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-semibold">
-              Download PNG Image
-            </a>
-          `;
-        } else {
-          status.textContent = data.error || 'Could not generate image.';
-        }
-      } catch (e) {
-        status.textContent = 'Error: ' + e.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Generate Image';
-      }
-    }
-
-    async function runStudioVideo() {
-      const prompt = document.getElementById('vidPrompt').value.trim();
-      const status = document.getElementById('vidStatus');
-      const preview = document.getElementById('vidPreview');
-      const btn = document.getElementById('vidGenBtn');
-      if (!prompt) { status.textContent = 'Please describe the video scene you want to create.'; return; }
-
-      btn.disabled = true;
-      btn.textContent = 'Starting Video...';
-      status.textContent = 'Submitting video render job...';
-      preview.innerHTML = '';
-
-      try {
-        const res = await fetch('/api/generate-video', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...ACTIVE_STUDIO_CRED, prompt })
-        });
-        const data = await res.json();
-        if (!data.success || !data.interactionId) {
-          status.textContent = data.error || 'Could not start video generation.';
-          btn.disabled = false;
-          btn.textContent = 'Generate AI Video';
-          return;
-        }
-
-        status.textContent = 'Rendering AI video (typically 20–45 seconds)...';
-        let attempts = 0;
-        const poll = setInterval(async () => {
-          attempts++;
-          try {
-            const sRes = await fetch('/api/generate-video/status/' + encodeURIComponent(data.interactionId));
-            const sData = await sRes.json();
-            if (sData.status === 'completed' && sData.videoUrl) {
-              clearInterval(poll);
-              status.textContent = 'Video ready!';
-              preview.innerHTML = `
-                <video src="${sData.videoUrl}" controls autoplay loop class="max-w-full rounded-xl border border-slate-700 mx-auto mb-3"></video>
-                <a href="${sData.videoUrl}" target="_blank" download="altraai-video-${Date.now()}.mp4" class="inline-block px-4 py-2 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold">
-                  Open / Download MP4
-                </a>
-              `;
-              btn.disabled = false;
-              btn.textContent = 'Generate AI Video';
-            } else if (sData.status === 'failed' || attempts >= 24) {
-              clearInterval(poll);
-              status.textContent = sData.status === 'failed' ? 'Video generation failed.' : 'Render is taking longer than expected. Please try again.';
-              btn.disabled = false;
-              btn.textContent = 'Generate AI Video';
-            }
-          } catch (_e) {}
-        }, 5000);
-      } catch (e) {
-        status.textContent = 'Error: ' + e.message;
-        btn.disabled = false;
-        btn.textContent = 'Generate AI Video';
-      }
-    }
-
-    function openStudioCheckout(key, name, amount) {
-      SELECTED_PLAN = { key, name, amount };
-      document.getElementById('modalPlanTitle').textContent = name;
-      document.getElementById('modalPlanAmount').textContent = 'Amount: ₦' + amount.toLocaleString() + ' (NGN)';
-      document.getElementById('modalPayStatus').textContent = '';
-      const m = document.getElementById('studioPayModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeStudioCheckout() {
-      const m = document.getElementById('studioPayModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    async function startStudioPayment(gateway) {
-      const name = document.getElementById('payCustName').value.trim();
-      const email = document.getElementById('payCustEmail').value.trim();
-      const phone = document.getElementById('payCustPhone').value.trim();
-      const status = document.getElementById('modalPayStatus');
-
-      if (!email) {
-        status.textContent = 'Please enter your email address so your Studio unlocks automatically after payment.';
-        return;
-      }
-
-      status.textContent = 'Connecting to ' + gateway + '...';
-      const endpoint = gateway === 'paystack' ? '/api/paystack/init' : '/api/pay';
-
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: name || 'AltraAI Studio Subscriber',
-            email,
-            phone,
-            package: SELECTED_PLAN.key,
-            service: SELECTED_PLAN.name,
-            amount: SELECTED_PLAN.amount,
-            currency: 'NGN',
-            redirectPage: 'studio.html'
-          })
-        });
-        const data = await res.json();
-        if (data.success && data.link) {
-          window.location.href = data.link;
-        } else {
-          status.textContent = data.error || 'Could not initialize payment.';
-        }
-      } catch (e) {
-        status.textContent = 'Payment error: ' + e.message;
-      }
-    }
-  </script>
+renderPlans();
+var qs=new URLSearchParams(location.search),ref=qs.get('reference')||qs.get('tx_ref');
+if(ref&&TOKEN){
+  say('gateMsg','Confirming your payment...');
+  fetch('/api/verify-payment/'+encodeURIComponent(ref)).catch(function(){}).then(function(){history.replaceState(null,'','/studio.html');return loadStatus();});
+}else{loadStatus();}
+})();
+</script>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid">
+<div><h3>Krishnyansh Zenova Peaks Ltd</h3><p>CAC-registered business consultancy and AI automation company. RC 9810296. Serving clients globally.</p><p>Founder &amp; CEO: Ruby Garg</p></div>
+<div><h3>Contact</h3><ul><li>WhatsApp: <a href="https://wa.me/2349067862223" rel="noopener">+234 906 786 2223</a></li><li>No 2A FIIRO Road, Cappa, Oshodi, Lagos, Nigeria</li><li>Email: <a href="mailto:Krishnyanshzenovapeaksltd@gmail.com">Krishnyanshzenovapeaksltd@gmail.com</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/service.html">Services &amp; Pricing</a></li><li><a href="/register.html">Order a Service</a></li><li><a href="/check-name.html">Check Business Name</a></li><li><a href="/gallery.html">Gallery</a></li><li><a href="/about.html">About Us</a></li><li><a href="/altraai.html">AltraAI Automation</a></li><li><a href="/studio.html">AI Video &amp; Image Studio</a></li><li><a href="/career.html">Careers</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/krishnyansh_zenova_peaks" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/in/ruby-garg-5a420881" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://youtube.com/@zenovapeaktechhub" rel="noopener" target="_blank">YouTube</a></li></ul></div>
+</div>
+<p style="text-align:center;margin-top:24px">&copy; 2026 Krishnyansh Zenova Peaks Ltd. All rights reserved.</p></div></footer>
+<a class="wa-float" href="https://wa.me/2349067862223" aria-label="Chat on WhatsApp" rel="noopener">&#128172;</a>
+<script src="/widget.js" data-brand="altraai" defer></script>
 </body>
 </html>
