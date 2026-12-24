@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check CAC Business Name Availability in Nigeria | Free Tool</title>
+<meta name="description" content="Free quick check for your Nigerian business name: format, restricted words, domain and social handle ideas. Final approval is by CAC.">
+<link rel="canonical" href="https://www.krishnyanshzenovapeaks.com/check-name.html">
+<meta name="theme-color" content="#04222B">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishnyansh Zenova Peaks Ltd">
+<meta property="og:title" content="Check CAC Business Name Availability in Nigeria | Free Tool">
+<meta property="og:description" content="Free quick check for your Nigerian business name: format, restricted words, domain and social handle ideas. Final approval is by CAC.">
+<meta property="og:url" content="https://www.krishnyanshzenovapeaks.com/check-name.html">
+<meta property="og:image" content="https://www.krishnyanshzenovapeaks.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/logo.png" alt="Krishnyansh Zenova Peaks Ltd logo" width="40" height="40"><span><b>KRISHNYANSH ZENOVA PEAKS LTD</b><small>Zenova Peak Tech Hub &bull; RC 9810296</small></span></a>
+<nav class="main" aria-label="Main"><a href="/index.html">Home</a><a href="/service.html">Services</a><a href="/altraai.html">AltraAI</a><a href="/about.html">About</a><a href="/career.html">Careers</a><a href="/app.html">Log in</a><a class="btn" href="/register.html">Order Now</a></nav>
+</div></header>
+<div class="wrap"><div class="crumbs"><a href="/">Home</a> &rsaquo; Check Business Name</div></div><main>
+<section class="hero"><div class="wrap"><h1>Is Your Business Name Available?</h1>
+<p>Before you pay for CAC registration, get an early signal in 30 seconds. Type your business name and we check the format, restricted words, and domain and social handle ideas. No signup, free.</p></div></section>
+<section class="block"><div class="wrap"><div class="grid">
+<div class="card"><h2>Name checker</h2>
+<form class="f" id="nameForm" novalidate><label for="bn">Business name</label><input id="bn" name="bn" placeholder="e.g. Divine Stores Ltd" autocomplete="off">
+<label for="type">Type</label><select id="type" name="type"><option>BN</option><option>Ltd</option><option>NGO</option></select>
+<button class="btn" type="submit">Check availability</button></form><div id="nameOut" role="status" style="margin-top:14px"></div>
+<p class="muted" style="font-size:13px;margin-top:12px">This is an early signal based on naming rules, not a search of the CAC register. Final approval is always by CAC Nigeria.</p></div>
+<div class="card"><h2>Tips for a name CAC approves</h2><ul class="muted"><li>Use at least two words and make the name distinctive.</li><li>Avoid restricted words such as federal, national, government, bank, university, police or army.</li><li>Avoid names that are too close to an existing registered business.</li><li>Check that the matching domain and social handles are free before you register.</li></ul>
+<div class="cta-row"><a class="btn" href="/register.html?plan=cac-bn">CAC registration from $40</a></div></div>
+</div></div></section>
+</main>
+<script>
+(function(){
+var BANNED=['federal','national','government','bank','university','police','army'];
+var form=document.getElementById('nameForm'),out=document.getElementById('nameOut');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var raw=form.elements.bn.value.trim(),type=form.elements.type.value;out.textContent='';
+  if(raw.length<3){out.appendChild(el('p','note err','Please type at least 3 characters.'));return;}
+  var low=raw.toLowerCase(),bad=BANNED.filter(function(w){return low.indexOf(w)>-1;})[0],words=raw.split(/\s+/).length;
+  var slug=low.replace(/[^a-z0-9]+/g,'').replace(/(bn|ltd|limited|ngo)$/,'');
+  var cls='ok',head,msg;
+  if(bad){cls='err';head='Needs a change: restricted word';msg='The name contains "'+bad+'". CAC usually rejects names like this.';}
+  else if(words<2){cls='err';head='Needs a change: too generic';msg='Single-word names are hard to approve. Try "'+raw+' Global" or "'+raw+' Concepts".';}
+  else{head='Strong candidate: worth registering';msg='The format looks clean and distinctive. Final approval is always by CAC Nigeria.';}
+  out.appendChild(el('p','note '+cls,head));out.appendChild(el('p','muted',msg));
+  var ul=el('ul','muted');
+  [type+' registration, '+words+' word'+(words>1?'s':''),'Domain idea: '+slug+'.com or '+slug+'.ng','Social handle idea: @'+slug].forEach(function(t){ul.appendChild(el('li',null,t));});
+  out.appendChild(ul);
+  var row=el('div','cta-row'),a=el('a','btn','Register with us');a.href='/register.html?plan='+(type==='Ltd'?'cac-ltd':type==='NGO'?'cac-ngo':'cac-bn');
+  var b=el('a','btn alt','Check on CAC portal');b.href='https://pre.cac.gov.ng';b.target='_blank';b.rel='noopener';
+  row.appendChild(a);row.appendChild(b);out.appendChild(row);
+});
+})();
+</script>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid">
+<div><h3>Krishnyansh Zenova Peaks Ltd</h3><p>CAC-registered business consultancy and AI automation company. RC 9810296. Serving clients globally.</p><p>Founder &amp; CEO: Ruby Garg</p></div>
+<div><h3>Contact</h3><ul><li>WhatsApp: <a href="https://wa.me/2349067862223" rel="noopener">+234 906 786 2223</a></li><li>No 2A FIIRO Road, Cappa, Oshodi, Lagos, Nigeria</li><li>Email: <a href="mailto:Krishnyanshzenovapeaksltd@gmail.com">Krishnyanshzenovapeaksltd@gmail.com</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/service.html">Services &amp; Pricing</a></li><li><a href="/register.html">Order a Service</a></li><li><a href="/check-name.html">Check Business Name</a></li><li><a href="/gallery.html">Gallery</a></li><li><a href="/about.html">About Us</a></li><li><a href="/altraai.html">AltraAI Automation</a></li><li><a href="/studio.html">AI Video &amp; Image Studio</a></li><li><a href="/career.html">Careers</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/krishnyansh_zenova_peaks" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/in/ruby-garg-5a420881" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://youtube.com/@zenovapeaktechhub" rel="noopener" target="_blank">YouTube</a></li></ul></div>
+</div>
+<p style="text-align:center;margin-top:24px">&copy; 2026 Krishnyansh Zenova Peaks Ltd. All rights reserved.</p></div></footer>
+<a class="wa-float" href="https://wa.me/2349067862223" aria-label="Chat on WhatsApp" rel="noopener">&#128172;</a>
+<script src="/widget.js" data-brand="zenova_peaks" defer></script>
+</body>
+</html>
