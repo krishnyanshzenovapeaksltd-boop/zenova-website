@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a Service | Krishnyansh Zenova Peaks Ltd</title>
+<meta name="description" content="Order CAC registration, AltraAI automation, websites, branding and more. Pay securely in USD or Naira.">
+<link rel="canonical" href="https://www.krishnyanshzenovapeaks.com/register.html">
+<meta name="theme-color" content="#04222B">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishnyansh Zenova Peaks Ltd">
+<meta property="og:title" content="Order a Service | Krishnyansh Zenova Peaks Ltd">
+<meta property="og:description" content="Order CAC registration, AltraAI automation, websites, branding and more. Pay securely in USD or Naira.">
+<meta property="og:url" content="https://www.krishnyanshzenovapeaks.com/register.html">
+<meta property="og:image" content="https://www.krishnyanshzenovapeaks.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<meta name="robots" content="noindex, follow">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/logo.png" alt="Krishnyansh Zenova Peaks Ltd logo" width="40" height="40"><span><b>KRISHNYANSH ZENOVA PEAKS LTD</b><small>Zenova Peak Tech Hub &bull; RC 9810296</small></span></a>
+<nav class="main" aria-label="Main"><a href="/index.html">Home</a><a href="/service.html">Services</a><a href="/altraai.html">AltraAI</a><a href="/about.html">About</a><a href="/career.html">Careers</a><a href="/app.html">Log in</a><a class="btn" href="/register.html">Order Now</a></nav>
+</div></header>
+<div class="wrap"><div class="crumbs"><a href="/">Home</a> &rsaquo; Order a Service</div></div><main>
+<section class="hero"><div class="wrap"><h1>Order a Service</h1><p>Choose your service, enter your details and pay securely. Prices are fixed and shown in USD or Naira.</p></div></section>
+<section class="block"><div class="wrap" style="max-width:620px"><div id="returnBanner" class="card" hidden></div>
+<div class="card"><form class="f" id="orderForm" novalidate onsubmit="return false">
+<label for="plan">Service</label><select id="plan" name="plan"></select>
+<label for="currency">Currency</label><select id="currency" name="currency"><option value="NGN">Naira (&#8358;)</option><option value="USD">US Dollar ($)</option></select>
+<p id="priceLine" style="color:var(--teal);font-weight:800;margin:12px 0 0"></p>
+<label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required>
+<label for="business">Business name</label><input id="business" name="business" autocomplete="organization">
+<label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="phone">WhatsApp number with country code *</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+234..." required>
+<div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="button" id="payPaystack">Pay with Paystack (card, bank, transfer)</button>
+<button class="btn alt" type="button" id="payFlw">Pay with Flutterwave (NGN or USD)</button>
+<button class="btn alt" type="button" id="payLater">Send my request, I will pay later</button>
+<p id="orderStatus" class="note" role="status"></p></form></div>
+<p class="muted" style="font-size:13px;margin-top:12px">CAC, SCUML and SMEDAN services apply to Nigeria only. If work has not started, a refund can be requested within 7 days.</p></div></section>
+</main>
+<script>
+(function(){
+var PLANS={"consultancy": {"g": "Business Consultancy", "n": "30-minute business audit", "u": 32, "ng": 49000, "m": false}, "gbp": {"g": "Google Business Profile & Map Setup", "n": "GBP & Map setup", "u": 36, "ng": 55000, "m": false}, "google-ads-starter": {"g": "Google Ads Management", "n": "Starter", "u": 50, "ng": 75000, "m": true}, "google-ads-growth": {"g": "Google Ads Management", "n": "Growth", "u": 83, "ng": 125000, "m": true}, "google-ads-scale": {"g": "Google Ads Management", "n": "Pro", "u": 166, "ng": 250000, "m": true}, "branding-essential": {"g": "Branding Pack", "n": "Essential", "u": 43, "ng": 65000, "m": false}, "branding-premium": {"g": "Branding Pack", "n": "Premium", "u": 83, "ng": 125000, "m": false}, "branding-complete": {"g": "Branding Pack", "n": "Complete", "u": 166, "ng": 250000, "m": false}, "website-landing": {"g": "Website Development", "n": "Landing page", "u": 80, "ng": 120000, "m": false}, "website-backend": {"g": "Website Development", "n": "Landing + Backend", "u": 166, "ng": 250000, "m": false}, "website-full": {"g": "Website Development", "n": "Full Stack + Admin", "u": 366, "ng": 550000, "m": false}, "cac-bn": {"g": "CAC Business Registration (Nigeria)", "n": "Business Name (BN)", "u": 40, "ng": 60000, "m": false}, "cac-ltd": {"g": "CAC Business Registration (Nigeria)", "n": "Limited Company (Ltd)", "u": 100, "ng": 150000, "m": false}, "cac-ngo": {"g": "CAC Business Registration (Nigeria)", "n": "NGO / Incorporated Trustees", "u": 146, "ng": 220000, "m": false}, "scuml": {"g": "SCUML / TIN & SMEDAN (Nigeria)", "n": "SCUML / TIN setup", "u": 33, "ng": 50000, "m": false}, "smedan": {"g": "SCUML / TIN & SMEDAN (Nigeria)", "n": "SMEDAN registration", "u": 23, "ng": 35000, "m": false}};
+var qs=new URLSearchParams(location.search);
+var f=document.getElementById('orderForm'),status=document.getElementById('orderStatus'),price=document.getElementById('priceLine');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var groups={};
+Object.keys(PLANS).forEach(function(k){var p=PLANS[k];if(!groups[p.g]){groups[p.g]=el('optgroup');groups[p.g].label=p.g;f.elements.plan.appendChild(groups[p.g]);}
+  var o=el('option',null,p.n+' ($'+p.u+' / \u20a6'+p.ng.toLocaleString('en-NG')+(p.m?' per month':'')+')');o.value=k;groups[p.g].appendChild(o);});
+if(PLANS[qs.get('plan')])f.elements.plan.value=qs.get('plan');
+function cur(){return f.elements.currency.value;}
+function show(){var p=PLANS[f.elements.plan.value];price.textContent='Amount to pay: '+(cur()==='USD'?'$'+p.u:'\u20a6'+p.ng.toLocaleString('en-NG'))+(p.m?' per month':'');}
+f.elements.plan.addEventListener('change',show);f.elements.currency.addEventListener('change',show);show();
+function say(t,c){status.className='note '+(c||'');status.textContent=t;}
+function valid(){
+  if(f.elements.website.value)return false;
+  if(!f.elements.name.value.trim()||!f.elements.phone.value.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements.email.value.trim())){say('Please enter your name, a valid email and your WhatsApp number.','err');return false;}
+  return true;
+}
+function body(){return{plan:f.elements.plan.value,currency:cur(),name:f.elements.name.value.trim(),business:f.elements.business.value.trim(),email:f.elements.email.value.trim(),phone:f.elements.phone.value.trim(),redirectPage:'register.html'};}
+async function pay(gw){
+  if(!valid())return;say('Connecting to '+(gw==='paystack'?'Paystack':'Flutterwave')+'...');
+  try{
+    var r=await fetch(gw==='paystack'?'/api/paystack/init':'/api/pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body())});
+    var d=await r.json().catch(function(){return{};});
+    if(d.success&&d.link){location.href=d.link;}else{say(d.error||'Could not start payment. Try the other option or WhatsApp +234 906 786 2223.','err');}
+  }catch(e){say('Network error. Please try again.','err');}
+}
+document.getElementById('payPaystack').addEventListener('click',function(){pay('paystack');});
+document.getElementById('payFlw').addEventListener('click',function(){pay('flutterwave');});
+document.getElementById('payLater').addEventListener('click',async function(){
+  if(!valid())return;say('Sending...');
+  try{
+    var r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body())});
+    var d=await r.json().catch(function(){return{};});
+    if(d.success){f.reset();say('Request received. We will contact you on WhatsApp shortly. Your reference: '+d.clientId,'ok');}else{say(d.error||'Could not send. Please WhatsApp +234 906 786 2223.','err');}
+  }catch(e){say('Network error. Please try again.','err');}
+});
+var ref=qs.get('reference')||qs.get('tx_ref');
+if(qs.get('payment')==='success'&&ref){
+  var b=document.getElementById('returnBanner');b.hidden=false;b.textContent='Checking your payment...';
+  fetch('/api/verify-payment/'+encodeURIComponent(ref)).then(function(r){return r.json();}).then(function(d){
+    b.className='card note '+(d.success?'ok':'');
+    b.textContent=d.success?'Payment confirmed. Thank you! We will contact you on WhatsApp shortly. Reference: '+ref:'We received your payment reference ('+ref+'). Confirmation is still processing. If you do not hear from us soon, WhatsApp +234 906 786 2223.';
+  }).catch(function(){b.textContent='Payment reference '+ref+' saved. WhatsApp +234 906 786 2223 if you need help.';});
+}
+})();
+</script>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid">
+<div><h3>Krishnyansh Zenova Peaks Ltd</h3><p>CAC-registered business consultancy and AI automation company. RC 9810296. Serving clients globally.</p><p>Founder &amp; CEO: Ruby Garg</p></div>
+<div><h3>Contact</h3><ul><li>WhatsApp: <a href="https://wa.me/2349067862223" rel="noopener">+234 906 786 2223</a></li><li>No 2A FIIRO Road, Cappa, Oshodi, Lagos, Nigeria</li><li>Email: <a href="mailto:Krishnyanshzenovapeaksltd@gmail.com">Krishnyanshzenovapeaksltd@gmail.com</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/service.html">Services &amp; Pricing</a></li><li><a href="/register.html">Order a Service</a></li><li><a href="/check-name.html">Check Business Name</a></li><li><a href="/gallery.html">Gallery</a></li><li><a href="/about.html">About Us</a></li><li><a href="/altraai.html">AltraAI Automation</a></li><li><a href="/studio.html">AI Video &amp; Image Studio</a></li><li><a href="/career.html">Careers</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/krishnyansh_zenova_peaks" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/in/ruby-garg-5a420881" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://youtube.com/@zenovapeaktechhub" rel="noopener" target="_blank">YouTube</a></li></ul></div>
+</div>
+<p style="text-align:center;margin-top:24px">&copy; 2026 Krishnyansh Zenova Peaks Ltd. All rights reserved.</p></div></footer>
+<a class="wa-float" href="https://wa.me/2349067862223" aria-label="Chat on WhatsApp" rel="noopener">&#128172;</a>
+<script src="/widget.js" data-brand="zenova_peaks" defer></script>
+</body>
+</html>
