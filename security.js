@@ -33,25 +33,15 @@ module.exports = function applySecurity(app, getCtx) {
     return x.length === y.length && crypto.timingSafeEqual(x, y);
   }
 
-  // ---------- 1. Headers, HTTPS and one canonical host (SEO: no duplicate sites) ----------
+  // ---------- 1. Security headers (domain and HTTPS redirects are handled by Render, not here) ----------
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     const p = req.path.toLowerCase();
     if (p.startsWith('/api/') || p === '/admin.html' || p.startsWith('/webhook')) {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    }
-    if (req.method === 'GET' || req.method === 'HEAD') {
-      const host = String(req.headers.host || '').toLowerCase();
-      const isLocal = host.startsWith('localhost') || host.startsWith('127.');
-      const proto = String(req.headers['x-forwarded-proto'] || 'https');
-      if (!isLocal && host && (host !== canonicalHost || proto === 'http')) {
-        if (host === canonicalHost.replace(/^www\./, '') || host === canonicalHost) {
-          return res.redirect(301, `https://${canonicalHost}${req.originalUrl}`);
-        }
-      }
     }
     next();
   });
