@@ -1,84 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career & Freelancer Portal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { background-color: #0b1329; color: #ffffff; font-family: sans-serif; }
-        .card-box { background: linear-gradient(145deg, #111c38, #0f172a); border: 1px solid rgba(212, 175, 55, 0.3); }
-        .gold-text { color: #fbbf24; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careers &amp; Internships | Zenova Peaks - Remote &amp; Lagos</title>
+<meta name="description" content="Join Zenova Peaks: AI automation, web development, branding and client support roles. Learn AI and business together and work remotely or from Lagos.">
+<link rel="canonical" href="https://www.krishnyanshzenovapeaks.com/career.html">
+<meta name="theme-color" content="#04222B">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Krishnyansh Zenova Peaks Ltd">
+<meta property="og:title" content="Careers &amp; Internships | Zenova Peaks - Remote &amp; Lagos">
+<meta property="og:description" content="Join Zenova Peaks: AI automation, web development, branding and client support roles. Learn AI and business together and work remotely or from Lagos.">
+<meta property="og:url" content="https://www.krishnyanshzenovapeaks.com/career.html">
+<meta property="og:image" content="https://www.krishnyanshzenovapeaks.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
 </head>
-<body class="min-h-screen p-6 md:p-10 flex flex-col justify-between">
-
-    <header class="max-w-4xl mx-auto w-full flex justify-between items-center border-b border-blue-950 pb-6 mb-8">
-        <div>
-            <h1 class="text-xl font-bold gold-text">💼 ZENOVAPEAK CAREER PORTAL</h1>
-            <p class="text-xs text-gray-400">Join our network of elite freelancers & professionals</p>
-        </div>
-        <a href="/" class="text-xs bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-bold transition">🌐 Home</a>
-    </header>
-
-    <main class="max-w-4xl mx-auto w-full">
-        <div class="card-box p-8 rounded-2xl max-w-xl mx-auto border-amber-500/50">
-            <h2 class="text-xl font-bold gold-text mb-2 text-center">🚀 Freelancer Application Form</h2>
-            <p class="text-xs text-gray-300 text-center mb-6">Submit your profile. All applications are directly reviewed and approved by CEO Ruby Garg.</p>
-            
-            <form id="careerForm" onsubmit="submitCareer(event)" class="space-y-4 text-xs">
-                <div>
-                    <label class="block text-gray-300 mb-1">Full Name</label>
-                    <input type="text" id="cName" required class="w-full bg-[#0b1329] border border-blue-900 p-3 rounded-xl text-white outline-none focus:border-amber-400" placeholder="Your name">
-                </div>
-                <div>
-                    <label class="block text-gray-300 mb-1">Email Address</label>
-                    <input type="email" id="cEmail" required class="w-full bg-[#0b1329] border border-blue-900 p-3 rounded-xl text-white outline-none focus:border-amber-400" placeholder="name@example.com">
-                </div>
-                <div>
-                    <label class="block text-gray-300 mb-1">Skill / Expertise</label>
-                    <input type="text" id="cSkill" required class="w-full bg-[#0b1329] border border-blue-900 p-3 rounded-xl text-white outline-none focus:border-amber-400" placeholder="e.g. Full Stack Dev, Video Editor, Marketer">
-                </div>
-                <div>
-                    <label class="block text-gray-300 mb-1">Portfolio Link / Experience Summary</label>
-                    <textarea id="cBio" rows="3" required class="w-full bg-[#0b1329] border border-blue-900 p-3 rounded-xl text-white outline-none focus:border-amber-400" placeholder="Share your previous work link..."></textarea>
-                </div>
-                <button type="submit" class="w-full bg-amber-400 hover:bg-amber-500 text-black font-bold p-3 rounded-xl transition text-sm">
-                    Submit Application to CEO
-                </button>
-            </form>
-
-            <div id="careerSuccess" class="hidden mt-6 bg-blue-950/80 border border-blue-600 text-blue-300 p-4 rounded-xl text-center text-xs">
-                ✨ <strong class="text-sm block mb-1">Application Submitted!</strong>
-                Your application has been forwarded to Founder & CEO Ruby Garg for review and approval.
-            </div>
-        </div>
-    </main>
-
-    <footer class="max-w-4xl mx-auto w-full text-center text-xs text-gray-500 border-t border-blue-950 pt-6 mt-10">
-        <p>Krishnyansh Zenova Peak Tech Hub • Career Management</p>
-    </footer>
-
-    <script>
-        async function submitCareer(e) {
-            e.preventDefault();
-            const name = document.getElementById('cName').value;
-            const email = document.getElementById('cEmail').value;
-            const skill = document.getElementById('cSkill').value;
-            const bio = document.getElementById('cBio').value;
-
-            try {
-                await fetch('/api/career', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, skill, bio })
-                });
-                document.getElementById('careerForm').reset();
-                document.getElementById('careerSuccess').classList.remove('hidden');
-            } catch (err) {
-                alert('Submission failed. Try again.');
-            }
-        }
-    </script>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/logo.png" alt="Krishnyansh Zenova Peaks Ltd logo" width="40" height="40"><span><b>KRISHNYANSH ZENOVA PEAKS LTD</b><small>Zenova Peak Tech Hub &bull; RC 9810296</small></span></a>
+<nav class="main" aria-label="Main"><a href="/index.html">Home</a><a href="/service.html">Services</a><a href="/altraai.html">AltraAI</a><a href="/about.html">About</a><a href="/career.html" aria-current="page">Careers</a><a href="/app.html">Log in</a><a class="btn" href="/register.html">Order Now</a></nav>
+</div></header>
+<div class="wrap"><div class="crumbs"><a href="/">Home</a> &rsaquo; Careers</div></div><main>
+<section class="hero"><div class="wrap"><h1>Careers at Zenova Peaks</h1><p>Learn AI and business together. Work globally, remotely, on real client projects.</p></div></section>
+<section class="block"><div class="wrap"><div class="grid">
+<div class="card"><h2>Why work with us?</h2><ul><li>Learn AI and business together</li><li>Work globally and remotely</li><li>Grow from intern to lead</li><li>Real client work, not theory</li></ul>
+<h3 style="margin-top:18px">Open roles (remote / Lagos hybrid)</h3><ul><li>AI Automation Intern</li><li>Website Developer Intern</li><li>Social Media &amp; Branding Assistant</li><li>Business Development / Client Support</li></ul></div>
+<div class="card"><h2>Apply now</h2>
+<form class="f" id="careerForm" novalidate onsubmit="return false">
+<label for="name">Full name *</label><input id="name" name="name" required autocomplete="name">
+<label for="phone">Phone with country code *</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+234...">
+<label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email">
+<label for="role">Role</label><select id="role" name="role"><option>AI Automation Intern</option><option>Website Developer Intern</option><option>Social Media &amp; Branding Assistant</option><option>Business Development / Client Support</option></select>
+<label for="experience">Experience</label><select id="experience" name="experience"><option>Fresher</option><option>0-1 yr</option><option>1-3 yrs</option><option>3+ yrs</option></select>
+<label for="portfolio">Portfolio / LinkedIn link</label><input id="portfolio" name="portfolio" type="url" placeholder="https://">
+<label for="message">Why do you want to join Zenova Peaks?</label><textarea id="message" name="message" rows="4"></textarea>
+<div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit">Apply for Career</button>
+<p id="careerOut" class="note" role="status"></p>
+</form></div>
+</div></div></section>
+</main>
+<script>
+document.getElementById('careerForm').addEventListener('submit',async function(e){
+  e.preventDefault();var f=e.target,out=document.getElementById('careerOut');
+  if(f.elements.website.value){return;}
+  out.className='note';out.textContent='Sending...';
+  var body={name:f.elements.name.value.trim(),phone:f.elements.phone.value.trim(),email:f.elements.email.value.trim(),role:f.elements.role.value,experience:f.elements.experience.value,portfolio:f.elements.portfolio.value.trim(),message:f.elements.message.value.trim()};
+  try{
+    var r=await fetch('/api/career',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var d=await r.json().catch(function(){return{};});
+    if(r.ok&&d.success){f.reset();out.className='note ok';out.textContent='Application received. We will contact you on WhatsApp or email shortly.';}
+    else{out.className='note err';out.textContent=d.error||'Could not send. Please WhatsApp +234 906 786 2223.';}
+  }catch(err){out.className='note err';out.textContent='Network error. Please try again or WhatsApp +234 906 786 2223.';}
+});
+</script>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid">
+<div><h3>Krishnyansh Zenova Peaks Ltd</h3><p>CAC-registered business consultancy and AI automation company. RC 9810296. Serving clients globally.</p><p>Founder &amp; CEO: Ruby Garg</p></div>
+<div><h3>Contact</h3><ul><li>WhatsApp: <a href="https://wa.me/2349067862223" rel="noopener">+234 906 786 2223</a></li><li>No 2A FIIRO Road, Cappa, Oshodi, Lagos, Nigeria</li><li>Email: <a href="mailto:Krishnyanshzenovapeaksltd@gmail.com">Krishnyanshzenovapeaksltd@gmail.com</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="/service.html">Services &amp; Pricing</a></li><li><a href="/register.html">Order a Service</a></li><li><a href="/check-name.html">Check Business Name</a></li><li><a href="/gallery.html">Gallery</a></li><li><a href="/about.html">About Us</a></li><li><a href="/altraai.html">AltraAI Automation</a></li><li><a href="/studio.html">AI Video &amp; Image Studio</a></li><li><a href="/career.html">Careers</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.facebook.com/share/1A75iHCBmb/?mibextid=wwXIfr" rel="noopener" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/krishnyansh_zenova_peaks" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/in/ruby-garg-5a420881" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="https://youtube.com/@zenovapeaktechhub" rel="noopener" target="_blank">YouTube</a></li></ul></div>
+</div>
+<p style="text-align:center;margin-top:24px">&copy; 2026 Krishnyansh Zenova Peaks Ltd. All rights reserved.</p></div></footer>
+<a class="wa-float" href="https://wa.me/2349067862223" aria-label="Chat on WhatsApp" rel="noopener">&#128172;</a>
+<script src="/widget.js" data-brand="zenova_peaks" defer></script>
 </body>
 </html>
