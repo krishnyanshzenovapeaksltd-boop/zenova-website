@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /app.html
+Disallow: /api/
+Disallow: /webhook
+
+Sitemap: https://www.krishnyanshzenovapeaks.com/sitemap.xml
