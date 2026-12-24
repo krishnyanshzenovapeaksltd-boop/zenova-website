@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>Client Dashboard | AltraAI by Zenova Peaks</title>
+<meta name="description" content="Log in to your AltraAI dashboard to manage your AI assistant, channels, leads and billing.">
+<link rel="canonical" href="https://www.krishnyanshzenovapeaks.com/app.html">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+.topbar{position:sticky;top:0;z-index:50;background:rgba(4,34,43,.97);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:transparent;color:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--teal2);color:#001a14;font-weight:800;border-color:var(--teal2)}
+.bar{height:10px;border-radius:999px;background:#04222B;border:1px solid var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal2)}
+.banner{border-radius:14px;padding:12px 16px;margin:12px 0;font-size:14px;border:1px solid var(--line);background:var(--bg2)}
+.banner.warn{border-color:#fbbf24;color:#fde68a}.banner.good{border-color:#34d399;color:#6ee7b7}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+code.k{display:block;background:#04222B;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;word-break:break-all;margin:6px 0}
+.chatbox{background:#04222B;border:1px solid var(--line);border-radius:14px;padding:10px;height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.m{padding:8px 12px;border-radius:14px;max-width:85%;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+.m.u{align-self:flex-end;background:var(--teal2);color:#001a14}.m.b{align-self:flex-start;background:#0A4A5A}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(0,229,184,.15);color:var(--teal)}
+.pill.off{background:rgba(250,204,21,.18);color:#fde68a}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--bg2);border:1px solid var(--teal);padding:10px 18px;border-radius:999px;font-size:14px;z-index:99}
+</style>
+</head>
+<body>
+
+<div id="auth" class="wrap" style="max-width:460px;padding-top:40px" hidden>
+  <p style="text-align:center"><a href="/" style="text-decoration:none"><img src="/logo.png" alt="Zenova Peaks logo" width="72" height="72" style="border-radius:50%;background:#fff"></a></p>
+  <div class="card">
+    <div class="tabs" style="margin-top:0;justify-content:center" id="authTabs"></div>
+    <div id="authForm"></div>
+    <p id="authMsg" class="note err" role="alert"></p>
+  </div>
+  <p style="text-align:center;font-size:13px" class="muted">Start free with 50 AI replies a month. Upgrade any time. <a href="/altraai.html">See plans</a></p>
+</div>
+
+<div id="app" hidden>
+  <div class="topbar"><div class="wrap">
+    <a class="brand" href="/" style="text-decoration:none;color:#fff;display:flex;gap:10px;align-items:center"><img src="/logo.png" alt="" width="34" height="34" style="border-radius:50%;background:#fff"><b style="color:var(--teal)">AltraAI</b></a>
+    <div class="row" id="topRight"></div>
+  </div></div>
+  <div class="wrap">
+    <div id="banners"></div>
+    <div class="row" style="margin-top:12px"><label for="wsSel" class="muted" style="font-size:13px">Assistant</label><select id="wsSel" style="max-width:260px;background:#04222B;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px"></select><button class="btn alt" type="button" id="newWs" style="padding:7px 14px;font-size:13px">+ New</button></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="view" style="padding-bottom:60px"></div>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var TOKEN = ''; try { TOKEN = localStorage.getItem('zp_token') || ''; } catch (e) {}
+  var qs = new URLSearchParams(location.search);
+  var ME = null, WS = null, TAB = 'Assistant', CUR = 'NGN', GATEWAY = 'paystack', PLANS = [], authMode = 'Log in';
+  var TABS = ['Assistant', 'Knowledge', 'Channels', 'Conversations', 'Leads', 'Billing', 'Account'];
+
+  function h(tag, a) {
+    var e = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
+    if (a) for (var k in a) {
+      if (k === 'class') e.className = a[k]; else if (k === 'text') e.textContent = a[k];
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), a[k]);
+      else if (k === 'value') e.value = a[k]; else if (k === 'checked') e.checked = a[k]; else e.setAttribute(k, a[k]);
+    }
+    (function add(list) { list.forEach(function (c) { if (c == null || c === false) return; if (Array.isArray(c)) return add(c); e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); })(kids);
+    return e;
+  }
+  function $(id) { return document.getElementById(id); }
+  function toast(t) { var n = $('toast'); n.textContent = t; n.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { n.hidden = true; }, 3800); }
+  function money(p) { return CUR === 'USD' ? '$' + p.usd : '\u20a6' + Number(p.ngn).toLocaleString('en-NG'); }
+  function fmtDate(d) { try { return new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+  function copy(text) { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast('Copied'); }); else toast('Select the text and copy it'); }
+
+  async function api(path, method, body) {
+    var r = await fetch(path, { method: method || 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN }, body: body ? JSON.stringify(body) : undefined });
+    var d = await r.json().catch(function () { return {}; });
+    if (r.status === 401 && TOKEN) { logout(); throw new Error('Please log in again.'); }
+    return d;
+  }
+  function logout() { TOKEN = ''; try { localStorage.removeItem('zp_token'); } catch (e) {} ME = null; $('app').hidden = true; showAuth(); }
+
+  // ---------- auth ----------
+  function showAuth() {
+    $('auth').hidden = false; $('app').hidden = true;
+    var tabs = $('authTabs'); tabs.textContent = '';
+    ['Log in', 'Sign up'].forEach(function (t) { tabs.appendChild(h('button', { type: 'button', class: t === authMode ? 'on' : '', text: t, onclick: function () { authMode = t; showAuth(); } })); });
+    var f = h('form', { class: 'f' });
+    function field(label, id, type, ac) { f.appendChild(h('label', { for: id, text: label })); var i = h('input', { id: id, type: type || 'text', autocomplete: ac || 'off' }); f.appendChild(i); return i; }
+    if (authMode === 'Sign up') { field('Your name *', 'su_name', 'text', 'name'); field('Business name', 'su_biz', 'text', 'organization'); field('WhatsApp number', 'su_phone', 'tel', 'tel'); }
+    field('Email *', 'su_email', 'email', 'email'); field('Password * (8+ characters)', 'su_pw', 'password', authMode === 'Sign up' ? 'new-password' : 'current-password');
+    f.appendChild(h('button', { class: 'btn', type: 'submit', text: authMode === 'Sign up' ? 'Create free account' : 'Log in' }));
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); $('authMsg').textContent = '';
+      var body = { email: $('su_email').value.trim(), password: $('su_pw').value };
+      if (authMode === 'Sign up') { body.name = $('su_name').value.trim(); body.business = $('su_biz').value.trim(); body.phone = $('su_phone').value.trim(); }
+      try {
+        var r = await fetch(authMode === 'Sign up' ? '/api/auth/signup' : '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        var d = await r.json().catch(function () { return {}; });
+        if (d.success && d.token) { TOKEN = d.token; try { localStorage.setItem('zp_token', TOKEN); } catch (e2) {} start(); }
+        else $('authMsg').textContent = d.error || 'Could not continue. Please try again.';
+      } catch (e3) { $('authMsg').textContent = 'Network error. Please try again.'; }
+    });
+    var box = $('authForm'); box.textContent = ''; box.appendChild(f);
+  }
+
+  // ---------- shell ----------
+  async function start() {
+    try { ME = await api('/api/me'); } catch (e) { return; }
+    if (!ME.success) { logout(); return; }
+    if (qs.get('next') === 'studio') { location.href = '/studio.html'; return; }
+    $('auth').hidden = true; $('app').hidden = false;
+    var keep = WS && ME.workspaces.find(function (w) { return w.id === WS.id; });
+    WS = keep || ME.workspaces[0];
+    renderShell();
+    var ref = qs.get('reference') || qs.get('tx_ref');
+    if (qs.get('payment') === 'success' && ref && !start.done) { start.done = true; TAB = 'Billing'; await confirmPayment(ref); }
+    else if (qs.get('plan') && !start.done) { start.done = true; TAB = 'Billing'; }
+    renderTabs(); render();
+  }
+  async function confirmPayment(ref) {
+    $('view').textContent = 'Confirming your payment...';
+    var d = await fetch('/api/verify-payment/' + encodeURIComponent(ref)).then(function (r) { return r.json(); }).catch(function () { return {}; });
+    ME = await api('/api/me'); renderShell();
+    toast(d.success ? 'Payment confirmed. Your plan is active.' : 'Payment is still processing. Refresh in a minute.');
+    history.replaceState(null, '', '/app.html');
+  }
+  function renderShell() {
+    var p = ME.plan, tr = $('topRight'); tr.textContent = '';
+    tr.appendChild(h('span', { class: 'pill' + (p.key === 'free' ? ' off' : ''), text: p.name }));
+    tr.appendChild(h('span', { class: 'muted', style: 'font-size:13px', text: ME.account.email }));
+    tr.appendChild(h('button', { class: 'btn alt', type: 'button', style: 'padding:6px 14px;font-size:13px', text: 'Log out', onclick: logout }));
+    var b = $('banners'); b.textContent = '';
+    var pct = Math.min(100, Math.round(100 * p.used / p.replies));
+    b.appendChild(h('div', { class: 'banner' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', { text: 'AI replies this period' }), h('span', { text: p.used + ' of ' + p.replies })), h('div', { class: 'bar', style: 'margin-top:8px' }, h('i', { style: 'width:' + pct + '%' }))));
+    var now = Date.now();
+    if (p.key === 'free') b.appendChild(h('div', { class: 'banner warn' }, 'You are on the Free Sandbox: website chat only, ' + p.replies + ' replies a month. ', h('a', { href: '#', text: 'Upgrade to unlock WhatsApp, Facebook and Instagram.', onclick: function (e) { e.preventDefault(); TAB = 'Billing'; renderTabs(); render(); } })));
+    else if (p.graceOnly) b.appendChild(h('div', { class: 'banner warn' }, 'Your plan expired on ' + fmtDate(p.endsAt) + '. Renew within 3 days to keep your assistant running.'));
+    else if (p.endsAt && new Date(p.endsAt) - now < 7 * 864e5) b.appendChild(h('div', { class: 'banner warn' }, 'Your plan renews on ' + fmtDate(p.endsAt) + '. Renew now so nothing stops. Remaining days are kept.'));
+    var sel = $('wsSel'); sel.textContent = '';
+    ME.workspaces.forEach(function (w) { var o = h('option', { value: w.id, text: w.name + (w.paused ? ' (paused)' : '') }); if (WS && w.id === WS.id) o.selected = true; sel.appendChild(o); });
+    sel.onchange = function () { WS = ME.workspaces.find(function (w) { return w.id === sel.value; }); render(); };
+    $('newWs').onclick = async function () {
+      var name = prompt('Name of the new assistant or client business:'); if (!name) return;
+      var d = await api('/api/workspaces', 'POST', { name: name });
+      if (d.success) { ME = await api('/api/me'); WS = ME.workspaces.find(function (w) { return w.id === d.workspace.id; }); renderShell(); render(); toast('Created'); } else toast(d.error || 'Could not create');
+    };
+  }
+  function renderTabs() {
+    var t = $('tabs'); t.textContent = '';
+    TABS.forEach(function (n) { t.appendChild(h('button', { type: 'button', class: n === TAB ? 'on' : '', text: n, onclick: function () { TAB = n; renderTabs(); render(); } })); });
+  }
+  function embedCode() { return '<script src="' + ME.siteUrl + '/widget.js" data-bot="' + WS.bot_key + '" defer><\/script>'; }
+  function field(label, id, value, type, hint) { return h('div', null, h('label', { for: id, text: label }), h('input', { id: id, type: type || 'text', value: value || '' }), hint ? h('p', { class: 'muted', style: 'font-size:12px;margin:4px 0 0', text: hint }) : null); }
+
+  async function saveWs(patch, msg) {
+    var d = await api('/api/workspaces/' + WS.id, 'PUT', patch);
+    if (d.success) { Object.assign(WS, d.workspace); var i = ME.workspaces.findIndex(function (w) { return w.id === WS.id; }); ME.workspaces[i] = Object.assign(ME.workspaces[i], d.workspace); toast(msg || 'Saved'); renderShell(); }
+    else toast(d.error || 'Could not save');
+    return d;
+  }
+
+  // ---------- tabs ----------
+  function render() {
+    var v = $('view'); v.textContent = '';
+    if (!WS) return;
+    if (WS.paused) v.appendChild(h('div', { class: 'banner warn', text: 'This assistant is paused because your plan allows fewer assistants. Upgrade to switch it back on.' }));
+    ({ Assistant: tabAssistant, Knowledge: tabKnowledge, Channels: tabChannels, Conversations: tabConvos, Leads: tabLeads, Billing: tabBilling, Account: tabAccount })[TAB](v);
+  }
+
+  function tabAssistant(v) {
+    var tone = h('select', { id: 'a_tone' }, ['friendly', 'professional', 'casual'].map(function (t) { var o = h('option', { value: t, text: t.charAt(0).toUpperCase() + t.slice(1) }); if (WS.tone === t) o.selected = true; return o; }));
+    var active = h('input', { type: 'checkbox', id: 'a_active', style: 'width:auto' }); active.checked = !!WS.active;
+    var f = h('form', { class: 'f' }, field('Business name', 'a_name', WS.name), field('Industry (for example bakery, salon, clinic)', 'a_ind', WS.industry),
+      field('Name shown in the chat window', 'a_brand', WS.brand_name, 'text', 'Leave empty to use the business name.'), field('Welcome message', 'a_greet', WS.greeting),
+      h('label', { for: 'a_tone', text: 'Tone of voice' }), tone, field('Chat colour', 'a_accent', WS.accent, 'color'),
+      field('Your WhatsApp number for hand-off', 'a_phone', WS.handoff_phone, 'tel', 'Shown to customers who want to speak to a person.'),
+      field('Only show the chat on these websites', 'a_dom', WS.allowed_domains, 'text', 'Optional. Example: mybakery.com,shop.mybakery.com. Empty means anywhere.'),
+      field('Send new leads to this web address', 'a_hook', WS.lead_webhook, 'text', 'Optional. A public https address (Zapier, Make or Google Apps Script) that receives each new lead.'),
+      h('label', null, active, ' Assistant is switched on'));
+    f.appendChild(h('button', { class: 'btn', type: 'submit', text: 'Save changes' }));
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      saveWs({ name: $('a_name').value, industry: $('a_ind').value, brand_name: $('a_brand').value, greeting: $('a_greet').value, tone: tone.value, accent: $('a_accent').value, handoff_phone: $('a_phone').value, allowed_domains: $('a_dom').value, lead_webhook: $('a_hook').value, active: active.checked });
+    });
+    v.appendChild(h('div', { class: 'two' }, h('div', { class: 'card' }, h('h2', { text: 'Assistant settings' }), f),
+      h('div', { class: 'card' }, h('h2', { text: 'Put it on your website' }), h('p', { class: 'muted', text: 'Paste this one line before the closing body tag of your website.' }), h('code', { class: 'k', text: embedCode() }),
+        h('div', { class: 'cta-row' }, h('button', { class: 'btn', type: 'button', text: 'Copy code', onclick: function () { copy(embedCode()); } })),
+        ME.workspaces.length > 1 ? h('p', null, h('button', { class: 'btn alt', type: 'button', style: 'background:transparent', text: 'Delete this assistant', onclick: async function () { if (!confirm('Delete this assistant, its conversations and leads?')) return; var d = await api('/api/workspaces/' + WS.id, 'DELETE'); if (d.success) { ME = await api('/api/me'); WS = ME.workspaces[0]; renderShell(); render(); } else toast(d.error); } })) : null)));
+  }
+
+  function tabKnowledge(v) {
+    var max = ME.plan.kb, ta = h('textarea', { id: 'k_text', rows: '14', maxlength: String(max) }); ta.value = WS.knowledge || '';
+    var counter = h('p', { class: 'muted', style: 'font-size:13px' });
+    function upd() { counter.textContent = ta.value.length + ' of ' + max + ' characters'; } ta.addEventListener('input', upd); upd();
+    var hist = [], box = h('div', { class: 'chatbox', id: 'tb', 'aria-live': 'polite' });
+    function add(t, c) { var m = h('div', { class: 'm ' + c, text: t }); box.appendChild(m); box.scrollTop = box.scrollHeight; return m; }
+    var inp = h('input', { id: 'tinp', placeholder: 'Ask your assistant something...', maxlength: '300' });
+    async function send() {
+      var q = inp.value.trim(); if (!q) return; inp.value = ''; add(q, 'u'); var m = add('...', 'b');
+      var d = await api('/api/workspaces/' + WS.id + '/test', 'POST', { message: q, history: hist.slice(-6) });
+      m.textContent = d.reply || d.error || 'No reply'; hist.push({ role: 'user', text: q }, { role: 'bot', text: m.textContent });
+    }
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+    v.appendChild(h('div', { class: 'two' },
+      h('div', { class: 'card' }, h('h2', { text: 'What your assistant knows' }), h('p', { class: 'muted', text: 'Write your services, prices, opening hours, location, delivery rules, and common questions with answers. The assistant only uses facts written here.' }), ta, counter,
+        h('div', { class: 'cta-row' }, h('button', { class: 'btn', type: 'button', text: 'Save', onclick: function () { saveWs({ knowledge: ta.value }, 'Knowledge saved'); } }))),
+      h('div', { class: 'card' }, h('h2', { text: 'Try it' }), h('p', { class: 'muted', text: 'Save first, then test. Test chats are free and not counted.' }), box, h('div', { class: 'row', style: 'margin-top:8px' }, inp, h('button', { class: 'btn', type: 'button', text: 'Send', onclick: send })))));
+  }
+
+  var CH = { whatsapp: ['WhatsApp', 'Phone number ID', 'In Meta for Developers open your app, then WhatsApp > API Setup. Copy the Phone number ID and a permanent access token.', 'In WhatsApp > Configuration set the Callback URL and Verify token below, then subscribe to "messages".'],
+    facebook: ['Facebook Messenger', 'Facebook Page ID', 'In Meta for Developers open your app, then Messenger > Settings. Copy your Page ID and generate a Page access token.', 'Set the Callback URL and Verify token below in Messenger > Webhooks and subscribe the Page to "messages".'],
+    instagram: ['Instagram messages', 'Instagram account ID', 'Connect your Instagram professional account to your Facebook Page. Copy the Instagram account ID and a Page access token that has the instagram_manage_messages permission.', 'Set the Callback URL and Verify token below in Instagram > Webhooks and subscribe to "messages".'] };
+  async function tabChannels(v) {
+    var d = await api('/api/workspaces/' + WS.id + '/channels'), have = {}; (d.channels || []).forEach(function (c) { have[c.type] = c; });
+    v.appendChild(h('div', { class: 'card' }, h('h2', { text: 'Website chat' }), h('span', { class: 'pill', text: 'Included in every plan' }), h('p', { class: 'muted', text: 'Paste this line into your website:' }), h('code', { class: 'k', text: embedCode() }), h('button', { class: 'btn', type: 'button', text: 'Copy code', onclick: function () { copy(embedCode()); } })));
+    var grid = h('div', { class: 'two', style: 'margin-top:16px' });
+    Object.keys(CH).forEach(function (type) {
+      var info = CH[type], c = have[type], allowed = ME.plan.channels.indexOf(type) > -1;
+      var card = h('div', { class: 'card' }, h('h2', { text: info[0] }), c ? h('span', { class: 'pill', text: 'Connected: ' + c.ext_id }) : h('span', { class: 'pill off', text: allowed ? 'Not connected' : 'Not in your plan' }));
+      if (!allowed) { card.appendChild(h('p', { class: 'muted', text: 'Upgrade to Premium or higher to connect ' + info[0] + '.' })); grid.appendChild(card); return; }
+      card.appendChild(h('p', { class: 'muted', text: info[2] }));
+      var f = h('form', { class: 'f' }, h('label', { text: info[1] }), h('input', { class: 'c_id', value: c ? c.ext_id : '', autocomplete: 'off' }), h('label', { text: c ? 'Access token (leave empty to keep the saved one)' : 'Access token' }), h('input', { class: 'c_tok', type: 'password', autocomplete: 'off' }),
+        h('label', { text: 'App secret (optional, adds extra security)' }), h('input', { class: 'c_sec', type: 'password', autocomplete: 'off' }), h('button', { class: 'btn', type: 'submit', text: c ? 'Update' : 'Connect' }));
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var r = await api('/api/workspaces/' + WS.id + '/channels/' + type, 'PUT', { ext_id: f.querySelector('.c_id').value.trim(), token: f.querySelector('.c_tok').value.trim(), app_secret: f.querySelector('.c_sec').value.trim() });
+        toast(r.success ? 'Saved' : (r.error || 'Could not save')); if (r.success) render();
+      });
+      card.appendChild(f);
+      if (c) {
+        card.appendChild(h('p', { class: 'muted', style: 'margin-top:12px', text: info[3] })); card.appendChild(h('p', { class: 'muted', style: 'margin:6px 0 0', text: 'Callback URL' })); card.appendChild(h('code', { class: 'k', text: c.webhook_url }));
+        card.appendChild(h('p', { class: 'muted', style: 'margin:6px 0 0', text: 'Verify token' })); card.appendChild(h('code', { class: 'k', text: c.verify_token }));
+        card.appendChild(h('button', { class: 'btn alt', type: 'button', text: 'Disconnect', onclick: async function () { if (!confirm('Disconnect ' + info[0] + '?')) return; await api('/api/workspaces/' + WS.id + '/channels/' + type, 'DELETE'); render(); } }));
+      }
+      grid.appendChild(card);
+    });
+    v.appendChild(grid);
+  }
+
+  async function tabConvos(v) {
+    var d = await api('/api/workspaces/' + WS.id + '/conversations'), list = d.conversations || [];
+    var right = h('div', { class: 'card' }, h('h2', { text: 'Conversation' }), h('p', { class: 'muted', text: 'Choose a conversation to read it.' }));
+    var left = h('div', { class: 'card' }, h('h2', { text: 'Recent chats' }));
+    if (!list.length) left.appendChild(h('p', { class: 'muted', text: 'No conversations yet. Once visitors chat with your assistant they appear here.' }));
+    list.forEach(function (c) {
+      left.appendChild(h('div', { style: 'padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer', onclick: async function () {
+        var m = await api('/api/workspaces/' + WS.id + '/conversations/' + encodeURIComponent(c.channel) + '/' + encodeURIComponent(c.visitor));
+        right.textContent = ''; right.appendChild(h('h2', { text: c.channel + ' chat' }));
+        var box = h('div', { class: 'chatbox', style: 'height:340px' }); (m.messages || []).forEach(function (x) { box.appendChild(h('div', { class: 'm ' + (x.role === 'bot' ? 'b' : 'u'), text: x.text })); }); right.appendChild(box);
+      } }, h('b', { text: c.channel + ' \u2022 ' + String(c.visitor).slice(0, 14) }), h('div', { class: 'muted', style: 'font-size:13px', text: c.preview }), h('div', { class: 'muted', style: 'font-size:12px', text: fmtDate(c.last_at) })));
+    });
+    v.appendChild(h('div', { class: 'two' }, left, right));
+  }
+
+  async function tabLeads(v) {
+    var d = await api('/api/workspaces/' + WS.id + '/leads'), list = d.leads || [];
+    var card = h('div', { class: 'card' }, h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { style: 'margin:0', text: 'Leads (' + list.length + ')' }),
+      list.length ? h('button', { class: 'btn alt', type: 'button', text: 'Download CSV', onclick: function () {
+        var rows = [['Name', 'Phone', 'Email', 'Message', 'Source', 'Date']].concat(list.map(function (l) { return [l.name, l.phone, l.email, l.message, l.source, l.at]; }));
+        var csv = rows.map(function (r) { return r.map(function (x) { x = String(x == null ? '' : x); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+        var a = h('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'leads.csv' }); a.click();
+      } }) : null));
+    if (!list.length) card.appendChild(h('p', { class: 'muted', text: 'No leads yet. When a visitor shares a phone number or email in the chat, it is saved here automatically.' }));
+    else {
+      var tb = h('tbody'); list.forEach(function (l) {
+        var wa = String(l.phone || '').replace(/\D/g, '');
+        tb.appendChild(h('tr', null, h('td', { text: l.name || '-' }), h('td', null, l.phone || '', wa ? h('div', null, h('a', { href: 'https://wa.me/' + wa, target: '_blank', rel: 'noopener', text: 'WhatsApp' })) : null), h('td', { text: l.email || '-' }), h('td', { text: l.message }), h('td', { text: l.source + ', ' + fmtDate(l.at) })));
+      });
+      card.appendChild(h('div', { style: 'overflow-x:auto' }, h('table', null, h('thead', null, h('tr', null, ['Name', 'Phone', 'Email', 'Message', 'Source'].map(function (x) { return h('th', { text: x }); }))), tb)));
+    }
+    v.appendChild(card);
+  }
+
+  async function tabBilling(v) {
+    if (!PLANS.length) { var pd = await fetch('/api/billing/plans').then(function (r) { return r.json(); }).catch(function () { return {}; }); PLANS = pd.plans || []; }
+    var p = ME.plan;
+    v.appendChild(h('div', { class: 'card' }, h('h2', { text: 'Your plan' }), h('p', null, h('b', { text: p.name }), p.endsAt ? ' \u2022 active until ' + fmtDate(p.endsAt) : ' \u2022 free forever'),
+      h('p', { class: 'muted', text: p.workspaces + ' assistant' + (p.workspaces > 1 ? 's' : '') + ' \u2022 ' + p.replies + ' AI replies per period \u2022 channels: ' + p.channels.join(', ') + ' \u2022 ' + p.kb + ' characters of business information' }),
+      ME.studio ? h('p', { class: 'muted', text: 'AI Studio: ' + ME.studio.name + ', active until ' + fmtDate(ME.studio.endsAt) + ' \u2022 ' + (ME.studio.limits.videos - ME.studio.used.videos) + ' videos and ' + (ME.studio.limits.images - ME.studio.used.images) + ' images left' }) : null));
+    var cur = h('select', { id: 'b_cur', style: 'width:auto' }, [['NGN', 'Naira (\u20a6)'], ['USD', 'US Dollar ($)']].map(function (c) { var o = h('option', { value: c[0], text: c[1] }); if (CUR === c[0]) o.selected = true; return o; }));
+    var gw = h('select', { id: 'b_gw', style: 'width:auto' }, [['paystack', 'Pay with Paystack'], ['flutterwave', 'Pay with Flutterwave']].map(function (c) { var o = h('option', { value: c[0], text: c[1] }); if (GATEWAY === c[0]) o.selected = true; return o; }));
+    cur.onchange = function () { CUR = cur.value; render(); }; gw.onchange = function () { GATEWAY = gw.value; };
+    v.appendChild(h('div', { class: 'row', style: 'margin:16px 0' }, cur, gw, h('span', { class: 'muted', style: 'font-size:13px', text: 'Each payment adds 30 days. Replies and credits reset when you renew.' })));
+    function planCard(pl, studio) {
+      var lines = studio ? [pl.videos + ' AI videos (up to ' + pl.maxSec + 's each)', pl.images + ' AI images'] : [pl.workspaces + ' assistant' + (pl.workspaces > 1 ? 's' : ''), pl.replies.toLocaleString() + ' AI replies', pl.channels.join(', '), pl.whiteLabel ? 'Your own brand, no "Powered by"' : null];
+      var isCur = studio ? (ME.studio && ME.studio.plan === pl.key) : (p.key === pl.key);
+      var url = new URLSearchParams(location.search).get('plan') === pl.key;
+      return h('div', { class: 'card', style: url ? 'border-color:var(--teal)' : '' }, h('h3', { text: pl.name }), h('p', { style: 'font-size:24px;font-weight:800;color:var(--teal);margin:6px 0', text: money(pl) + ' per month' }),
+        h('ul', { class: 'muted', style: 'padding-left:18px' }, lines.filter(Boolean).map(function (l) { return h('li', { text: l }); })),
+        h('button', { class: 'btn', type: 'button', text: isCur ? 'Renew' : 'Choose', onclick: async function () {
+          var d = await api('/api/billing/checkout', 'POST', { plan: pl.key, currency: CUR, gateway: GATEWAY });
+          if (d.success && d.link) location.href = d.link; else toast(d.error || 'Could not start payment');
+        } }));
+    }
+    v.appendChild(h('h2', { text: 'AltraAI plans' }));
+    v.appendChild(h('div', { class: 'grid' }, PLANS.filter(function (x) { return x.product === 'altra' && x.key !== 'free'; }).map(function (x) { return planCard(x, false); })));
+    v.appendChild(h('h2', { style: 'margin-top:24px', text: 'AI Video & Image Studio' }));
+    v.appendChild(h('div', { class: 'grid' }, PLANS.filter(function (x) { return x.product === 'studio'; }).map(function (x) { return planCard(x, true); })));
+    v.appendChild(h('p', { class: 'cta-row' }, h('a', { class: 'btn alt', href: '/studio.html', text: 'Open AI Studio' })));
+  }
+
+  function tabAccount(v) {
+    var a = ME.account;
+    var f = h('form', { class: 'f' }, field('Your name', 'p_name', a.name), field('Business', 'p_biz', a.business), field('WhatsApp number', 'p_phone', a.phone, 'tel'), h('button', { class: 'btn', type: 'submit', text: 'Save profile' }));
+    f.addEventListener('submit', async function (e) { e.preventDefault(); var d = await api('/api/me', 'PUT', { name: $('p_name').value, business: $('p_biz').value, phone: $('p_phone').value }); toast(d.success ? 'Saved' : 'Could not save'); if (d.success) { ME = await api('/api/me'); renderShell(); } });
+    var f2 = h('form', { class: 'f' }, field('Current password', 'pw_cur', '', 'password'), field('New password (8+ characters)', 'pw_new', '', 'password'), h('button', { class: 'btn', type: 'submit', text: 'Change password' }));
+    f2.addEventListener('submit', async function (e) { e.preventDefault(); var d = await api('/api/auth/password', 'POST', { current: $('pw_cur').value, next: $('pw_new').value }); toast(d.success ? 'Password changed' : (d.error || 'Could not change')); if (d.success) f2.reset(); });
+    var del = h('button', { class: 'btn alt', type: 'button', text: 'Delete my account and all data', onclick: async function () {
+      var pw = prompt('Type your password to permanently delete your account, assistants, conversations and leads:'); if (!pw) return;
+      var d = await api('/api/me', 'DELETE', { password: pw }); if (d.success) { toast('Account deleted'); logout(); } else toast(d.error || 'Could not delete');
+    } });
+    v.appendChild(h('div', { class: 'two' }, h('div', { class: 'card' }, h('h2', { text: 'Profile' }), f), h('div', { class: 'card' }, h('h2', { text: 'Password' }), f2, h('h2', { style: 'margin-top:24px', text: 'Delete account' }), h('p', { class: 'muted', text: 'This removes everything and cannot be undone.' }), del)));
+  }
+
+  if (TOKEN) start(); else { if (qs.get('plan')) authMode = 'Sign up'; showAuth(); }
+})();
+</script>
+</body>
+</html>
