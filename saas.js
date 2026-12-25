@@ -236,13 +236,23 @@ Rules:
     return true;
   }
 
+  // Turns a database error into a plain instruction (no keys or private data are shown)
+  function dbHint(msg) {
+    const m = String(msg).toLowerCase();
+    if (m.includes('row-level security') || m.includes('permission denied')) return 'Database setup: SUPABASE_KEY in Render is not the service_role (secret) key. Change it, then redeploy.';
+    if (m.includes('invalid api key') || m.includes('jwt') || m.includes('jws') || m.includes('unauthorized')) return 'Database setup: Supabase rejected the key. Copy the service_role key again into SUPABASE_KEY, then redeploy.';
+    if (m.includes('fetch failed') || m.includes('enotfound') || m.includes('econnrefused')) return 'Database setup: the server cannot reach Supabase. Check SUPABASE_URL in Render (https://yourproject.supabase.co).';
+    if (m.includes('could not find') || m.includes('does not exist') || m.includes('schema cache')) return 'Database setup: the zp_ tables were not found. Run the newest schema.sql in the same Supabase project as SUPABASE_URL.';
+    return 'The database returned an error. Open the Render logs and look for the line starting "saas error".';
+  }
+
   // ---------- express routes ----------
   function mount(app) {
     const wrap = fn => async (req, res) => {
       try { await fn(req, res); } catch (e) {
         console.error('saas error:', e.message);
         const db = /^Database error/.test(e.message);
-        res.status(db ? 503 : 500).json({ success: false, error: db ? 'The database is not ready yet. Run schema.sql in Supabase, then try again.' : 'Something went wrong. Please try again.' });
+        res.status(db ? 503 : 500).json({ success: false, error: db ? dbHint(e.message) : 'Something went wrong. Please try again.' });
       }
     };
     const auth = fn => wrap(async (req, res) => {
